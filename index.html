@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empresário do Terceiro Mundo · Third World Manager</title>
+<meta name="description" content="Third World Manager (Empresário do Terceiro Mundo), a film by Mateus Guzzo. Brazil, 2026, 66 min. World premiere at the 8th Festival de Cinema da Amazônia – Olhar do Norte, Teatro Amazonas, Manaus.">
+<meta property="og:title" content="Empresário do Terceiro Mundo · Third World Manager">
+<meta property="og:description" content="A film by Mateus Guzzo. Brazil, 2026, 66 min. World premiere: Olhar do Norte, Teatro Amazonas, Manaus.">
+<meta property="og:type" content="video.movie">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="artifact-thumbnail" href="og.png">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE   terse, art-house, the matguzzo.com register: Archivo + Rubik on black, one red.
+   IDEA    a broadcast: Angelo's web radio and the consultant's signal, two transmitters interfering.
+   PICTURE 8×8 Bayer-dithered interference rings, drawn interlaced like the film's 60i footage.
+   COLOUR  near-black #0c0c0b, paper #f1f0ec, matguzzo red #ff2a00. Night film: dark in both themes.
+   TYPE    Archivo variable (width 62–125) for everything, Rubik for the rebrands; LAYOUT: poster hero, then a press-book column. */
+@font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-italic.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
+@font-face{font-family:"Rubik";src:url("assets/fonts/rubik-latin-wght-normal.woff2") format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--bg:#0c0c0b;--ink:#f1f0ec;--mut:#a3a09a;--rule:#2b2a27;--red:#ff2a00;--f:"Archivo","Helvetica Neue",Arial,sans-serif;--pad:clamp(1.25rem,4vw,4rem)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:330 1.03rem/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:#5a5852}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.lab{font-weight:650;font-stretch:65%;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:max(100svh,600px);display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(20deg,rgba(12,12,11,.94) 18%,rgba(12,12,11,.55) 48%,rgba(12,12,11,0) 78%),linear-gradient(to bottom,rgba(12,12,11,.7),transparent 18%)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem var(--pad)}
+.who{font-weight:800;font-stretch:112%;font-size:1.05rem;text-decoration:none;white-space:nowrap}
+.langs{display:flex;gap:.2rem}
+.langs button{font:650 .8rem/1 var(--f);font-stretch:75%;letter-spacing:.08em;color:var(--mut);background:none;border:0;padding:.75rem .55rem;min-width:44px;min-height:44px;cursor:pointer}
+.langs button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:.4em}
+.langs button:hover{color:var(--ink)}
+.air{display:flex;align-items:center;gap:.5rem;justify-self:end;padding:0 var(--pad)}
+.air i{width:.6rem;height:.6rem;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:blink 1.6s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.25}}
+.head{align-self:end;padding:0 var(--pad) clamp(1.5rem,4vw,3rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end}
+h1{margin:0 0 1.1rem;font-weight:850;font-stretch:122%;font-size:clamp(2.6rem,9.6vw,9rem);line-height:.9;letter-spacing:-.035em;text-wrap:balance;transition:font-weight .6s,font-stretch .6s,color .4s,letter-spacing .6s,background-color .4s}
+h1 span{display:block}
+h1[data-id="1"]{font-weight:200;font-stretch:62%;letter-spacing:.02em;text-transform:uppercase;color:var(--red)}
+h1[data-id="2"]{font-family:"Rubik",var(--f);font-weight:800;text-transform:lowercase;letter-spacing:-.05em}
+h1[data-id="2"] span:last-child::after{content:".";color:var(--red)}
+h1[data-id="3"]{font-style:italic;font-weight:900;font-stretch:125%;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+h1[data-id="4"]{font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em}
+h1[data-id="4"] span{width:fit-content;background:var(--red);color:var(--bg);padding:0 .08em;margin-bottom:.04em}
+.sub{font-weight:600;font-stretch:108%;font-size:clamp(1.15rem,2.2vw,1.7rem);margin:0 0 .35rem;letter-spacing:-.01em}
+.sub i{font-weight:500}
+.meta{color:var(--mut);margin:0;font-stretch:85%}
+.rb{margin-top:1.2rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.rb button{font:600 .95rem/1 var(--f);font-stretch:90%;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:.8rem 1.1rem;min-height:44px;border-radius:999px;cursor:pointer}
+.rb button:hover{background:var(--ink);color:var(--bg)}
+.rb small{color:var(--mut);font-stretch:75%;font-size:.8rem;letter-spacing:.06em}
+.laurel{width:clamp(150px,19vw,250px);color:var(--ink)}
+.laurel svg{display:block;width:100%;height:auto}
+.pbill{display:none}
+@media (max-width:760px){.head{grid-template-columns:1fr}.laurel{order:-1;width:170px}.air{display:none}}
+</style>
+<header class="hero" id="top">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="top">
+    <a class="who" href="https://matguzzo.com/">Mateus Guzzo</a>
+    <nav class="langs" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="pt" aria-pressed="false">PT</button></nav>
+  </div>
+  <p class="air lab" aria-hidden="true"><i></i><span data-t="air">On air</span></p>
+  <div class="head">
+    <div>
+      <h1 id="title" data-id="0" lang="pt"><span>Empresário</span> <span>do Terceiro</span> <span>Mundo</span></h1>
+      <p class="sub"><i>Third World Manager</i> · <span data-t="by">a film by Mateus Guzzo</span></p>
+      <p class="meta" data-t="meta">Brazil · 2026 · 66 min · Documentary fiction</p>
+      <div class="rb"><button id="rebrand" type="button" data-t="rebrand">Rebrand</button><small id="idn" aria-live="polite"></small></div>
+    </div>
+    <div class="laurel" id="laurelHero" role="img" aria-label="World premiere, 8th Festival de Cinema da Amazônia – Olhar do Norte, Manaus 2026"></div>
+  </div>
+  <div class="pbill" id="pbill"></div>
+</header>
+
+<style>
+.band{padding:clamp(3.5rem,8vw,7rem) var(--pad);border-top:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:1.5rem 2rem;max-width:78rem}
+.syn p:not(.lab){font-weight:300;font-size:clamp(1.35rem,2.6vw,2.25rem);line-height:1.28;letter-spacing:-.012em;margin:0;max-width:54rem;text-wrap:pretty}
+.syn em{font-style:italic;font-weight:400}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="band syn" id="synopsis">
+  <div class="grid">
+    <p class="lab" data-t="synH">Synopsis</p>
+    <p data-t="syn">A genre-bending portrait of Angelo Tupinambá, an indigenous media activist who decides to market his web radio station, inspired by a talk at an entrepreneurial hub in Belém do Pará, Brazil. With the help of accidental business consultant Mateus, the partnering team navigates the Amazonian media landscape, devising a new identity for Angelo, this current-day Fitzcarraldo, whose ambitions now turn to cinema.</p>
+  </div>
+</section>
+
+<style>
+.dial{padding:1.4rem var(--pad) 1.2rem;border-top:1px solid var(--rule);background:#100f0e}
+.dial svg{display:block;width:100%;height:56px;overflow:visible}
+.dial p{margin:.8rem 0 0;color:var(--mut);font-stretch:85%;font-size:.9rem}
+.dial p b{color:var(--ink);font-weight:600}
+</style>
+<div class="dial" aria-hidden="true">
+  <svg id="scale"></svg>
+  <p><b>Idade Mídia – Comunicação para Cidadania</b> · <span data-t="dial">web radio · Belém do Pará · on air since June 2006</span></p>
+</div>
+
+<style>
+.prem{background:var(--red);color:var(--bg);border-top:0}
+.prem .lab{color:rgba(12,12,11,.7)}
+.prem a{text-decoration-color:rgba(12,12,11,.45)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,6rem);align-items:center;max-width:78rem}
+.pl{color:var(--bg);max-width:420px;width:100%}
+.pl svg{display:block;width:100%;height:auto}
+.pinfo .date{font-weight:850;font-stretch:118%;font-size:clamp(2.4rem,6.5vw,5.4rem);line-height:.92;letter-spacing:-.035em;margin:.6rem 0 1rem}
+.pinfo .date small{display:block;font-size:.42em;font-weight:700;letter-spacing:-.01em;margin-top:.35em}
+.pinfo p{margin:0 0 .35rem;font-weight:450;font-size:1.1rem;line-height:1.4}
+.pinfo .fest{font-weight:650;font-stretch:105%;font-size:1.3rem}
+@media (max-width:760px){.pgrid{grid-template-columns:1fr}.pl{max-width:300px}}
+</style>
+<section class="band prem" id="premiere">
+  <div class="pgrid">
+    <div class="pl" id="laurelBig" role="img" aria-label="World premiere laurel"></div>
+    <div class="pinfo">
+      <p class="lab" data-t="premH">World premiere</p>
+      <p class="date"><span data-t="date">25 September 2026</span><small data-t="time">6 pm · Teatro Amazonas, Manaus</small></p>
+      <p class="fest" data-t="fest">8th Festival de Cinema da Amazônia – Olhar do Norte</p>
+      <p data-t="mostra">Mostra Amazônia | Longas-Metragens, in the section’s first edition</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,6rem);max-width:78rem}
+dl.facts{margin:1rem 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid var(--rule)}
+dl.facts dt,dl.facts dd{margin:0;padding:.8rem 0;border-bottom:1px solid var(--rule)}
+dl.facts dt{color:var(--mut);font-stretch:80%;font-size:.92rem;padding-right:1.5rem;white-space:nowrap}
+dl.facts dd{font-weight:420}
+.bill{margin-top:1rem;font-stretch:62%;text-transform:uppercase;text-align:center;border:1px solid var(--rule);padding:clamp(1.5rem,3vw,2.5rem) 1.25rem;line-height:1.05}
+.bill p{margin:0 0 1.1rem}
+.bill p:last-child{margin:0}
+.bill small{display:block;font-weight:500;font-size:.78rem;letter-spacing:.14em;color:var(--mut);margin-bottom:.3rem}
+.bill b{font-weight:800;font-size:clamp(1.35rem,2.6vw,2rem);letter-spacing:.01em}
+.bill .t{font-weight:900;font-stretch:125%;font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.02em;text-transform:none;line-height:.95}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="film">
+  <div class="two">
+    <div>
+      <p class="lab" data-t="filmH">The film</p>
+      <dl class="facts" id="facts"></dl>
+    </div>
+    <div>
+      <p class="lab" data-t="credH">Credits</p>
+      <div class="bill" id="bill"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rec{list-style:none;margin:1rem 0 0;padding:0;max-width:62rem}
+.rec li{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:1.5rem;padding:1.05rem 0;border-top:1px solid var(--rule)}
+.rec .y{font-weight:600;font-stretch:75%;font-size:.85rem;line-height:2;color:var(--mut);font-variant-numeric:tabular-nums}
+.rec .t{font-weight:600;font-stretch:108%;font-size:1.2rem;line-height:1.3;margin:0}
+.rec .t a{text-decoration:none}
+.rec .t a:hover{text-decoration:underline}
+.rec .t a[href^="http"]::after{content:" ↗";font-weight:400;font-size:.8em;color:var(--mut)}
+.rec .m{font-stretch:85%;font-size:.88rem;color:var(--mut);margin:.3rem 0 0}
+</style>
+<section class="band" id="record">
+  <p class="lab" data-t="recH">Screenings and record</p>
+  <ul class="rec" id="rec"></ul>
+</section>
+
+<style>
+.press .two{align-items:start}
+.press h2{font-weight:850;font-stretch:118%;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1;letter-spacing:-.03em;margin:.8rem 0 .6rem}
+.press p{margin:0 0 .4rem}
+.kit{list-style:none;margin:1rem 0 0;padding:0;border-top:1px solid var(--rule)}
+.kit li{border-bottom:1px solid var(--rule)}
+.kit a{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;text-decoration:none;font-weight:500}
+.kit a span{color:var(--mut);font-stretch:80%;font-size:.88rem;white-space:nowrap}
+.kit a:hover{color:var(--red)}
+footer{padding:2.5rem var(--pad);border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;color:var(--mut);font-size:.88rem;font-stretch:85%}
+</style>
+<section class="band press" id="press">
+  <div class="two">
+    <div>
+      <p class="lab" data-t="pressH">Press</p>
+      <h2>Julia Marquez</h2>
+      <p data-t="contact">Press contact</p>
+      <p><a href="mailto:cajassange@gmail.com">cajassange@gmail.com</a></p>
+    </div>
+    <div>
+      <p class="lab" data-t="kitH">Press kit</p>
+      <ul class="kit" id="kit"></ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Mateus Guzzo · <a href="https://matguzzo.com/">matguzzo.com</a></span>
+  <span><a href="https://idademidia.org/">idademidia.org</a> · <a href="#top" data-t="up">Back to top</a></span>
+</footer>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const Q = new URLSearchParams(location.search);
+
+/* ---------- copy ---------- */
+const I = {
+  en: {
+    air: 'On air', by: 'a film by Mateus Guzzo', meta: 'Brazil · 2026 · 66 min · Documentary fiction',
+    rebrand: 'Rebrand', idn: (n, t) => `Identity ${n} of ${t}`,
+    synH: 'Synopsis',
+    syn: 'A genre-bending portrait of Angelo Tupinambá, an indigenous media activist who decides to market his web radio station, inspired by a talk at an entrepreneurial hub in Belém do Pará, Brazil. With the help of accidental business consultant Mateus, the partnering team navigates the Amazonian media landscape, devising a new identity for Angelo, this current-day <em>Fitzcarraldo</em>, whose ambitions now turn to cinema.',
+    dial: 'web radio · Belém do Pará · on air since June 2006',
+    premH: 'World premiere', date: '25 September 2026', time: '6 pm · Teatro Amazonas, Manaus',
+    fest: '8th Festival de Cinema da Amazônia – Olhar do Norte',
+    mostra: 'Mostra Amazônia | Longas-Metragens, in the section’s first edition',
+    filmH: 'The film', credH: 'Credits', recH: 'Screenings and record', pressH: 'Press', contact: 'Press contact', kitH: 'Press kit', up: 'Back to top',
+    facts: [['Original title', '<i>Empresário do Terceiro Mundo</i>'], ['International title', '<i>Third World Manager</i>'], ['Country', 'Brazil'], ['Year', '2026'], ['Running time', '66 min'], ['Genre', 'Documentary fiction'], ['Language', 'Portuguese'], ['Shot', 'Belém do Pará, 2018, in 13 days'], ['Format', 'HD video, 60i']],
+    bill: [['Written, directed and produced by', 'Mateus Guzzo'], ['Co-produced by', 'Angelo Madson Tupinambá · Ruli Moretti · Rodrigo Faustini'], ['With', 'Angelo Madson Tupinambá']],
+    rec: [
+      ['2026', 'World premiere', '#premiere', '8th Festival de Cinema da Amazônia – Olhar do Norte · Mostra Amazônia | Longas-Metragens · Teatro Amazonas, Manaus'],
+      ['2026', 'Occupy Cinema Selects', 'https://cinemaoccupy.substack.com/p/occupy-cinema-selects-presents-if', 'Selected alongside <i>If Birds Believed in God</i>, <i>Ambush</i> and <i>Saint-Sacrifice</i>'],
+      ['2020', 'A conversation with Angelo Madson', '', 'Public talk with Mateus Guzzo · UC San Diego Visual Arts · online'],
+      ['2020', '<i>Third World Manager</i>, MFA thesis', 'https://escholarship.org/uc/item/9g10v8pt', 'UC San Diego · eScholarship'],
+    ],
+    kit: [['Laurel, world premiere · white', 'PNG'], ['Laurel, world premiere · black', 'PNG'], ['Poster', 'PNG · 2:3'], ['Social card', 'PNG · 1200×630']],
+    laurel: ['World Premiere', 'Olhar do Norte', '8th Festival de Cinema da Amazônia', 'Mostra Amazônia · Manaus 2026'],
+  },
+  es: {
+    air: 'Al aire', by: 'una película de Mateus Guzzo', meta: 'Brasil · 2026 · 66 min · Docuficción',
+    rebrand: 'Nueva identidad', idn: (n, t) => `Identidad ${n} de ${t}`,
+    synH: 'Sinopsis',
+    syn: 'Un retrato que desborda los géneros de Angelo Tupinambá, un activista indígena de medios que decide comercializar su radio web, inspirado por una charla en un hub de emprendimiento en Belém do Pará, Brasil. Con la ayuda de Mateus, consultor de negocios por accidente, la flamante sociedad recorre el paisaje mediático amazónico e inventa una nueva identidad para Angelo, este <em>Fitzcarraldo</em> de nuestros días, cuyas ambiciones ahora apuntan al cine.',
+    dial: 'radio web · Belém do Pará · al aire desde junio de 2006',
+    premH: 'Estreno mundial', date: '25 de septiembre de 2026', time: '18 h · Teatro Amazonas, Manaos',
+    fest: '8.º Festival de Cinema da Amazônia – Olhar do Norte',
+    mostra: 'Mostra Amazônia | Longas-Metragens, en la primera edición de la sección',
+    filmH: 'La película', credH: 'Créditos', recH: 'Proyecciones y trayectoria', pressH: 'Prensa', contact: 'Contacto de prensa', kitH: 'Kit de prensa', up: 'Volver arriba',
+    facts: [['Título original', '<i>Empresário do Terceiro Mundo</i>'], ['Título internacional', '<i>Third World Manager</i>'], ['País', 'Brasil'], ['Año', '2026'], ['Duración', '66 min'], ['Género', 'Docuficción'], ['Idioma', 'Portugués'], ['Rodaje', 'Belém do Pará, 2018, en 13 días'], ['Formato', 'Vídeo HD, 60i']],
+    bill: [['Guion, dirección y producción', 'Mateus Guzzo'], ['Coproducción', 'Angelo Madson Tupinambá · Ruli Moretti · Rodrigo Faustini'], ['Con', 'Angelo Madson Tupinambá']],
+    rec: [
+      ['2026', 'Estreno mundial', '#premiere', '8.º Festival de Cinema da Amazônia – Olhar do Norte · Mostra Amazônia | Longas-Metragens · Teatro Amazonas, Manaos'],
+      ['2026', 'Occupy Cinema Selects', 'https://cinemaoccupy.substack.com/p/occupy-cinema-selects-presents-if', 'Seleccionada junto a <i>If Birds Believed in God</i>, <i>Ambush</i> y <i>Saint-Sacrifice</i>'],
+      ['2020', 'Conversación con Angelo Madson', '', 'Charla pública con Mateus Guzzo · Artes Visuales, UC San Diego · en línea'],
+      ['2020', '<i>Third World Manager</i>, tesis de MFA', 'https://escholarship.org/uc/item/9g10v8pt', 'UC San Diego · eScholarship'],
+    ],
+    kit: [['Laurel, estreno mundial · blanco', 'PNG'], ['Laurel, estreno mundial · negro', 'PNG'], ['Póster', 'PNG · 2:3'], ['Imagen para redes', 'PNG · 1200×630']],
+    laurel: ['Estreno Mundial', 'Olhar do Norte', '8.º Festival de Cinema da Amazônia', 'Mostra Amazônia · Manaos 2026'],
+  },
+  pt: {
+    air: 'No ar', by: 'um filme de Mateus Guzzo', meta: 'Brasil · 2026 · 66 min · Documentário de ficção',
+    rebrand: 'Nova identidade', idn: (n, t) => `Identidade ${n} de ${t}`,
+    synH: 'Sinopse',
+    syn: 'Um retrato que embaralha gêneros de Angelo Tupinambá, ativista indígena de mídia que decide comercializar sua rádio web, inspirado por uma palestra num hub de empreendedorismo em Belém do Pará. Com a ajuda do consultor de negócios acidental Mateus, a recém-formada sociedade navega pelo cenário midiático amazônico, inventando uma nova identidade para Angelo, um <em>Fitzcarraldo</em> dos dias de hoje, cujas ambições agora se voltam para o cinema.',
+    dial: 'rádio web · Belém do Pará · no ar desde junho de 2006',
+    premH: 'Estreia mundial', date: '25 de setembro de 2026', time: '18h · Teatro Amazonas, Manaus',
+    fest: '8º Festival de Cinema da Amazônia – Olhar do Norte',
+    mostra: 'Mostra Amazônia | Longas-Metragens, na primeira edição da mostra',
+    filmH: 'O filme', credH: 'Créditos', recH: 'Exibições e trajetória', pressH: 'Imprensa', contact: 'Assessoria de imprensa', kitH: 'Kit de imprensa', up: 'Voltar ao topo',
+    facts: [['Título original', '<i>Empresário do Terceiro Mundo</i>'], ['Título internacional', '<i>Third World Manager</i>'], ['País', 'Brasil'], ['Ano', '2026'], ['Duração', '66 min'], ['Gênero', 'Documentário de ficção'], ['Idioma', 'Português'], ['Filmagem', 'Belém do Pará, 2018, em 13 dias'], ['Formato', 'Vídeo HD, 60i']],
+    bill: [['Roteiro, direção e produção', 'Mateus Guzzo'], ['Coprodução', 'Angelo Madson Tupinambá · Ruli Moretti · Rodrigo Faustini'], ['Com', 'Angelo Madson Tupinambá']],
+    rec: [
+      ['2026', 'Estreia mundial', '#premiere', '8º Festival de Cinema da Amazônia – Olhar do Norte · Mostra Amazônia | Longas-Metragens · Teatro Amazonas, Manaus'],
+      ['2026', 'Occupy Cinema Selects', 'https://cinemaoccupy.substack.com/p/occupy-cinema-selects-presents-if', 'Selecionado ao lado de <i>If Birds Believed in God</i>, <i>Ambush</i> e <i>Saint-Sacrifice</i>'],
+      ['2020', 'Conversa com Angelo Madson', '', 'Conversa aberta com Mateus Guzzo · Artes Visuais, UC San Diego · online'],
+      ['2020', '<i>Third World Manager</i>, dissertação de MFA', 'https://escholarship.org/uc/item/9g10v8pt', 'UC San Diego · eScholarship'],
+    ],
+    kit: [['Laurel, estreia mundial · branco', 'PNG'], ['Laurel, estreia mundial · preto', 'PNG'], ['Cartaz', 'PNG · 2:3'], ['Card para redes', 'PNG · 1200×630']],
+    laurel: ['Estreia Mundial', 'Olhar do Norte', '8º Festival de Cinema da Amazônia', 'Mostra Amazônia · Manaus 2026'],
+  },
+};
+const IDS = 5;
+let lang = 'en', idn = 0;
+
+/* ---------- laurel (also rendered to the PNGs in /press) ---------- */
+function laurelSVG(lines) {
+  const cx = 200, cy = 150, rx = 150, ry = 128, n = 13;
+  let leaves = '', stem = '';
+  for (let i = 0; i <= n; i++) {
+    const k = i / n, th = (102 + k * 152) * Math.PI / 180;
+    const x = cx + rx * Math.cos(th), y = cy + ry * Math.sin(th);
+    const tan = Math.atan2(ry * Math.cos(th), -rx * Math.sin(th)) * 180 / Math.PI;
+    const L = 34 - k * 14, W = 8.5 - k * 3;
+    const leaf = `M0 0Q${L / 2} ${-W} ${L} 0Q${L / 2} ${W} 0 0Z`;
+    leaves += `<path d="${leaf}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(tan - 34).toFixed(1)})"/>`;
+    leaves += `<path d="${leaf}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(tan + 30).toFixed(1)}) scale(.9)"/>`;
+    if (i === 0) stem += `M${x.toFixed(1)} ${y.toFixed(1)}`; else stem += `L${x.toFixed(1)} ${y.toFixed(1)}`;
+  }
+  const end = 254 * Math.PI / 180, ex = cx + rx * Math.cos(end), ey = cy + ry * Math.sin(end);
+  const tip = `<path d="M0 0Q11 -5 24 0Q11 5 0 0Z" transform="translate(${ex.toFixed(1)} ${ey.toFixed(1)}) rotate(-62)"/>`;
+  const branch = `<g>${leaves}${tip}<path d="${stem}" fill="none" stroke="currentColor" stroke-width="1.6"/></g>`;
+  const t = (s, y, size, w, st, sp) => `<text x="200" y="${y}" text-anchor="middle" font-family="Archivo, sans-serif" font-size="${size}" font-weight="${w}" font-stretch="${st}%" letter-spacing="${sp}">${s}</text>`;
+  return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" fill="currentColor">` +
+    `${branch}<g transform="translate(400 0) scale(-1 1)">${branch}</g>` +
+    t(lines[0].toUpperCase(), 112, 13, 650, 70, 2.6) +
+    `<line x1="160" y1="124" x2="240" y2="124" stroke="currentColor" stroke-width="1"/>` +
+    t(lines[1].toUpperCase(), 160, 29, 850, 82, -.4) +
+    t(lines[2], 186, 11.5, 500, 80, .2) +
+    t(lines[3], 206, 11.5, 500, 80, .2) + `</svg>`;
+}
+window.laurelSVG = (l) => laurelSVG(I[l].laurel);
+
+/* ---------- language ---------- */
+function setLang(l) {
+  lang = I[l] ? l : 'en';
+  const c = I[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { const v = c[el.dataset.t]; if (typeof v === 'string') el.innerHTML = v; });
+  document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+  $('#facts').innerHTML = c.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const billHTML = `<p class="t">Empresário do Terceiro Mundo</p>` + c.bill.map(([r, n]) => `<p><small>${r}</small><b>${n}</b></p>`).join('');
+  $('#bill').innerHTML = billHTML;
+  $('#pbill').innerHTML = c.bill.map(([r, n]) => `<p><small>${r}</small><b>${n.replace(/ · /g, '<br>')}</b></p>`).join('');
+  $('#rec').innerHTML = c.rec.map(([y, t, h, m]) => `<li><span class="y">${y}</span><div><p class="t">${h ? `<a href="${h}">${t}</a>` : t}</p><p class="m">${m}</p></div></li>`).join('');
+  const files = [`press/laurel-${lang}-white.png`, `press/laurel-${lang}-black.png`, `press/poster-${lang}.png`, 'og.png'];
+  $('#kit').innerHTML = c.kit.map(([t, f], i) => `<li><a href="${files[i]}">${t}<span>${f}</span></a></li>`).join('');
+  const svg = laurelSVG(c.laurel);
+  $('#laurelHero').innerHTML = svg; $('#laurelBig').innerHTML = svg;
+  $('#laurelHero').setAttribute('aria-label', c.laurel.join(', '));
+  $('#laurelBig').setAttribute('aria-label', c.laurel.join(', '));
+  $('#idn').textContent = c.idn(idn + 1, IDS);
+  try { localStorage.setItem('edtm-lang', lang); } catch (e) {}
+}
+let start = Q.get('lang');
+if (!start) { try { start = localStorage.getItem('edtm-lang'); } catch (e) {} }
+if (!start) { const n = (navigator.language || 'en').slice(0, 2); start = n === 'es' || n === 'pt' ? n : 'en'; }
+setLang(start);
+document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.l)));
+
+/* ---------- rebrand: the consultancy's identity exercises ---------- */
+$('#rebrand').addEventListener('click', () => {
+  idn = (idn + 1) % IDS;
+  $('#title').dataset.id = String(idn);
+  $('#idn').textContent = I[lang].idn(idn + 1, IDS);
+});
+
+/* ---------- tuning dial ---------- */
+const sc = $('#scale');
+function drawDial() {
+  const W = sc.clientWidth, H = 56, f0 = 88, f1 = 108;
+  let s = '';
+  const step = W < 520 ? 1 : 0.5;
+  for (let f = f0; f <= f1 + 1e-6; f += step) {
+    const x = ((f - f0) / (f1 - f0)) * (W - 2) + 1, major = Math.abs(f % 2) < 1e-6;
+    s += `<line x1="${x}" x2="${x}" y1="${major ? 14 : 22}" y2="34" stroke="#5a5852" stroke-width="1"/>`;
+    if (major && (W >= 520 || f % 4 === 0)) s += `<text x="${x}" y="52" fill="#a3a09a" font-size="11" font-family="Archivo" font-stretch="75%" text-anchor="middle">${f}</text>`;
+  }
+  s += `<line x1="0" x2="${W}" y1="34" y2="34" stroke="#2b2a27"/><line id="needle" x1="0" x2="0" y1="2" y2="40" stroke="#ff2a00" stroke-width="2"/>`;
+  sc.innerHTML = s;
+  moveNeedle();
+}
+function moveNeedle() {
+  const nd = document.getElementById('needle'); if (!nd) return;
+  const max = document.documentElement.scrollHeight - innerHeight || 1;
+  const p = Math.min(1, Math.max(0, scrollY / max));
+  const x = (0.12 + p * 0.76) * sc.clientWidth;
+  nd.setAttribute('x1', x); nd.setAttribute('x2', x);
+}
+const dialRO = new ResizeObserver(drawDial); dialRO.observe(sc);
+addEventListener('scroll', moveNeedle, { passive: true });
+
+/* ---------- poster mode (?poster) used to render press/poster-*.png ---------- */
+if (Q.has('poster')) document.documentElement.classList.add('poster');
+
+/* ---------- broadcast canvas: two transmitters, Bayer-dithered, interlaced ---------- */
+const cv = $('#cv'), cx = cv.getContext('2d');
+const B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + .5) / 64);
+let W = 0, H = 0, img, buf, frame = 0, live = true, t0 = performance.now();
+const tgt = { x: .28, y: .3 }, src = { x: .28, y: .3 };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size() {
+  const r = cv.getBoundingClientRect();
+  const cell = Math.max(3, Math.ceil(Math.sqrt((r.width * r.height) / 95000)));
+  W = Math.max(40, Math.ceil(r.width / cell)); H = Math.max(40, Math.ceil(r.height / cell));
+  cv.width = W; cv.height = H;
+  img = cx.createImageData(W, H); buf = new Uint32Array(img.data.buffer);
+}
+const ON = 0xff002aff, OFF = 0xff0b0c0c, DIM = 0xff0a1a5c; // ABGR little-endian: red, near-black, deep red
+function draw(now) {
+  if (!img) return;
+  const t = (now - t0) / 1000;
+  src.x += (tgt.x - src.x) * .04; src.y += (tgt.y - src.y) * .04;
+  const ax = W * .76, ay = H * .52;
+  const bx = W * (src.x + .03 * Math.sin(t * .4)), by = H * (src.y + .03 * Math.cos(t * .33));
+  const k = 0.2 * Math.max(1, 300 / Math.max(W, H)) ** .5, field = frame & 1;
+  let seed = (frame * 2654435761) >>> 0;
+  for (let y = 0; y < H; y++) {
+    const dya = y - ay, dyb = y - by, row = y * W, lace = ((y + field) & 1) ? .58 : 1, b8 = (y & 7) * 8;
+    for (let x = 0; x < W; x++) {
+      const da = Math.sqrt((x - ax) ** 2 + dya * dya), db = Math.sqrt((x - bx) ** 2 + dyb * dyb);
+      const w = Math.sin(da * k - t * 2.1) / (1 + da * .018) + Math.sin(db * k - t * 2.1 + 1.4) / (1 + db * .02);
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      let v = (.36 + .42 * w + ((seed >>> 24) / 255 - .5) * .22) * lace * (.5 + .55 * (x / W));
+      const th = B[b8 + (x & 7)];
+      buf[row + x] = v > th ? ON : v > th * .55 ? DIM : OFF;
+    }
+  }
+  cx.putImageData(img, 0, 0);
+  frame++;
+}
+let last = 0;
+function loop(now) {
+  if (live && now - last > 33) { draw(now); last = now; }
+  if (!reduce) requestAnimationFrame(loop);
+}
+const cvRO = new ResizeObserver(() => { size(); draw(performance.now()); }); cvRO.observe(cv);
+const io = new IntersectionObserver((e) => { live = e[0].isIntersecting && !document.hidden; }); io.observe(cv);
+document.addEventListener('visibilitychange', () => { live = !document.hidden; });
+addEventListener('pointermove', (e) => {
+  const r = cv.getBoundingClientRect();
+  tgt.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  tgt.y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+  if (reduce) { src.x = tgt.x; src.y = tgt.y; draw(performance.now()); }
+}, { passive: true });
+requestAnimationFrame(loop);
+}
+</script>
+
+<style>
+/* poster mode: 2:3 sheet rendered for the press kit */
+html.poster body>*:not(.hero){display:none}
+html.poster .hero{width:1000px;height:1500px;min-height:0;grid-template-rows:auto 1fr auto auto}
+html.poster .langs,html.poster .rb,html.poster .air{display:none}
+html.poster .head{grid-template-columns:1fr;padding-bottom:1rem}
+html.poster .laurel{order:-1;width:270px;margin-bottom:1.5rem}
+html.poster h1{font-size:7rem}
+html.poster .pbill{display:block;padding:1.6rem var(--pad) 2.6rem;font-stretch:62%;text-transform:uppercase;line-height:1.05;border-top:1px solid rgba(241,240,236,.25);margin:0 var(--pad);padding-left:0;padding-right:0;display:grid;grid-template-columns:repeat(3,auto);gap:1.5rem;justify-content:space-between;align-items:start}
+html.poster .pbill p{margin:0}
+html.poster .pbill small{display:block;font-weight:500;font-size:.8rem;letter-spacing:.14em;color:var(--mut);margin-bottom:.3rem}
+html.poster .pbill b{font-weight:800;font-size:1.3rem}
+</style>
+</body>
+</html>
