@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Empresário do Terceiro Mundo · Third World Manager</title>
-<meta name="description" content="Third World Manager (Empresário do Terceiro Mundo), a film by Mateus Guzzo. Brazil, 2026, 66 min. World premiere at the 8th Festival de Cinema da Amazônia – Olhar do Norte, Teatro Amazonas, Manaus.">
-<meta property="og:title" content="Empresário do Terceiro Mundo · Third World Manager">
+<title>Empresário do Terceiro Mundo · Third World CEO</title>
+<meta name="description" content="Third World CEO (Empresário do Terceiro Mundo), a film by Mateus Guzzo. Brazil, 2026, 66 min. World premiere at the 8th Festival de Cinema da Amazônia – Olhar do Norte, Teatro Amazonas, Manaus. Selected for LatinUy 18, Punta del Este.">
+<meta property="og:title" content="Empresário do Terceiro Mundo · Third World CEO">
 <meta property="og:description" content="A film by Mateus Guzzo. Brazil, 2026, 66 min. World premiere: Olhar do Norte, Teatro Amazonas, Manaus.">
 <meta property="og:type" content="video.movie">
 <meta property="og:image" content="og.png">
@@ -48,7 +48,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 .air i{width:.6rem;height:.6rem;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:blink 1.6s steps(2,jump-none) infinite}
 @keyframes blink{50%{opacity:.25}}
 .head{align-self:end;padding:0 var(--pad) clamp(1.5rem,4vw,3rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end}
-h1{margin:0 0 1.1rem;font-weight:850;font-stretch:122%;font-size:clamp(2.6rem,9.6vw,9rem);line-height:.9;letter-spacing:-.035em;text-wrap:balance;transition:font-weight .6s,font-stretch .6s,color .4s,letter-spacing .6s,background-color .4s}
+h1{margin:0 0 1.1rem;font-weight:850;font-stretch:122%;font-size:clamp(2.6rem,8.6vw,8.6rem);line-height:.9;letter-spacing:-.035em;text-wrap:balance;transition:font-weight .6s,font-stretch .6s,color .4s,letter-spacing .6s,background-color .4s}
 h1 span{display:block}
 h1[data-id="1"]{font-weight:200;font-stretch:62%;letter-spacing:.02em;text-transform:uppercase;color:var(--red)}
 h1[data-id="2"]{font-family:"Rubik",var(--f);font-weight:800;text-transform:lowercase;letter-spacing:-.05em}
@@ -63,10 +63,11 @@ h1[data-id="4"] span{width:fit-content;background:var(--red);color:var(--bg);pad
 .rb button{font:600 .95rem/1 var(--f);font-stretch:90%;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:.8rem 1.1rem;min-height:44px;border-radius:999px;cursor:pointer}
 .rb button:hover{background:var(--ink);color:var(--bg)}
 .rb small{color:var(--mut);font-stretch:75%;font-size:.8rem;letter-spacing:.06em}
-.laurel{width:clamp(150px,19vw,250px);color:var(--ink)}
+.laurels{display:flex;flex-direction:column;gap:.25rem}
+.laurel{width:clamp(140px,15vw,220px);color:var(--ink)}
 .laurel svg{display:block;width:100%;height:auto}
 .pbill{display:none}
-@media (max-width:760px){.head{grid-template-columns:1fr}.laurel{order:-1;width:170px}.air{display:none}}
+@media (max-width:760px){.head{grid-template-columns:1fr}.laurels{order:-1;flex-direction:row}.laurel{width:min(160px,42vw)}.air{display:none}}
 </style>
 <header class="hero" id="top">
   <canvas id="cv" aria-hidden="true"></canvas>
@@ -78,11 +79,11 @@ h1[data-id="4"] span{width:fit-content;background:var(--red);color:var(--bg);pad
   <div class="head">
     <div>
       <h1 id="title" data-id="0" lang="pt"><span>Empresário</span> <span>do Terceiro</span> <span>Mundo</span></h1>
-      <p class="sub"><i>Third World Manager</i> · <span data-t="by">a film by Mateus Guzzo</span></p>
+      <p class="sub"><i>Third World CEO</i> · <span data-t="by">a film by Mateus Guzzo</span></p>
       <p class="meta" data-t="meta">Brazil · 2026 · 66 min · Documentary fiction</p>
       <div class="rb"><button id="rebrand" type="button" data-t="rebrand">Rebrand</button><small id="idn" aria-live="polite"></small></div>
     </div>
-    <div class="laurel" id="laurelHero" role="img" aria-label="World premiere, 8th Festival de Cinema da Amazônia – Olhar do Norte, Manaus 2026"></div>
+    <div class="laurels"><div class="laurel" id="laurelHero" role="img"></div><div class="laurel" id="laurelHero2" role="img"></div></div>
   </div>
   <div class="pbill" id="pbill"></div>
 </header>
@@ -227,16 +228,18 @@ const I = {
     fest: '8th Festival de Cinema da Amazônia – Olhar do Norte',
     mostra: 'Mostra Amazônia | Longas-Metragens, in the section’s first edition',
     filmH: 'The film', credH: 'Credits', recH: 'Screenings and record', pressH: 'Press', contact: 'Press contact', kitH: 'Press kit', up: 'Back to top',
-    facts: [['Original title', '<i>Empresário do Terceiro Mundo</i>'], ['International title', '<i>Third World Manager</i>'], ['Country', 'Brazil'], ['Year', '2026'], ['Running time', '66 min'], ['Genre', 'Documentary fiction'], ['Language', 'Portuguese'], ['Shot', 'Belém do Pará, 2018, in 13 days'], ['Format', 'HD video, 60i']],
+    facts: [['Original title', '<i>Empresário do Terceiro Mundo</i>'], ['International title', '<i>Third World CEO</i>'], ['Country', 'Brazil'], ['Year', '2026'], ['Running time', '66 min'], ['Genre', 'Documentary fiction'], ['Language', 'Portuguese'], ['Shot', 'Belém do Pará, 2018, in 13 days'], ['Format', 'HD video, 60i']],
     bill: [['Written, directed and produced by', 'Mateus Guzzo'], ['Co-produced by', 'Angelo Madson Tupinambá · Ruli Moretti · Rodrigo Faustini'], ['With', 'Angelo Madson Tupinambá']],
     rec: [
+      ['2026', 'LatinUy 18', 'https://filmfreeway.com/festivals/50323', 'Selected · 18th Festival Internacional de Cine Latino de Uruguay · Punta del Este, 4–8 November'],
       ['2026', 'World premiere', '#premiere', '8th Festival de Cinema da Amazônia – Olhar do Norte · Mostra Amazônia | Longas-Metragens · Teatro Amazonas, Manaus'],
       ['2026', 'Occupy Cinema Selects', 'https://cinemaoccupy.substack.com/p/occupy-cinema-selects-presents-if', 'Selected alongside <i>If Birds Believed in God</i>, <i>Ambush</i> and <i>Saint-Sacrifice</i>'],
       ['2020', 'A conversation with Angelo Madson', '', 'Public talk with Mateus Guzzo · UC San Diego Visual Arts · online'],
       ['2020', '<i>Third World Manager</i>, MFA thesis', 'https://escholarship.org/uc/item/9g10v8pt', 'UC San Diego · eScholarship'],
     ],
-    kit: [['Laurel, world premiere · white', 'PNG'], ['Laurel, world premiere · black', 'PNG'], ['Poster', 'PNG · 2:3'], ['Social card', 'PNG · 1200×630']],
+    kit: [['Laurel, world premiere · white', 'PNG'], ['Laurel, world premiere · black', 'PNG'], ['Laurel, LatinUy 18 · white', 'PNG'], ['Laurel, LatinUy 18 · black', 'PNG'], ['Poster', 'PNG · 2:3'], ['Social card', 'PNG · 1200×630']],
     laurel: ['World Premiere', 'Olhar do Norte', '8th Festival de Cinema da Amazônia', 'Mostra Amazônia · Manaus 2026'],
+    laurel2: ['Selection', 'LatinUy 18', 'Festival Internacional de Cine Latino', 'de Uruguay · Punta del Este 2026'],
   },
   es: {
     air: 'Al aire', by: 'una película de Mateus Guzzo', meta: 'Brasil · 2026 · 66 min · Docuficción',
@@ -248,16 +251,18 @@ const I = {
     fest: '8.º Festival de Cinema da Amazônia – Olhar do Norte',
     mostra: 'Mostra Amazônia | Longas-Metragens, en la primera edición de la sección',
     filmH: 'La película', credH: 'Créditos', recH: 'Proyecciones y trayectoria', pressH: 'Prensa', contact: 'Contacto de prensa', kitH: 'Kit de prensa', up: 'Volver arriba',
-    facts: [['Título original', '<i>Empresário do Terceiro Mundo</i>'], ['Título internacional', '<i>Third World Manager</i>'], ['País', 'Brasil'], ['Año', '2026'], ['Duración', '66 min'], ['Género', 'Docuficción'], ['Idioma', 'Portugués'], ['Rodaje', 'Belém do Pará, 2018, en 13 días'], ['Formato', 'Vídeo HD, 60i']],
+    facts: [['Título original', '<i>Empresário do Terceiro Mundo</i>'], ['Título internacional', '<i>Third World CEO</i>'], ['País', 'Brasil'], ['Año', '2026'], ['Duración', '66 min'], ['Género', 'Docuficción'], ['Idioma', 'Portugués'], ['Rodaje', 'Belém do Pará, 2018, en 13 días'], ['Formato', 'Vídeo HD, 60i']],
     bill: [['Guion, dirección y producción', 'Mateus Guzzo'], ['Coproducción', 'Angelo Madson Tupinambá · Ruli Moretti · Rodrigo Faustini'], ['Con', 'Angelo Madson Tupinambá']],
     rec: [
+      ['2026', 'LatinUy 18', 'https://filmfreeway.com/festivals/50323', 'Selección · XVIII Festival Internacional de Cine Latino de Uruguay · Punta del Este, 4–8 de noviembre'],
       ['2026', 'Estreno mundial', '#premiere', '8.º Festival de Cinema da Amazônia – Olhar do Norte · Mostra Amazônia | Longas-Metragens · Teatro Amazonas, Manaos'],
       ['2026', 'Occupy Cinema Selects', 'https://cinemaoccupy.substack.com/p/occupy-cinema-selects-presents-if', 'Seleccionada junto a <i>If Birds Believed in God</i>, <i>Ambush</i> y <i>Saint-Sacrifice</i>'],
       ['2020', 'Conversación con Angelo Madson', '', 'Charla pública con Mateus Guzzo · Artes Visuales, UC San Diego · en línea'],
       ['2020', '<i>Third World Manager</i>, tesis de MFA', 'https://escholarship.org/uc/item/9g10v8pt', 'UC San Diego · eScholarship'],
     ],
-    kit: [['Laurel, estreno mundial · blanco', 'PNG'], ['Laurel, estreno mundial · negro', 'PNG'], ['Póster', 'PNG · 2:3'], ['Imagen para redes', 'PNG · 1200×630']],
+    kit: [['Laurel, estreno mundial · blanco', 'PNG'], ['Laurel, estreno mundial · negro', 'PNG'], ['Laurel, LatinUy 18 · blanco', 'PNG'], ['Laurel, LatinUy 18 · negro', 'PNG'], ['Póster', 'PNG · 2:3'], ['Imagen para redes', 'PNG · 1200×630']],
     laurel: ['Estreno Mundial', 'Olhar do Norte', '8.º Festival de Cinema da Amazônia', 'Mostra Amazônia · Manaos 2026'],
+    laurel2: ['Selección', 'LatinUy 18', 'Festival Internacional de Cine Latino', 'de Uruguay · Punta del Este 2026'],
   },
   pt: {
     air: 'No ar', by: 'um filme de Mateus Guzzo', meta: 'Brasil · 2026 · 66 min · Documentário de ficção',
@@ -269,23 +274,25 @@ const I = {
     fest: '8º Festival de Cinema da Amazônia – Olhar do Norte',
     mostra: 'Mostra Amazônia | Longas-Metragens, na primeira edição da mostra',
     filmH: 'O filme', credH: 'Créditos', recH: 'Exibições e trajetória', pressH: 'Imprensa', contact: 'Assessoria de imprensa', kitH: 'Kit de imprensa', up: 'Voltar ao topo',
-    facts: [['Título original', '<i>Empresário do Terceiro Mundo</i>'], ['Título internacional', '<i>Third World Manager</i>'], ['País', 'Brasil'], ['Ano', '2026'], ['Duração', '66 min'], ['Gênero', 'Documentário de ficção'], ['Idioma', 'Português'], ['Filmagem', 'Belém do Pará, 2018, em 13 dias'], ['Formato', 'Vídeo HD, 60i']],
+    facts: [['Título original', '<i>Empresário do Terceiro Mundo</i>'], ['Título internacional', '<i>Third World CEO</i>'], ['País', 'Brasil'], ['Ano', '2026'], ['Duração', '66 min'], ['Gênero', 'Documentário de ficção'], ['Idioma', 'Português'], ['Filmagem', 'Belém do Pará, 2018, em 13 dias'], ['Formato', 'Vídeo HD, 60i']],
     bill: [['Roteiro, direção e produção', 'Mateus Guzzo'], ['Coprodução', 'Angelo Madson Tupinambá · Ruli Moretti · Rodrigo Faustini'], ['Com', 'Angelo Madson Tupinambá']],
     rec: [
+      ['2026', 'LatinUy 18', 'https://filmfreeway.com/festivals/50323', 'Seleção · 18º Festival Internacional de Cine Latino de Uruguay · Punta del Este, 4 a 8 de novembro'],
       ['2026', 'Estreia mundial', '#premiere', '8º Festival de Cinema da Amazônia – Olhar do Norte · Mostra Amazônia | Longas-Metragens · Teatro Amazonas, Manaus'],
       ['2026', 'Occupy Cinema Selects', 'https://cinemaoccupy.substack.com/p/occupy-cinema-selects-presents-if', 'Selecionado ao lado de <i>If Birds Believed in God</i>, <i>Ambush</i> e <i>Saint-Sacrifice</i>'],
       ['2020', 'Conversa com Angelo Madson', '', 'Conversa aberta com Mateus Guzzo · Artes Visuais, UC San Diego · online'],
       ['2020', '<i>Third World Manager</i>, dissertação de MFA', 'https://escholarship.org/uc/item/9g10v8pt', 'UC San Diego · eScholarship'],
     ],
-    kit: [['Laurel, estreia mundial · branco', 'PNG'], ['Laurel, estreia mundial · preto', 'PNG'], ['Cartaz', 'PNG · 2:3'], ['Card para redes', 'PNG · 1200×630']],
+    kit: [['Laurel, estreia mundial · branco', 'PNG'], ['Laurel, estreia mundial · preto', 'PNG'], ['Laurel, LatinUy 18 · branco', 'PNG'], ['Laurel, LatinUy 18 · preto', 'PNG'], ['Cartaz', 'PNG · 2:3'], ['Card para redes', 'PNG · 1200×630']],
     laurel: ['Estreia Mundial', 'Olhar do Norte', '8º Festival de Cinema da Amazônia', 'Mostra Amazônia · Manaus 2026'],
+    laurel2: ['Seleção', 'LatinUy 18', 'Festival Internacional de Cine Latino', 'de Uruguay · Punta del Este 2026'],
   },
 };
 const IDS = 5;
 let lang = 'en', idn = 0;
 
 /* ---------- laurel (also rendered to the PNGs in /press) ---------- */
-function laurelSVG(lines) {
+function laurelSVG(lines, small = 11.5) {
   const cx = 200, cy = 150, rx = 150, ry = 128, n = 13;
   let leaves = '', stem = '';
   for (let i = 0; i <= n; i++) {
@@ -307,10 +314,10 @@ function laurelSVG(lines) {
     t(lines[0].toUpperCase(), 112, 13, 650, 70, 2.6) +
     `<line x1="160" y1="124" x2="240" y2="124" stroke="currentColor" stroke-width="1"/>` +
     t(lines[1].toUpperCase(), 160, 29, 850, 82, -.4) +
-    t(lines[2], 186, 11.5, 500, 80, .2) +
-    t(lines[3], 206, 11.5, 500, 80, .2) + `</svg>`;
+    t(lines[2], 186, small, 500, 80, .2) +
+    t(lines[3], 206, small, 500, 80, .2) + `</svg>`;
 }
-window.laurelSVG = (l) => laurelSVG(I[l].laurel);
+window.laurelSVG = (l, which) => which === 2 ? laurelSVG(I[l].laurel2, 10.2) : laurelSVG(I[l].laurel);
 
 /* ---------- language ---------- */
 function setLang(l) {
@@ -324,11 +331,13 @@ function setLang(l) {
   $('#bill').innerHTML = billHTML;
   $('#pbill').innerHTML = c.bill.map(([r, n]) => `<p><small>${r}</small><b>${n.replace(/ · /g, '<br>')}</b></p>`).join('');
   $('#rec').innerHTML = c.rec.map(([y, t, h, m]) => `<li><span class="y">${y}</span><div><p class="t">${h ? `<a href="${h}">${t}</a>` : t}</p><p class="m">${m}</p></div></li>`).join('');
-  const files = [`press/laurel-${lang}-white.png`, `press/laurel-${lang}-black.png`, `press/poster-${lang}.png`, 'og.png'];
+  const files = [`press/laurel-${lang}-white.png`, `press/laurel-${lang}-black.png`, `press/laurel-latinuy-${lang}-white.png`, `press/laurel-latinuy-${lang}-black.png`, `press/poster-${lang}.png`, 'og.png'];
   $('#kit').innerHTML = c.kit.map(([t, f], i) => `<li><a href="${files[i]}">${t}<span>${f}</span></a></li>`).join('');
   const svg = laurelSVG(c.laurel);
   $('#laurelHero').innerHTML = svg; $('#laurelBig').innerHTML = svg;
+  $('#laurelHero2').innerHTML = laurelSVG(c.laurel2, 10.2);
   $('#laurelHero').setAttribute('aria-label', c.laurel.join(', '));
+  $('#laurelHero2').setAttribute('aria-label', c.laurel2.join(', '));
   $('#laurelBig').setAttribute('aria-label', c.laurel.join(', '));
   $('#idn').textContent = c.idn(idn + 1, IDS);
   try { localStorage.setItem('edtm-lang', lang); } catch (e) {}
@@ -434,7 +443,7 @@ html.poster body>*:not(.hero){display:none}
 html.poster .hero{width:1000px;height:1500px;min-height:0;grid-template-rows:auto 1fr auto auto}
 html.poster .langs,html.poster .rb,html.poster .air{display:none}
 html.poster .head{grid-template-columns:1fr;padding-bottom:1rem}
-html.poster .laurel{order:-1;width:270px;margin-bottom:1.5rem}
+html.poster .laurels{order:-1;margin-bottom:1.5rem;gap:1rem;flex-direction:row}html.poster .laurel{width:260px}
 html.poster h1{font-size:7rem}
 html.poster .pbill{display:block;padding:1.6rem var(--pad) 2.6rem;font-stretch:62%;text-transform:uppercase;line-height:1.05;border-top:1px solid rgba(241,240,236,.25);margin:0 var(--pad);padding-left:0;padding-right:0;display:grid;grid-template-columns:repeat(3,auto);gap:1.5rem;justify-content:space-between;align-items:start}
 html.poster .pbill p{margin:0}
