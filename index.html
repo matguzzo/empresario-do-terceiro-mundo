@@ -16,16 +16,16 @@
 /* VOICE   terse, art-house, the matguzzo.com register: Archivo + Rubik on black, one red.
    IDEA    a broadcast: Angelo's web radio and the consultant's signal, two transmitters interfering.
    PICTURE 8×8 Bayer-dithered interference rings, drawn interlaced like the film's 60i footage.
-   COLOUR  near-black #0c0c0b, paper #f1f0ec, matguzzo red #ff2a00. Night film: dark in both themes.
+   COLOUR  taken from the stills: jungle-night ground #0d110e, overcast paper #e6e6df, Guamá river mud #a99174, signal red #ff2a00.
    TYPE    Archivo variable (width 62–125) for everything, Rubik for the rebrands; LAYOUT: poster hero, then a press-book column. */
 @font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
 @font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-italic.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
 @font-face{font-family:"Rubik";src:url("assets/fonts/rubik-latin-wght-normal.woff2") format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:dark;--bg:#0c0c0b;--ink:#f1f0ec;--mut:#a3a09a;--rule:#2b2a27;--red:#ff2a00;--f:"Archivo","Helvetica Neue",Arial,sans-serif;--pad:clamp(1.25rem,4vw,4rem)}
+:root{color-scheme:dark;--bg:#0d110e;--ink:#e6e6df;--mut:#a99174;--rule:#2a2e2b;--river:#a99174;--red:#ff2a00;--f:"Archivo","Helvetica Neue",Arial,sans-serif;--pad:clamp(1.25rem,4vw,4rem)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:330 1.03rem/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:#5a5852}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:#6b5f4c}
 a:hover{text-decoration-color:currentColor}
 a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .lab{font-weight:650;font-stretch:65%;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0}
@@ -37,7 +37,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 <style>
 .hero{position:relative;min-height:max(100svh,600px);display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(20deg,rgba(12,12,11,.94) 18%,rgba(12,12,11,.55) 48%,rgba(12,12,11,0) 78%),linear-gradient(to bottom,rgba(12,12,11,.7),transparent 18%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(20deg,rgba(13,17,14,.94) 18%,rgba(13,17,14,.55) 48%,rgba(13,17,14,0) 78%),linear-gradient(to bottom,rgba(13,17,14,.7),transparent 18%)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem var(--pad)}
 .who{font-weight:800;font-stretch:112%;font-size:1.05rem;text-decoration:none;white-space:nowrap}
 .langs{display:flex;gap:.2rem}
@@ -103,7 +103,28 @@ h1[data-id="4"] span{width:fit-content;background:var(--red);color:var(--bg);pad
 </section>
 
 <style>
-.dial{padding:1.4rem var(--pad) 1.2rem;border-top:1px solid var(--rule);background:#100f0e}
+.frames{padding:clamp(3rem,6vw,5rem) 0 clamp(2rem,4vw,3rem);border-top:1px solid var(--rule)}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0 var(--pad) 1.2rem}
+.fnav{display:flex;align-items:center;gap:.4rem}
+.fnav span{color:var(--mut);font-stretch:75%;font-size:.85rem;font-variant-numeric:tabular-nums;margin-right:.6rem}
+.fnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:none;color:var(--ink);font:500 1.1rem/1 var(--f);cursor:pointer}
+.fnav button:hover{border-color:var(--ink)}
+.strip{display:flex;gap:clamp(.6rem,1.2vw,1rem);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;margin:0;width:min(78vw,1000px);scroll-snap-align:start;position:relative;aspect-ratio:16/9;background:#111611;overflow:hidden}
+.strip img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .5s}
+.strip figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(13,17,14,0) 0 2px,rgba(13,17,14,.34) 2px 3px);transition:opacity .5s}
+.strip figure:hover::after{opacity:0}
+.strip figcaption{position:absolute;left:.8rem;bottom:.6rem;font-weight:650;font-stretch:70%;font-size:.75rem;letter-spacing:.1em;color:var(--ink);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+@media (max-width:600px){.strip figure{width:86vw}}
+</style>
+<section class="frames" id="frames" aria-label="Film stills">
+  <div class="fhead"><p class="lab" data-t="frH">Frames</p><div class="fnav"><span id="fcount">01 / 09</span><button type="button" id="fprev" aria-label="Previous frame">←</button><button type="button" id="fnext" aria-label="Next frame">→</button></div></div>
+  <div class="strip" id="strip" tabindex="0"></div>
+</section>
+
+<style>
+.dial{padding:1.4rem var(--pad) 1.2rem;border-top:1px solid var(--rule);background:#111611}
 .dial svg{display:block;width:100%;height:56px;overflow:visible}
 .dial p{margin:.8rem 0 0;color:var(--mut);font-stretch:85%;font-size:.9rem}
 .dial p b{color:var(--ink);font-weight:600}
@@ -114,13 +135,13 @@ h1[data-id="4"] span{width:fit-content;background:var(--red);color:var(--bg);pad
 </div>
 
 <style>
-.prem{background:var(--red);color:var(--bg);border-top:0}
-.prem .lab{color:rgba(12,12,11,.7)}
-.prem a{text-decoration-color:rgba(12,12,11,.45)}
+.prem{background:var(--river);color:var(--bg);border-top:0}
+.prem .lab{color:rgba(13,17,14,.72)}
+.prem a{text-decoration-color:rgba(13,17,14,.45)}
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,6rem);align-items:center;max-width:78rem}
 .pl{color:var(--bg);max-width:420px;width:100%}
 .pl svg{display:block;width:100%;height:auto}
-.pinfo .date{font-weight:850;font-stretch:118%;font-size:clamp(2.4rem,6.5vw,5.4rem);line-height:.92;letter-spacing:-.035em;margin:.6rem 0 1rem}
+.pinfo .date{font-weight:850;font-stretch:118%;font-size:clamp(2.2rem,4.4vw,3.9rem);line-height:.95;letter-spacing:-.035em;margin:.6rem 0 1rem}
 .pinfo .date small{display:block;font-size:.42em;font-weight:700;letter-spacing:-.01em;margin-top:.35em}
 .pinfo p{margin:0 0 .35rem;font-weight:450;font-size:1.1rem;line-height:1.4}
 .pinfo .fest{font-weight:650;font-stretch:105%;font-size:1.3rem}
@@ -221,7 +242,7 @@ const I = {
   en: {
     air: 'On air', by: 'a film by Mateus Guzzo', meta: 'Brazil · 2026 · 66 min · Documentary fiction',
     rebrand: 'Rebrand', idn: (n, t) => `Identity ${n} of ${t}`,
-    synH: 'Synopsis',
+    synH: 'Synopsis', frH: 'Frames', 
     syn: 'A genre-bending portrait of Angelo Tupinambá, an indigenous media activist who decides to market his web radio station, inspired by a talk at an entrepreneurial hub in Belém do Pará, Brazil. With the help of accidental business consultant Mateus, the partnering team navigates the Amazonian media landscape, devising a new identity for Angelo, this current-day <em>Fitzcarraldo</em>, whose ambitions now turn to cinema.',
     dial: 'web radio · Belém do Pará · on air since June 2006',
     premH: 'World premiere', date: '25 September 2026', time: '6 pm · Teatro Amazonas, Manaus',
@@ -244,7 +265,7 @@ const I = {
   es: {
     air: 'Al aire', by: 'una película de Mateus Guzzo', meta: 'Brasil · 2026 · 66 min · Docuficción',
     rebrand: 'Nueva identidad', idn: (n, t) => `Identidad ${n} de ${t}`,
-    synH: 'Sinopsis',
+    synH: 'Sinopsis', frH: 'Fotogramas', 
     syn: 'Un retrato que desborda los géneros de Angelo Tupinambá, un activista indígena de medios que decide comercializar su radio web, inspirado por una charla en un hub de emprendimiento en Belém do Pará, Brasil. Con la ayuda de Mateus, consultor de negocios por accidente, la flamante sociedad recorre el paisaje mediático amazónico e inventa una nueva identidad para Angelo, este <em>Fitzcarraldo</em> de nuestros días, cuyas ambiciones ahora apuntan al cine.',
     dial: 'radio web · Belém do Pará · al aire desde junio de 2006',
     premH: 'Estreno mundial', date: '25 de septiembre de 2026', time: '18 h · Teatro Amazonas, Manaos',
@@ -267,7 +288,7 @@ const I = {
   pt: {
     air: 'No ar', by: 'um filme de Mateus Guzzo', meta: 'Brasil · 2026 · 66 min · Documentário de ficção',
     rebrand: 'Nova identidade', idn: (n, t) => `Identidade ${n} de ${t}`,
-    synH: 'Sinopse',
+    synH: 'Sinopse', frH: 'Fotogramas', 
     syn: 'Um retrato que embaralha gêneros de Angelo Tupinambá, ativista indígena de mídia que decide comercializar sua rádio web, inspirado por uma palestra num hub de empreendedorismo em Belém do Pará. Com a ajuda do consultor de negócios acidental Mateus, a recém-formada sociedade navega pelo cenário midiático amazônico, inventando uma nova identidade para Angelo, um <em>Fitzcarraldo</em> dos dias de hoje, cujas ambições agora se voltam para o cinema.',
     dial: 'rádio web · Belém do Pará · no ar desde junho de 2006',
     premH: 'Estreia mundial', date: '25 de setembro de 2026', time: '18h · Teatro Amazonas, Manaus',
@@ -363,10 +384,10 @@ function drawDial() {
   const step = W < 520 ? 1 : 0.5;
   for (let f = f0; f <= f1 + 1e-6; f += step) {
     const x = ((f - f0) / (f1 - f0)) * (W - 2) + 1, major = Math.abs(f % 2) < 1e-6;
-    s += `<line x1="${x}" x2="${x}" y1="${major ? 14 : 22}" y2="34" stroke="#5a5852" stroke-width="1"/>`;
-    if (major && (W >= 520 || f % 4 === 0)) s += `<text x="${x}" y="52" fill="#a3a09a" font-size="11" font-family="Archivo" font-stretch="75%" text-anchor="middle">${f}</text>`;
+    s += `<line x1="${x}" x2="${x}" y1="${major ? 14 : 22}" y2="34" stroke="#6b5f4c" stroke-width="1"/>`;
+    if (major && (W >= 520 || f % 4 === 0)) s += `<text x="${x}" y="52" fill="#a99174" font-size="11" font-family="Archivo" font-stretch="75%" text-anchor="middle">${f}</text>`;
   }
-  s += `<line x1="0" x2="${W}" y1="34" y2="34" stroke="#2b2a27"/><line id="needle" x1="0" x2="0" y1="2" y2="40" stroke="#ff2a00" stroke-width="2"/>`;
+  s += `<line x1="0" x2="${W}" y1="34" y2="34" stroke="#2a2e2b"/><line id="needle" x1="0" x2="0" y1="2" y2="40" stroke="#ff2a00" stroke-width="2"/>`;
   sc.innerHTML = s;
   moveNeedle();
 }
@@ -383,6 +404,21 @@ addEventListener('scroll', moveNeedle, { passive: true });
 /* ---------- poster mode (?poster) used to render press/poster-*.png ---------- */
 if (Q.has('poster')) document.documentElement.classList.add('poster');
 
+
+/* ---------- frames ---------- */
+const ALT = ['Angelo Madson Tupinambá in front of a red mural', 'A man on the riverbank speaking into a microphone, a camera in his hand', 'A sound bike with a loudspeaker on a city street in Belém', 'A man in a T-shirt that reads “the future of work today”', 'A bus sign reading Ver-o-Peso at night', 'A wooden boat moored by a house on stilts', 'Angelo sitting on the bow of a boat on the river', 'Angelo in close-up, fist raised to his head', 'Angelo standing in the forest'];
+const strip = $('#strip');
+strip.innerHTML = ALT.map((a, i) => `<figure><img src="assets/stills/still-${String(i + 1).padStart(2, '0')}.webp" alt="${a}" width="1600" height="900" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async"><figcaption>${String(i + 1).padStart(2, '0')}</figcaption></figure>`).join('');
+const figs = [...strip.children];
+let cur = 0;
+function showCount() { $('#fcount').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(figs.length).padStart(2, '0')}`; }
+function go(i) { cur = Math.max(0, Math.min(figs.length - 1, i)); strip.scrollTo({ left: figs[cur].offsetLeft - strip.offsetLeft - parseFloat(getComputedStyle(strip).paddingLeft), behavior: reduce ? 'auto' : 'smooth' }); showCount(); }
+$('#fprev').addEventListener('click', () => go(cur - 1));
+$('#fnext').addEventListener('click', () => go(cur + 1));
+strip.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
+const fio = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > .6) { cur = figs.indexOf(e.target); showCount(); } }); }, { root: strip, threshold: [.6] });
+figs.forEach((f) => fio.observe(f));
+
 /* ---------- broadcast canvas: two transmitters, Bayer-dithered, interlaced ---------- */
 const cv = $('#cv'), cx = cv.getContext('2d');
 const B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + .5) / 64);
@@ -396,7 +432,7 @@ function size() {
   cv.width = W; cv.height = H;
   img = cx.createImageData(W, H); buf = new Uint32Array(img.data.buffer);
 }
-const ON = 0xff002aff, OFF = 0xff0b0c0c, DIM = 0xff0a1a5c; // ABGR little-endian: red, near-black, deep red
+const ON = 0xff002aff, OFF = 0xff0e110d, DIM = 0xff32465a; // red, jungle night, river mud // ABGR little-endian: red, near-black, deep red
 function draw(now) {
   if (!img) return;
   const t = (now - t0) / 1000;
