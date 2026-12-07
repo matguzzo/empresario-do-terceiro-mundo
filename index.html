@@ -60,12 +60,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .langs button{font:700 .85rem/1 var(--f);font-stretch:62%;letter-spacing:.1em;color:rgba(255,255,255,.75);background:none;border:0;padding:.75rem .55rem;min-width:44px;min-height:44px;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .langs button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:.4em}
 .thead{position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad) clamp(1rem,2.5vw,2rem);pointer-events:none;text-shadow:0 2px 24px rgba(0,0,0,.25)}
-h1{margin:0;font-size:clamp(3.4rem,9.4vw,9.8rem);color:#fff;padding-top:.05em}
-h1.d>span{display:flex;line-height:.68;height:.68em}
-h1.d>span:nth-child(1){justify-content:flex-end;padding-right:.5em}
+h1{margin:0 auto;width:fit-content;font-size:clamp(3.4rem,9.4vw,9.8rem);color:#fff;padding-top:.05em}
+h1.d>span{display:flex;line-height:.78;height:.79em}
+h1.d>span:nth-child(1){justify-content:flex-end}
 h1.d>span:nth-child(2){justify-content:flex-start}
 h1.d>span:nth-child(3){justify-content:center}
-h1 .w{position:relative;display:block;line-height:.68}
+h1 .w{position:relative;display:block;line-height:.78}
 h1 .star{position:absolute;left:100%;top:.02em;width:.34em;height:.34em;margin-left:.1em;color:var(--blue);filter:drop-shadow(0 1px 4px rgba(0,0,0,.3))}
 h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:nowrap;text-align:left;font-size:max(.72rem,.08em);line-height:1.15;letter-spacing:.02em}
 @media (max-width:760px){.laurel{width:min(110px,30vw)}h1{font-size:16vw}h1 .names{position:static;display:block;text-align:center;margin:.4em 0 0;font-size:.8rem}}
@@ -81,11 +81,11 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 </header>
 
 <style>
-.intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.4rem;padding:clamp(2.5rem,5vw,4rem) var(--pad)}
-.log{font-weight:450;font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.22;letter-spacing:-.01em;max-width:44rem;margin:0;text-wrap:balance}
+.intro{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2rem;min-height:min(70vh,720px);padding:clamp(4rem,9vw,8rem) var(--pad)}
+.log{font-weight:450;font-size:clamp(1.8rem,4.2vw,3.9rem);line-height:1.12;letter-spacing:-.02em;max-width:62rem;margin:0;text-wrap:balance}
 .trb{font:800 1.05rem/1 var(--f);font-stretch:70%;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:0 1.3rem;min-height:50px;display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;white-space:nowrap}
 .trb:hover{background:var(--blue)}
-.im{font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.04em;font-size:1.05rem;text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-color:var(--blue);}
+.im{font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.05rem,1.4vw,1.35rem);text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-color:var(--blue);}
 .im:hover{color:var(--blue)}
 </style>
 <section class="intro">
@@ -495,7 +495,7 @@ figs.forEach((f) => fio.observe(f));
    moving the mouse cascades a dissolve outward from the cursor into the next still ---------- */
 const cv = $('#cv'), cx = cv.getContext('2d', { willReadFrequently: true });
 const B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + .5) / 64);
-const LV = 12, STEP = 255 / (LV - 1), FADE = 1000, EDGE = .22; // a ball opens at the cursor and covers the picture in about a second
+const LV = 12, STEP = 255 / (LV - 1), FADE = 2400, EDGE = .5; // a wave leaves the cursor; inside its wide band the two pictures interleave
 let W = 0, H = 0, img, buf, live = true, dirty = true;
 const PICS = [8, 16, 7, 17, 1, 13, 9, 3, 15, 2, 10, 5, 4, 14, 11, 12, 6, 18].map(still); // hero sequence: Angelo first
 const pics = PICS.map(() => null), rgbs = PICS.map(() => null);
@@ -548,7 +548,7 @@ const q = (v, th) => { let n = Math.floor(v / STEP + th); n = n < 0 ? 0 : n > LV
 function draw(now) {
   if (!img) return;
   const A = rgbs[cur], Bm = going ? rgbs[nxt] : null;
-  const p = going ? Math.min(1, (now - t0) / FADE) : 0, ew = dmax * EDGE, R = (1 - (1 - p) ** 1.3) * (dmax + ew * 1.2);
+  const p = going ? Math.min(1, (now - t0) / FADE) : 0, ew = dmax * EDGE, R = p * (dmax + ew * 1.1);
   for (let y = 0; y < H; y++) {
     const row = y * W, b8 = (y & 7) * 8, dy = y - oy0;
     for (let x = 0; x < W; x++) {
@@ -559,8 +559,11 @@ function draw(now) {
         if (Bm) {
           // a ball grows from the cursor; the dither matrix frays its rim
           // rough rim: coarse squares and fine grain decide which pixels have already turned over
-          const nb = .55 * hash(x >> 2, y >> 2) + .45 * hash(x >> 4, y >> 4);
-          if (R - Math.sqrt((x - ox0) ** 2 + dy * dy) + (nb - .5) * ew * 1.6 + (th - .5) * ew * .35 > 0) { r = Bm[j]; g = Bm[j + 1]; b = Bm[j + 2]; }
+          const d = Math.sqrt((x - ox0) ** 2 + dy * dy);
+          const nb = .4 * hash(x >> 1, y >> 1) + .35 * hash(x >> 3, y >> 3) + .25 * hash(x >> 5, y >> 5);
+          const k = (R - d) / ew + (nb - .5) * 1.1 + (th - .5) * .2; // <0 old picture, >1 new, between: the mixing band
+          if (k >= 1) { r = Bm[j]; g = Bm[j + 1]; b = Bm[j + 2]; }
+          else if (k > 0) { const pick = hash(x >> 2, (y >> 2) + 7) < k; const m = pick ? .8 : .2, n = 1 - m; r = Bm[j] * m + r * n; g = Bm[j + 1] * m + g * n; b = Bm[j + 2] * m + b * n; }
         }
       }
       buf[i] = 0xff000000 | (q(b, th) << 16) | (q(g, th) << 8) | q(r, th);
@@ -585,7 +588,7 @@ $('#top').addEventListener('pointermove', (e) => {
   if (e.pointerType === 'touch') return;
   if (lastP && !going) travel += Math.hypot(e.clientX - lastP.x, e.clientY - lastP.y);
   lastP = { x: e.clientX, y: e.clientY };
-  if (!going && (armed || travel > 220) && nextPic(...at(e))) { armed = false; travel = 0; }
+  if (!going && (armed || travel > 300) && nextPic(...at(e))) { armed = false; travel = 0; }
 }, { passive: true });
 $('#top').addEventListener('pointerleave', () => { lastP = null; armed = true; });
 $('#top').addEventListener('mouseenter', (e) => { if (!going && nextPic(...at(e))) armed = false; });
