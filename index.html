@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -46,6 +46,27 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 </style>
 </head>
 <body>
+<style>
+.bar{position:fixed;inset:0 0 auto 0;z-index:20;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:1.4rem;padding:0 var(--pad);height:54px;transform:translateY(-100%);transition:transform .35s ease;border-bottom:1px solid #3a3a34}
+.bar.on{transform:none}
+.bar .bt{display:flex;align-items:center;gap:.35em;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:1.25rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.bar .bt svg{width:.6em;height:.6em;color:var(--blue)}
+.bar .bl{display:flex;gap:1.2rem;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.bar .bl::-webkit-scrollbar{display:none}
+.bar .bl a{font-weight:700;font-stretch:70%;text-transform:uppercase;letter-spacing:.06em;font-size:.9rem;text-decoration:none;white-space:nowrap;color:#bdb7a2;padding:.9rem 0;border-bottom:2px solid transparent}
+.bar .bl a:hover,.bar .bl a[aria-current]{color:var(--paper);border-bottom-color:var(--red)}
+.bar .langs button{color:#8f8a77;text-shadow:none;min-width:36px}
+.bar .langs button[aria-pressed=true]{color:var(--paper)}
+html{scroll-padding-top:54px}
+@media (max-width:760px){.bar{gap:.8rem}.bar .bl{display:none}.bar .bt{font-size:1.05rem}.bar .langs{margin-left:auto}}
+</style>
+<nav class="bar" id="bar" aria-label="Sections">
+  <a class="bt" href="#top"><span data-t="short">Empresário do Terceiro Mundo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.7 7.6L12 18l-6.7 4 1.7-7.6L1.2 9.3l7.7-.7z"/></svg></a>
+  <div class="bl">
+    <a href="#synopsis" data-t="nSyn">Sinopse</a><a href="#trailer" data-t="nTr">Trailer</a><a href="#premiere" data-t="nPrem">Estreia</a><a href="#frames" data-t="nPh">Fotografias</a><a href="#credits" data-t="nCr">Créditos</a><a href="#press" data-t="nCo">Contato</a>
+  </div>
+  <div class="langs"><button data-l="en" aria-pressed="false">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="pt" aria-pressed="true">PT</button></div>
+</nav>
 
 <style>
 .hero{position:relative;height:max(100svh,620px);background:#1f201c;overflow:hidden;color:#fff}
@@ -77,7 +98,7 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
     <div class="laurels"><div class="laurel" id="laurelHero" role="img"></div><div class="laurel" id="laurelHero2" role="img"></div></div>
     <nav class="langs" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="pt" aria-pressed="false">PT</button></nav>
   </div>
-  <div class="thead"><h1 class="d" id="title" lang="en"><span>Third</span><span>World</span><span>CEO</span></h1></div>
+  <div class="thead"><h1 class="d" id="title" lang="pt"><span>Empresário</span><span>do Terceiro</span><span>Mundo</span></h1></div>
 </header>
 
 <style>
@@ -89,7 +110,7 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 .im:hover{color:var(--blue)}
 </style>
 <section class="intro">
-  <p class="log" data-t="log">Indigenous media activist partners with a business influencer to monetize his independent web radio as a movie.</p>
+  <p class="log" data-t="log">Midiativista indígena Angelo Madson Tupinambá faz uma parceria com um influenciador de negócios para monetizar sua rádio web como um filme.</p>
   <a class="im" href="https://idademidia.org/">Idade Mídia – Comunicação para Cidadania <span aria-hidden="true">↗</span></a>
 </section>
 
@@ -283,6 +304,7 @@ const NAMES = '<span class="names">Angelo Tupinambá<br>Mateus Guzzo</span>';
 const I = {
   en: {
     title: ['Third', 'World', 'CEO'],
+    short: 'Third World CEO', nSyn: 'Synopsis', nTr: 'Trailer', nPrem: 'Premiere', nPh: 'Photographs', nCr: 'Credits', nCo: 'Contact',
     log: 'Indigenous media activist partners with a business influencer to monetize his independent web radio as a movie.',
     trB: 'Watch trailer', nlLab: 'Email address', nlBtn: 'Get news', nlHint: 'News about screenings and release, a few times a year.', nlOk: 'Thanks, you’re on the list.', nlTodo: 'Sign-ups aren’t connected yet. Write to hello@matguzzo.com and we’ll add you.',
     synH: 'Synopsis', trH: 'Trailer', play: 'Play the trailer', yt: 'Watch on YouTube', frH: 'Photographs',
@@ -310,6 +332,7 @@ const I = {
   },
   es: {
     title: ['Empresario', 'del Tercer', 'Mundo'],
+    short: 'Empresario del Tercer Mundo', nSyn: 'Sinopsis', nTr: 'Tráiler', nPrem: 'Estreno', nPh: 'Fotografías', nCr: 'Créditos', nCo: 'Contacto',
     log: 'Un activista indígena de medios se asocia con un influencer de negocios para monetizar su radio web independiente convirtiéndola en película.',
     trB: 'Ver tráiler', nlLab: 'Correo electrónico', nlBtn: 'Recibir noticias', nlHint: 'Noticias sobre proyecciones y estreno, pocas veces al año.', nlOk: 'Gracias, ya estás en la lista.', nlTodo: 'Las suscripciones aún no están conectadas. Escribe a hello@matguzzo.com y te añadimos.',
     synH: 'Sinopsis', trH: 'Tráiler', play: 'Ver el tráiler', yt: 'Ver en YouTube', frH: 'Fotografías',
@@ -337,6 +360,7 @@ const I = {
   },
   pt: {
     title: ['Empresário', 'do Terceiro', 'Mundo'],
+    short: 'Empresário do Terceiro Mundo', nSyn: 'Sinopse', nTr: 'Trailer', nPrem: 'Estreia', nPh: 'Fotografias', nCr: 'Créditos', nCo: 'Contato',
     log: 'Midiativista indígena Angelo Madson Tupinambá faz uma parceria com um influenciador de negócios para monetizar sua rádio web como um filme.',
     trB: 'Ver trailer', nlLab: 'E-mail', nlBtn: 'Receber notícias', nlHint: 'Notícias sobre exibições e lançamento, poucas vezes por ano.', nlOk: 'Obrigado, você está na lista.', nlTodo: 'As inscrições ainda não estão conectadas. Escreva para hello@matguzzo.com e a gente adiciona você.',
     synH: 'Sinopse', trH: 'Trailer', play: 'Ver o trailer', yt: 'Ver no YouTube', frH: 'Fotografias',
@@ -363,7 +387,7 @@ const I = {
     laurel2: ['Seleção', 'LatinUy 18', 'Festival Internacional de Cine Latino', 'de Uruguay · Punta del Este 2026'],
   },
 };
-let lang = 'en';
+let lang = 'pt';
 
 /* ---------- laurels (also rendered to the PNGs in /press) ---------- */
 function laurelSVG(lines, small = 11.5) {
@@ -396,7 +420,7 @@ window.laurelSVG = (l, which) => which === 2 ? laurelSVG(I[l].laurel2, 10.2) : l
 
 /* ---------- language ---------- */
 function setLang(l) {
-  lang = I[l] ? l : 'en';
+  lang = I[l] ? l : 'pt';
   const c = I[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach((el) => { const v = c[el.dataset.t]; if (typeof v === 'string') el.innerHTML = v; });
@@ -419,7 +443,7 @@ function setLang(l) {
 }
 let start = Q.get('lang');
 if (!start) { try { start = localStorage.getItem('edtm-lang'); } catch (e) {} }
-if (!start) { const nv = (navigator.language || 'en').slice(0, 2); start = nv === 'es' || nv === 'pt' ? nv : 'en'; }
+if (!start) start = 'pt';
 setLang(start);
 document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.l)));
 
@@ -460,6 +484,14 @@ function moveNeedle() {
 const dialRO = new ResizeObserver(drawDial); dialRO.observe(sc);
 addEventListener('scroll', moveNeedle, { passive: true });
 
+
+/* ---------- nav bar: slides in once the hero is mostly out of view; marks the section in view ---------- */
+{ const bar = $('#bar');
+  const hio = new IntersectionObserver((e) => bar.classList.toggle('on', e[0].intersectionRatio < .25), { threshold: [0, .25, .5, 1] });
+  hio.observe($('#top'));
+  const links = [...bar.querySelectorAll('.bl a')];
+  const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach((a) => { const t = document.querySelector(a.hash); if (t) sio.observe(t); }); }
 
 /* ---------- premiere photo: shown once assets/premiere.jpg exists ---------- */
 { const im = $('#pphoto img'), show = () => { if (im.naturalWidth) $('#pphoto').classList.add('on'); };

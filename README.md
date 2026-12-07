@@ -1,6 +1,6 @@
 # Empresário do Terceiro Mundo · Third World CEO
 
-Single-page website for the film by Mateus Guzzo (Brazil, 2026, 66 min). English, Spanish and Portuguese, switchable on the page (`?lang=en|es|pt`).
+Single-page website for the film by Mateus Guzzo (Brazil, 2026, 66 min). Portuguese by default, with English and Spanish (`?lang=pt|en|es`; a visitor’s choice is remembered). A navigation bar slides in once the top image scrolls away.
 
 - `index.html`: the whole site: copy, styles and scripts. All text lives in the `I` object near the top of the script.
 - `assets/fonts/`: Archivo (SIL Open Font License), shared with matguzzo.com.
