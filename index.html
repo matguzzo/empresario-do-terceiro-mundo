@@ -81,7 +81,7 @@ html{scroll-padding-top:54px}
 .langs button{font:700 .85rem/1 var(--f);font-stretch:62%;letter-spacing:.1em;color:rgba(255,255,255,.75);background:none;border:0;padding:.75rem .55rem;min-width:44px;min-height:44px;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .langs button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:.4em}
 .thead{position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad) clamp(1rem,2.5vw,2rem);pointer-events:none;text-shadow:0 2px 24px rgba(0,0,0,.25)}
-h1{margin:0 auto;width:fit-content;font-size:clamp(3.4rem,9.4vw,9.8rem);color:#fff;padding-top:.05em}
+h1{margin:0 auto;width:fit-content;font-size:clamp(3.4rem,9.4vw,6.4rem);color:#fff;padding-top:.05em}
 h1.d>span{display:flex;line-height:.78;height:.79em}
 h1.d>span:nth-child(1){justify-content:flex-end;padding-left:1.3em}
 h1.d>span:nth-child(2){justify-content:flex-start;padding-right:1.3em}
@@ -243,7 +243,7 @@ dl.facts dd{margin:.15rem 0 0;font-weight:500}
 </style>
 <section class="band press" id="press">
   <div class="two">
-    <div><p class="lab" data-t="salesH">Sales agent</p><h2 class="d">Isabella Ricchero</h2><p>Agência Ingá</p></div>
+    <div><p class="lab" data-t="salesH">Sales agent</p><h2 class="d">Isabella Ricchero</h2><p>Agência Ingá</p><p><a href="mailto:isabella@agenciainga.com.br">isabella@agenciainga.com.br</a></p></div>
     <div><p class="lab" data-t="kitH">Press kit</p><ul class="kit" id="kit"></ul></div>
     <div class="news">
       <form class="nl" id="nl" novalidate>
@@ -529,7 +529,7 @@ figs.forEach((f) => fio.observe(f));
    moving the mouse cascades a dissolve outward from the cursor into the next still ---------- */
 const cv = $('#cv'), cx = cv.getContext('2d', { willReadFrequently: true });
 const B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + .5) / 64);
-const LV = 28, STEP = 255 / (LV - 1), FADE = 2600, EDGE = .022; // an uneven front leaves the cursor; a thin, gritty seam separates the two pictures
+const LV = 28, STEP = 255 / (LV - 1), FADE = 2400, EDGE = .06; // a circle grows from the cursor; its rim is a dithered seam between the two pictures
 let W = 0, H = 0, img, buf, live = true, dirty = true;
 const PICS = [8, 16, 7, 17, 1, 13, 9, 3, 15, 2, 10, 5, 4, 14, 11, 12, 6, 18].map(still); // hero sequence: Angelo first
 const pics = PICS.map(() => null), rgbs = PICS.map(() => null);
@@ -590,7 +590,7 @@ const q = (v, th) => { let n = Math.floor(v / STEP + th); n = n < 0 ? 0 : n > LV
 function draw(now) {
   if (!img) return;
   const A = rgbs[cur], Bm = going ? rgbs[nxt] : null;
-  const p = going ? Math.min(1, (now - t0) / FADE) : 0, ew = dmax * EDGE, R = p * dmax * 1.7 - dmax * .18;
+  const p = going ? Math.min(1, (now - t0) / FADE) : 0, ew = dmax * EDGE, R = p * (dmax + ew);
   for (let y = 0; y < H; y++) {
     const row = y * W, b8 = (y & 7) * 8, dy = y - oy0;
     for (let x = 0; x < W; x++) {
@@ -601,11 +601,10 @@ function draw(now) {
         if (Bm) {
           // a ball grows from the cursor; the dither matrix frays its rim
           // rough rim: coarse squares and fine grain decide which pixels have already turned over
-          const dx = x - ox0, d = Math.sqrt(dx * dx + dy * dy), a = Math.atan2(dy, dx);
-          // some directions run ahead of others; a soft field bends the front further
-          const lobes = A1 * Math.sin(2 * a + P1) + A2 * Math.sin(3 * a + P2) + A3 * Math.sin(5 * a + P3);
-          const de = d * (1 - lobes) - vnoise(x, y) * dmax * .18;
-          if (R - de + (hash(x >> 1, y >> 1) - .5) * ew > 0) { r = Bm[j]; g = Bm[j + 1]; b = Bm[j + 2]; }
+          const dx = x - ox0, d = Math.sqrt(dx * dx + dy * dy);
+          // inside the rim each pixel flips by the Bayer matrix plus grain: a dithered seam
+          const k = (R - d) / ew;
+          if (k >= 1 || (k > 0 && k > th * .7 + hash(x >> 1, y >> 1) * .3)) { r = Bm[j]; g = Bm[j + 1]; b = Bm[j + 2]; }
         }
       }
       buf[i] = 0xff000000 | (q(b, th) << 16) | (q(g, th) << 8) | q(r, th);
