@@ -70,7 +70,7 @@ html{scroll-padding-top:54px}
 
 <style>
 .hero{position:relative;height:max(100svh,620px);background:#1f201c;overflow:hidden;color:#fff}
-#cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:crosshair}
+#cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(20,20,18,.5),rgba(20,20,18,0) 22%,rgba(20,20,18,0) 45%,rgba(20,20,18,.7) 100%)}
 .over{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:flex-start;padding:.8rem var(--pad);pointer-events:none}
 .over>*{pointer-events:auto}
@@ -164,7 +164,7 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 @media (max-width:600px){.strip figure{width:86vw}}
 </style>
 <section class="frames" id="frames" aria-label="Film stills">
-  <div class="fhead"><p class="lab" data-t="frH">Photographs</p><div class="fnav"><span id="fcount">01 / 18</span><button type="button" id="fprev" aria-label="Previous frame">←</button><button type="button" id="fnext" aria-label="Next frame">→</button></div></div>
+  <div class="fhead"><p class="lab" data-t="frH">Photographs</p><div class="fnav"><span id="fcount">01 / 30</span><button type="button" id="fprev" aria-label="Previous frame">←</button><button type="button" id="fnext" aria-label="Next frame">→</button></div></div>
   <div class="strip" id="strip" tabindex="0"></div>
 </section>
 
@@ -507,8 +507,8 @@ $('#play').addEventListener('click', () => {
 });
 
 /* ---------- frames ---------- */
-const ALT = { 1: 'Angelo Tupinambá in front of a red mural', 2: 'A man on the riverbank speaking into a microphone, a camera in his hand', 3: 'A sound bike with a loudspeaker on a city street in Belém', 4: 'A man in a T-shirt that reads “the future of work today”', 5: 'A bus sign reading Ver-o-Peso at night', 6: 'A wooden boat moored by a house on stilts', 7: 'Angelo sitting on the bow of a boat on the river', 8: 'Angelo in close-up, fist raised to his head', 9: 'Angelo standing in the forest', 10: 'A passenger boat crossing the river', 11: 'A man drawing on a flip chart at a talk', 12: 'Forest on the riverbank', 13: 'Angelo talking on a boat on the river', 14: 'A street at night in the rain', 15: 'A family in a canoe on the river', 16: 'Angelo in front of a Brazilian flag', 17: 'Angelo in a red shirt on an ironwork staircase', 18: 'A crowd at a party' };
-const ORDER = [10, 2, 1, 16, 3, 5, 14, 4, 11, 17, 12, 6, 15, 13, 7, 8, 9, 18];
+const ALT = { 1: 'Angelo Tupinambá in front of a red mural', 2: 'A man on the riverbank speaking into a microphone, a camera in his hand', 3: 'A sound bike with a loudspeaker on a city street in Belém', 4: 'A man in a T-shirt that reads “the future of work today”', 5: 'A bus sign reading Ver-o-Peso at night', 6: 'A wooden boat moored by a house on stilts', 7: 'Angelo sitting on the bow of a boat on the river', 8: 'Angelo in close-up, fist raised to his head', 9: 'Angelo standing in the forest', 10: 'A passenger boat crossing the river', 11: 'A man drawing on a flip chart at a talk', 12: 'Forest on the riverbank', 13: 'Angelo talking on a boat on the river', 14: 'A street at night in the rain', 15: 'A family in a canoe on the river', 16: 'Angelo in front of a Brazilian flag', 17: 'Angelo in a red shirt on an ironwork staircase', 18: 'A crowd at a party', 19: 'A pier on the river seen from a covered deck', 20: 'A man in a white shirt among palm trees, headphones round his neck', 21: 'An Indigenous elder with red face paint', 22: 'Indigenous leaders at a public event, one filming on a phone', 23: 'Angelo Madson’s press badge for Comunicação para Cidadania', 24: 'Hands holding a phone open on a social media feed', 25: 'A small bottle with a cocktail umbrella and a toy microphone', 26: 'Angelo on a boat on the river', 27: 'Angelo in close-up on the river', 28: 'Mateus Guzzo in close-up', 29: 'Romulo Maiorana Jr. in his office', 30: 'Angelo combing his hair in a mirror' };
+const ORDER = [19, 10, 2, 23, 1, 16, 3, 5, 14, 24, 4, 11, 28, 29, 22, 21, 17, 12, 6, 26, 15, 13, 27, 25, 7, 8, 9, 30, 18, 20];
 const still = (n) => `assets/stills/still-${String(n).padStart(2, '0')}.webp`;
 const strip = $('#strip');
 strip.innerHTML = ORDER.map((n, i) => `<figure><img src="${still(n)}" alt="${ALT[n]}" width="1600" height="900" loading="lazy" decoding="async"><figcaption>${String(i + 1).padStart(2, '0')}</figcaption></figure>`).join('');
@@ -527,16 +527,13 @@ figs.forEach((f) => fio.observe(f));
   addEventListener('pointerup', () => { down = false; strip.classList.remove('drag'); });
   strip.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && strip.scrollWidth > strip.clientWidth) { const max = strip.scrollWidth - strip.clientWidth; if ((e.deltaY > 0 && strip.scrollLeft < max - 1) || (e.deltaY < 0 && strip.scrollLeft > 0)) { e.preventDefault(); strip.scrollLeft += e.deltaY; } } }, { passive: false }); }
 
-/* ---------- hero picture: full-colour stills, finely dithered like printed grain;
-   moving the mouse cascades a dissolve outward from the cursor into the next still ---------- */
+/* ---------- hero picture: the stills, lightly grained, fading one into the next every few seconds ---------- */
 const cv = $('#cv'), cx = cv.getContext('2d', { willReadFrequently: true });
 const B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + .5) / 64);
-const LV = 28, STEP = 255 / (LV - 1), FADE = 2400, EDGE = .06; // a circle grows from the cursor; its rim is a dithered seam between the two pictures
-let W = 0, H = 0, img, buf, live = true, dirty = true;
-const PICS = [8, 16, 7, 17, 1, 13, 9, 3, 15, 2, 10, 5, 4, 14, 11, 12, 6, 18].map(still); // hero sequence: Angelo first
-const pics = PICS.map(() => null), rgbs = PICS.map(() => null);
-const first = Math.max(0, Math.min(PICS.length - 1, (parseInt(Q.get('still'), 10) || 1) - 1));
-let cur = first, nxt = first, going = false, t0 = 0, ox0 = .5, oy0 = .5, dmax = 1;
+const LV = 28, STEP = 255 / (LV - 1), FADE = 1600, HOLD = 5500;
+const PICS = [13, 26, 1, 16, 29, 10, 3, 28, 5, 17, 22, 9, 15, 2, 14, 4, 11, 19, 23, 6, 21, 12, 27, 24, 25, 20, 30, 18, 7, 8].map(still); // opens on Angelo on the boat
+const pics = PICS.map(() => null);
+let W = 0, H = 0, img, buf, live = true, cur = 0, nxt = 0, A = null, Bn = null, t0 = 0, fading = false;
 const off = document.createElement('canvas'), octx = off.getContext('2d', { willReadFrequently: true });
 function rgbOf(i) {
   const im = pics[i]; if (!im || !W) return null;
@@ -544,31 +541,34 @@ function rgbOf(i) {
   const sc = Math.max(W / im.naturalWidth, H / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
   octx.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
   const d = octx.getImageData(0, 0, W, H).data;
-  for (let k = 0; k < d.length; k += 4) { // a little poster punch: saturation and contrast
+  for (let k = 0; k < d.length; k += 4) {
     const l = .299 * d[k] + .587 * d[k + 1] + .114 * d[k + 2];
-    for (let c = 0; c < 3; c++) d[k + c] = Math.max(0, Math.min(255, ((l + (d[k + c] - l) * 1.18) - 128) * 1.06 + 128));
+    for (let c = 0; c < 3; c++) d[k + c] = Math.max(0, Math.min(255, ((l + (d[k + c] - l) * 1.15) - 128) * 1.05 + 128));
   }
   return d;
 }
-function loadPic(i) {
-  if (pics[i] !== null) return;
-  pics[i] = 0;
-  const im = new Image(); im.decoding = 'async';
-  im.onload = () => { pics[i] = im; rgbs[i] = rgbOf(i); dirty = true; };
-  im.src = PICS[i];
+function load(i) {
+  return new Promise((res) => {
+    if (pics[i]) return res(pics[i]);
+    const im = new Image(); im.decoding = 'async';
+    im.onload = () => { pics[i] = im; res(im); }; im.onerror = () => res(null);
+    im.src = PICS[i];
+  });
 }
-loadPic(first);
-setTimeout(() => PICS.forEach((_, i) => loadPic(i)), 300);
-function nextPic(px, py) {
-  if (going) return false;
-  let n = (cur + 1) % PICS.length, tries = 0;
-  while (!rgbs[n] && tries++ < PICS.length) n = (n + 1) % PICS.length;
-  if (!rgbs[n] || n === cur) return false;
-  nxt = n; ox0 = px; oy0 = py;
-  dmax = Math.max(Math.hypot(ox0, oy0), Math.hypot(W - ox0, oy0), Math.hypot(ox0, H - oy0), Math.hypot(W - ox0, H - oy0));
-  going = true; t0 = performance.now(); dirty = true; seedR = (seedR * 48271) % 2147483647;
-  A1 = .12 + Math.random() * .2; A2 = .08 + Math.random() * .15; A3 = .04 + Math.random() * .08; P1 = Math.random() * 6.28; P2 = Math.random() * 6.28; P3 = Math.random() * 6.28;
-  return true;
+const q = (v, th) => { let n = Math.floor(v / STEP + th); n = n < 0 ? 0 : n > LV - 1 ? LV - 1 : n; return Math.round(n * STEP); };
+function draw(m) {
+  if (!img || !A) return;
+  const k1 = 1 - m;
+  for (let y = 0; y < H; y++) {
+    const row = y * W, b8 = (y & 7) * 8;
+    for (let x = 0; x < W; x++) {
+      const i = row + x, j = i * 4, th = B[b8 + (x & 7)];
+      let r = A[j], g = A[j + 1], b = A[j + 2];
+      if (Bn && m > 0) { r = r * k1 + Bn[j] * m; g = g * k1 + Bn[j + 1] * m; b = b * k1 + Bn[j + 2] * m; }
+      buf[i] = 0xff000000 | (q(b, th) << 16) | (q(g, th) << 8) | q(r, th);
+    }
+  }
+  cx.putImageData(img, 0, 0);
 }
 function size() {
   const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
@@ -576,71 +576,29 @@ function size() {
   W = Math.max(40, Math.ceil(r.width * dpr / cell)); H = Math.max(40, Math.ceil(r.height * dpr / cell));
   cv.width = W; cv.height = H;
   img = cx.createImageData(W, H); buf = new Uint32Array(img.data.buffer);
-  for (let i = 0; i < PICS.length; i++) if (pics[i]) rgbs[i] = rgbOf(i);
-  dirty = true;
+  A = rgbOf(cur); Bn = fading ? rgbOf(nxt) : null;
+  draw(0);
 }
-let seedR = 1, A1 = .2, A2 = .15, A3 = .08, P1 = 0, P2 = 0, P3 = 0;
-const VN = 12; // smooth value noise on a coarse grid
-function vnoise(x, y) {
-  const gx = x / (W / VN), gy = y / (H / VN), ix = gx | 0, iy = gy | 0, fx = gx - ix, fy = gy - iy;
-  const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
-  const a = hash(ix, iy + 991), b = hash(ix + 1, iy + 991), c = hash(ix, iy + 992), e = hash(ix + 1, iy + 992);
-  return (a + (b - a) * sx) * (1 - sy) + (c + (e - c) * sx) * sy;
+async function advance() {
+  if (fading || !live) return;
+  nxt = (cur + 1) % PICS.length;
+  if (!(await load(nxt))) { cur = nxt; return; }
+  Bn = rgbOf(nxt); fading = true; t0 = performance.now();
+  load((nxt + 1) % PICS.length);
+  const step = (now) => {
+    const u = Math.min(1, (now - t0) / FADE), m = u * u * (3 - 2 * u);
+    draw(m);
+    if (u < 1) requestAnimationFrame(step);
+    else { cur = nxt; A = Bn; Bn = null; fading = false; }
+  };
+  requestAnimationFrame(step);
 }
-const hash = (a, b) => { let h = (a * 374761393 + b * 668265263 + seedR * 2246822519) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-const q = (v, th) => { let n = Math.floor(v / STEP + th); n = n < 0 ? 0 : n > LV - 1 ? LV - 1 : n; return Math.round(n * STEP); };
-function draw(now) {
-  if (!img) return;
-  const A = rgbs[cur], Bm = going ? rgbs[nxt] : null;
-  const p = going ? Math.min(1, (now - t0) / FADE) : 0, ew = dmax * EDGE, R = p * (dmax + ew);
-  for (let y = 0; y < H; y++) {
-    const row = y * W, b8 = (y & 7) * 8, dy = y - oy0;
-    for (let x = 0; x < W; x++) {
-      const i = row + x, j = i * 4, th = B[b8 + (x & 7)];
-      let r = 31, g = 32, b = 28;
-      if (A) {
-        r = A[j]; g = A[j + 1]; b = A[j + 2];
-        if (Bm) {
-          // a ball grows from the cursor; the dither matrix frays its rim
-          // rough rim: coarse squares and fine grain decide which pixels have already turned over
-          const dx = x - ox0, d = Math.sqrt(dx * dx + dy * dy);
-          // inside the rim each pixel flips by the Bayer matrix plus grain: a dithered seam
-          const k = (R - d) / ew;
-          if (k >= 1 || (k > 0 && k > th * .7 + hash(x >> 1, y >> 1) * .3)) { r = Bm[j]; g = Bm[j + 1]; b = Bm[j + 2]; }
-        }
-      }
-      buf[i] = 0xff000000 | (q(b, th) << 16) | (q(g, th) << 8) | q(r, th);
-    }
-  }
-  cx.putImageData(img, 0, 0);
-  if (going && p >= 1) { going = false; cur = nxt; }
-  dirty = going;
-}
-let last = 0;
-function loop(now) {
-  if (live && dirty && now - last > 16) { draw(now); last = now; }
-  requestAnimationFrame(loop);
-}
-const cvRO = new ResizeObserver(() => { size(); draw(performance.now()); }); cvRO.observe(cv);
-cv.style.cursor = 'crosshair'; $('#top').style.cursor = 'crosshair';
+const cvRO = new ResizeObserver(() => size()); cvRO.observe(cv);
 const io = new IntersectionObserver((e) => { live = e[0].isIntersecting && !document.hidden; }); io.observe(cv);
 document.addEventListener('visibilitychange', () => { live = !document.hidden; });
-let armed = true, travel = 0, lastP = null;
-const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
-$('#top').addEventListener('pointermove', (e) => {
-  if (e.pointerType === 'touch') return;
-  if (lastP && !going) travel += Math.hypot(e.clientX - lastP.x, e.clientY - lastP.y);
-  lastP = { x: e.clientX, y: e.clientY };
-  if (!going && (armed || travel > 300) && nextPic(...at(e))) { armed = false; travel = 0; }
-}, { passive: true });
-$('#top').addEventListener('pointerleave', () => { lastP = null; armed = true; });
-$('#top').addEventListener('mouseenter', (e) => { if (!going && nextPic(...at(e))) armed = false; });
-let lastHover = performance.now();
-$('#top').addEventListener('mousemove', () => { lastHover = performance.now(); }, { passive: true });
-setInterval(() => { if (!reduce && live && !going && performance.now() - lastHover > 12000) nextPic(W * (.25 + Math.random() * .5), H * (.25 + Math.random() * .5)); }, 12000);
-$('#top').addEventListener('click', (e) => { if (!e.target.closest('button,a')) nextPic(...at(e)); });
-if (matchMedia('(hover: none)').matches && !reduce) setInterval(() => { if (live) nextPic(W * Math.random(), H * Math.random()); }, 9000);
-requestAnimationFrame(loop);
+const firstIdx = Math.max(0, Math.min(PICS.length - 1, (parseInt(Q.get('still'), 10) || 1) - 1));
+cur = firstIdx;
+load(cur).then(() => { A = rgbOf(cur); draw(0); load((cur + 1) % PICS.length); setInterval(advance, HOLD + FADE); });
 }
 </script>
 </body>
