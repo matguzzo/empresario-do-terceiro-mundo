@@ -16,11 +16,11 @@
 /* VOICE   the film's own poster: a printed one-sheet, loud title, quiet credits.
    IDEA    the page is the poster continued: cream stock, black condensed capitals, a blue star, full-colour stills.
    PICTURE the stills, finely colour-dithered like printed grain; moving the mouse cascades a dissolve from the cursor to the next frame.
-   COLOUR  poster cream #f6f0d9, ink #1f201c, star blue #3f86d6, shirt red #c8392f. Same paper in light and dark themes.
+   COLOUR  poster cream #f6f0d9, ink #1f201c, Belém flag blue #1f3f8f, shirt red #c8392f; sections alternate paper and ink.
    TYPE    Archivo variable: 62% width, 900 weight, capitals for display; regular width for reading. LAYOUT: poster hero, then a press-book column. */
 @font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
 @font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-italic.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
-:root{color-scheme:light;--paper:#f6f0d9;--paper2:#ece4c8;--ink:#1f201c;--mut:#6e6957;--rule:#d8cfb3;--blue:#3f86d6;--red:#c8392f;--f:"Archivo","Helvetica Neue",Arial,sans-serif;--pad:clamp(1.25rem,4vw,4rem)}
+:root{color-scheme:light;--paper:#f6f0d9;--paper2:#ece4c8;--ink:#1f201c;--mut:#6e6957;--rule:#d8cfb3;--blue:#1f3f8f;--red:#c8392f;--f:"Archivo","Helvetica Neue",Arial,sans-serif;--pad:clamp(1.25rem,4vw,4rem)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:380 1.03rem/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -37,45 +37,49 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 <style>
 .hero{position:relative}
-.top{display:flex;justify-content:flex-end;padding:.6rem var(--pad) 0}
-.langs{display:flex;gap:.1rem}
-.langs button{font:700 .85rem/1 var(--f);font-stretch:62%;letter-spacing:.1em;color:var(--mut);background:none;border:0;padding:.75rem .55rem;min-width:44px;min-height:44px;cursor:pointer}
-.langs button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:.4em}
-.thead{text-align:center;padding:.2rem var(--pad) clamp(1.2rem,2.5vw,2rem)}
-h1{margin:0;font-size:clamp(3.4rem,11.5vw,11.5rem);text-wrap:balance}
-h1>span{display:block}
-h1 .star{display:inline-block;width:.36em;height:.36em;margin-left:.15em;color:var(--blue)}
-h1>span:last-child{position:relative;width:fit-content;margin-inline:auto}
-h1 .names{position:absolute;left:100%;top:.14em;margin-left:.25em;white-space:nowrap;text-align:left;font-size:max(.75rem,.085em);line-height:1.15;letter-spacing:.02em}
-h1 .star{position:absolute;margin-top:.1em}
-h1>span:first-child{position:relative;width:fit-content;margin-inline:auto}
-.laurels{display:flex;justify-content:center;gap:clamp(.5rem,3vw,2.5rem)}
-.laurel{width:clamp(130px,14vw,200px);color:var(--ink)}
-.laurel svg{display:block;width:100%;height:auto}
-.pic{position:relative;height:clamp(320px,62vh,760px);background:#1f201c;overflow:hidden}
+.pic{position:relative;height:clamp(340px,64vh,780px);background:#1f201c;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:crosshair}
+.over{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:flex-start;padding:.8rem var(--pad);pointer-events:none;background:linear-gradient(to bottom,rgba(20,20,18,.45),rgba(20,20,18,0))}
+.over>*{pointer-events:auto}
+.laurels{display:flex;gap:clamp(.4rem,1.5vw,1.2rem);padding-top:.4rem}
+.laurel{width:clamp(110px,12vw,180px);color:#fff;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
+.laurel svg{display:block;width:100%;height:auto}
+.langs{display:flex;gap:.1rem}
+.langs button{font:700 .85rem/1 var(--f);font-stretch:62%;letter-spacing:.1em;color:rgba(255,255,255,.75);background:none;border:0;padding:.75rem .55rem;min-width:44px;min-height:44px;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.langs button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:.4em}
+.thead{padding:clamp(1rem,2.5vw,2rem) var(--pad) 0}
+h1{margin:0;font-size:clamp(3.4rem,13vw,13.5rem);line-height:.78}
+h1>span{display:block}
+h1>span:nth-child(1){text-align:right;padding-right:.5em}
+h1>span:nth-child(2){text-align:left}
+h1>span:nth-child(3),h1>span:last-child:not(:first-child):not(:nth-child(2)){text-align:center}
+h1 .w{position:relative;display:inline-block}
+h1 .star{position:absolute;left:100%;top:.02em;width:.34em;height:.34em;margin-left:.1em;color:var(--blue)}
+h1 .names{position:absolute;left:100%;top:.06em;margin-left:.22em;white-space:nowrap;text-align:left;font-size:max(.72rem,.08em);line-height:1.15;letter-spacing:.02em}
 .below{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(1.2rem,2.5vw,1.8rem);padding:clamp(1.6rem,3.5vw,2.8rem) var(--pad) clamp(2.5rem,5vw,4rem)}
-.log{font-weight:450;font-size:clamp(1.25rem,2.3vw,1.9rem);line-height:1.22;letter-spacing:-.01em;max-width:40rem;margin:0;text-wrap:balance}
+.log{font-weight:450;font-size:clamp(1.25rem,2.3vw,1.9rem);line-height:1.22;letter-spacing:-.01em;max-width:42rem;margin:0;text-wrap:balance}
 .act{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.8rem 1rem}
 .trb{font:800 1.05rem/1 var(--f);font-stretch:70%;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:0 1.3rem;min-height:50px;display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;white-space:nowrap}
-.trb:hover{background:var(--red)}
+.trb:hover{background:var(--blue)}
 .nl{display:grid;grid-template-columns:minmax(0,15rem) auto;align-items:center}
 .nl input{font:400 16px/1 var(--f);color:var(--ink);background:transparent;border:2px solid var(--ink);border-right:0;padding:0 1rem;min-height:50px;width:100%;border-radius:0}
 .nl input::placeholder{color:var(--mut)}
-.nl button{font:800 1.05rem/1 var(--f);font-stretch:70%;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--blue);border:2px solid var(--ink);padding:0 1.1rem;min-height:50px;cursor:pointer;white-space:nowrap;border-radius:0}
+.nl button{font:800 1.05rem/1 var(--f);font-stretch:70%;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--red);border:2px solid var(--ink);padding:0 1.1rem;min-height:50px;cursor:pointer;white-space:nowrap;border-radius:0}
 .nl button:hover{background:var(--ink)}
 .nlmsg{grid-column:1/-1;margin:.4rem 0 0;font-size:.88rem;color:var(--mut);text-align:center}
-@media (max-width:760px){.laurel{width:min(140px,40vw)}.nl{grid-template-columns:minmax(0,1fr) auto;width:100%}.pic{height:56vh}}
+@media (max-width:760px){.laurel{width:min(110px,30vw)}.nl{grid-template-columns:minmax(0,1fr) auto;width:100%}.pic{height:58vh}h1{font-size:16vw}h1 .names{position:static;display:block;text-align:center;margin:.3em 0 0;font-size:.8rem}}
 </style>
 <header class="hero" id="top">
-  <div class="top"><nav class="langs" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="pt" aria-pressed="false">PT</button></nav></div>
-  <div class="thead">
-    <h1 class="d" id="title" lang="en"><span>Third World</span><span>CEO</span></h1>
+  <div class="pic">
+    <canvas id="cv" role="img" aria-label="Stills from the film"></canvas>
+    <div class="over">
+      <div class="laurels"><div class="laurel" id="laurelHero" role="img"></div><div class="laurel" id="laurelHero2" role="img"></div></div>
+      <nav class="langs" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="pt" aria-pressed="false">PT</button></nav>
+    </div>
   </div>
-  <div class="pic"><canvas id="cv" role="img" aria-label="Stills from the film"></canvas></div>
+  <div class="thead"><h1 class="d" id="title" lang="en"><span>Third</span><span>World</span><span>CEO</span></h1></div>
   <div class="below">
     <p class="log" data-t="log">Indigenous media activist partners with a business influencer to monetize his independent web radio as a movie.</p>
-    <div class="laurels"><div class="laurel" id="laurelHero" role="img"></div><div class="laurel" id="laurelHero2" role="img"></div></div>
     <div class="act">
       <a class="trb" href="#trailer"><span aria-hidden="true">▶</span> <span data-t="trB">Watch the trailer</span></a>
       <form class="nl" id="nl" novalidate>
@@ -91,6 +95,8 @@ h1>span:first-child{position:relative;width:fit-content;margin-inline:auto}
 <style>
 .band{padding:clamp(3.5rem,8vw,7rem) var(--pad);border-top:2px solid var(--ink)}
 .grid{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:1.5rem 2rem;max-width:80rem}
+.syn{background:var(--ink);color:var(--paper)}
+.syn .lab{color:#a39d88}
 .syn p:not(.lab){font-weight:380;font-size:clamp(1.35rem,2.6vw,2.2rem);line-height:1.28;letter-spacing:-.012em;margin:0;max-width:54rem;text-wrap:pretty}
 .syn em{font-style:italic}
 @media (max-width:760px){.grid{grid-template-columns:1fr}}
@@ -100,22 +106,17 @@ h1>span:first-child{position:relative;width:fit-content;margin-inline:auto}
 </section>
 
 <style>
-.tv{position:relative;aspect-ratio:16/9;background:#1f201c;max-width:64rem;overflow:hidden}
-.tv button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
-.tv button img{width:100%;height:100%;object-fit:cover;display:block}
-.tv .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.6rem;background:var(--paper);color:var(--ink);font-weight:900;font-stretch:62%;font-size:1.4rem;letter-spacing:.03em;text-transform:uppercase;padding:.9rem 1.4rem;white-space:nowrap}
-.tv button:hover .pb,.tv button:focus-visible .pb{background:var(--blue);color:#fff}
+.tvs{position:relative;background:#1f201c;border-top:2px solid var(--ink)}
+.tv{position:relative;aspect-ratio:16/9;max-height:92vh;width:100%;overflow:hidden}
+.tv button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center}
+.tv button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tv .pb{position:relative;width:clamp(84px,9vw,128px);aspect-ratio:1;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;transition:transform .3s,background .3s}
+.tv .pb svg{width:38%;margin-left:8%}
+.tv button:hover .pb,.tv button:focus-visible .pb{background:var(--red);color:#fff;transform:scale(1.06)}
 .tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.tlink{margin:.9rem 0 0;color:var(--mut);font-size:.92rem}
 </style>
-<section class="band" id="trailer">
-  <div class="grid">
-    <p class="lab" data-t="trH">Trailer</p>
-    <div>
-      <div class="tv" id="tv"><button type="button" id="play"><img src="assets/stills/still-07.webp" alt="" loading="lazy"><span class="pb"><span aria-hidden="true">▶</span> <span data-t="play">Play the trailer</span></span></button></div>
-      <p class="tlink"><a href="https://www.youtube.com/watch?v=j_WfujUe62g" data-t="yt">Watch on YouTube</a></p>
-    </div>
-  </div>
+<section class="tvs" id="trailer">
+  <div class="tv" id="tv"><button type="button" id="play" data-ta="play" aria-label="Play the trailer"><img src="assets/stills/still-07.webp" alt="" loading="lazy"><span class="pb"><svg viewBox="0 0 10 12" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg></span></button></div>
 </section>
 
 <style>
@@ -133,7 +134,7 @@ h1>span:first-child{position:relative;width:fit-content;margin-inline:auto}
 @media (max-width:600px){.strip figure{width:86vw}}
 </style>
 <section class="frames" id="frames" aria-label="Film stills">
-  <div class="fhead"><p class="lab" data-t="frH">Frames</p><div class="fnav"><span id="fcount">01 / 09</span><button type="button" id="fprev" aria-label="Previous frame">←</button><button type="button" id="fnext" aria-label="Next frame">→</button></div></div>
+  <div class="fhead"><p class="lab" data-t="frH">Photographs</p><div class="fnav"><span id="fcount">01 / 09</span><button type="button" id="fprev" aria-label="Previous frame">←</button><button type="button" id="fnext" aria-label="Next frame">→</button></div></div>
   <div class="strip" id="strip" tabindex="0"></div>
 </section>
 
@@ -164,7 +165,6 @@ h1>span:first-child{position:relative;width:fit-content;margin-inline:auto}
   <div class="pgrid">
     <div class="pl" id="laurelBig" role="img"></div>
     <div class="pinfo">
-      <p class="lab" data-t="premH">World premiere</p>
       <p class="date d"><span data-t="date"></span><small data-t="time"></small></p>
       <p class="f" data-t="fest"></p>
       <p class="m" data-t="mostra"></p>
@@ -172,24 +172,12 @@ h1>span:first-child{position:relative;width:fit-content;margin-inline:auto}
   </div>
 </section>
 
-<style>
-.credits{background:var(--paper)}
-.bill{margin:1.6rem auto 0;max-width:72rem;text-align:center;font-stretch:62%;text-transform:uppercase;line-height:1.02;text-wrap:balance}
-.bill p{margin:0 0 .35rem}
-.bill small{font-weight:600;font-size:clamp(.62rem,.9vw,.78rem);letter-spacing:.01em;color:var(--mut);vertical-align:.45em;margin:0 .25em}
-.bill b{font-weight:800;font-size:clamp(1.05rem,2.1vw,1.7rem)}
-dl.facts{margin:3rem auto 0;max-width:72rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:0 1.5rem;border-top:2px solid var(--ink)}
-dl.facts div{padding:.8rem 0;border-bottom:1px solid var(--rule)}
-dl.facts dt{color:var(--mut);font-stretch:70%;font-size:.88rem;text-transform:uppercase;letter-spacing:.06em}
-dl.facts dd{margin:.15rem 0 0;font-weight:500}
-</style>
-<section class="band credits" id="credits">
-  <p class="lab" data-t="credH">Credits</p>
-  <div class="bill" id="bill"></div>
-  <dl class="facts" id="facts"></dl>
-</section>
+
 
 <style>
+.recs{background:var(--ink);color:var(--paper)}
+.recs .lab,.recs .rec .y,.recs .rec .m{color:#a39d88}
+.recs .rec li{border-color:#3a3a34}
 .rec{list-style:none;margin:1rem 0 0;padding:0;max-width:64rem}
 .rec li{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:1.5rem;padding:1.05rem 0;border-top:1px solid var(--rule)}
 .rec .y{font-weight:800;font-stretch:62%;font-size:1rem;line-height:1.8;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -206,22 +194,42 @@ dl.facts dd{margin:.15rem 0 0;font-weight:500}
 .kit a{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;text-decoration:none;font-weight:600}
 .kit a span{color:var(--mut);font-stretch:80%;font-size:.88rem;white-space:nowrap}
 .kit a:hover{color:var(--blue)}
-footer{padding:2.2rem var(--pad);border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;color:var(--mut);font-size:.9rem}
+footer{padding:1.6rem var(--pad) 2rem;background:var(--ink);color:var(--paper);border-top:1px solid #3a3a34;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2.5rem;font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:.04em;font-size:1.3rem}
+footer a{text-decoration:none}
+footer a:hover{color:var(--red)}
 @media (max-width:860px){.press .two{grid-template-columns:1fr}}
 </style>
-<section class="band" id="record">
+<section class="band recs" id="record">
   <p class="lab" data-t="recH">Screenings and record</p>
   <ul class="rec" id="rec"></ul>
 </section>
 <section class="band press" id="press">
   <div class="two">
-    <div><p class="lab" data-t="pressH">Press</p><h2 class="d">Julia Marquez</h2><p data-t="contact">Press contact</p><p><a href="mailto:cajassange@gmail.com">cajassange@gmail.com</a></p></div>
+    <div><p class="lab" data-t="salesH">Sales agent</p><h2 class="d">Isabella Ricchero</h2><p>Agência Ingá</p></div>
     <div><p class="lab" data-t="kitH">Press kit</p><ul class="kit" id="kit"></ul></div>
   </div>
 </section>
+<style>
+.credits{background:var(--ink);color:var(--paper)}
+.credits .bill small,.credits dl.facts dt{color:#a39d88}
+.credits dl.facts{border-top-color:var(--paper)}
+.credits dl.facts div{border-color:#3a3a34}
+.bill{margin:1.6rem auto 0;max-width:72rem;text-align:center;font-stretch:62%;text-transform:uppercase;line-height:1.02;text-wrap:balance}
+.bill p{margin:0 0 .35rem}
+.bill small{font-weight:600;font-size:clamp(.62rem,.9vw,.78rem);letter-spacing:.01em;color:var(--mut);vertical-align:.45em;margin:0 .25em}
+.bill b{font-weight:800;font-size:clamp(1.05rem,2.1vw,1.7rem)}
+dl.facts{margin:3rem auto 0;max-width:72rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:0 1.5rem;border-top:2px solid var(--ink)}
+dl.facts div{padding:.8rem 0;border-bottom:1px solid var(--rule)}
+dl.facts dt{color:var(--mut);font-stretch:70%;font-size:.88rem;text-transform:uppercase;letter-spacing:.06em}
+dl.facts dd{margin:.15rem 0 0;font-weight:500}
+</style>
+<section class="band credits" id="credits">
+  <div class="bill" id="bill"></div>
+  <dl class="facts" id="facts"></dl>
+</section>
 <footer>
-  <span>© 2026 Mateus Guzzo · <a href="https://matguzzo.com/">matguzzo.com</a></span>
-  <span><a href="https://idademidia.org/">idademidia.org</a> · <a href="#top" data-t="up">Back to top</a></span>
+  <a href="https://matguzzo.com/">matguzzo.com</a>
+  <a href="https://idademidia.org/">idademidia.org</a>
 </footer>
 
 <script>
@@ -235,14 +243,14 @@ const NAMES = '<span class="names">Angelo Tupinambá<br>Mateus Guzzo</span>';
 /* ---------- copy ---------- */
 const I = {
   en: {
-    title: ['Third World', 'CEO'],
+    title: ['Third', 'World', 'CEO'],
     log: 'Indigenous media activist partners with a business influencer to monetize his independent web radio as a movie.',
     trB: 'Watch the trailer', nlLab: 'Email address', nlBtn: 'Get news', nlHint: 'News about screenings and release, a few times a year.', nlOk: 'Thanks, you’re on the list.', nlTodo: 'Sign-ups aren’t connected yet. Write to hello@matguzzo.com and we’ll add you.',
-    synH: 'Synopsis', trH: 'Trailer', play: 'Play the trailer', yt: 'Watch on YouTube', frH: 'Frames',
+    synH: 'Synopsis', trH: 'Trailer', play: 'Play the trailer', yt: 'Watch on YouTube', frH: 'Photographs',
     syn: 'A genre-bending portrait of Angelo Tupinambá, an indigenous media activist who decides to market his web radio station, inspired by a talk at an entrepreneurial hub in Belém do Pará, Brazil. With the help of accidental business consultant Mateus, the partnering team navigates the Amazonian media landscape, devising a new identity for Angelo, this current-day <em>Fitzcarraldo</em>, whose ambitions now turn to cinema.',
     dial: 'web radio · Belém do Pará · on air since June 2006',
     premH: 'World premiere', date: '25 September 2026', time: '6 pm · Teatro Amazonas, Manaus', fest: '8th Festival de Cinema da Amazônia – Olhar do Norte', mostra: 'Mostra Amazônia | Longas-Metragens, in the section’s first edition',
-    credH: 'Credits', recH: 'Screenings and record', pressH: 'Press', contact: 'Press contact', kitH: 'Press kit', up: 'Back to top',
+    credH: 'Credits', recH: 'Screenings and record', salesH: 'Sales agent', contact: 'Press contact', kitH: 'Press kit', up: 'Back to top',
     bill: [
       [['', 'Chabu Filmes'], ['presents in association with', 'Films du Carnet and Idade Mídia'], ['an', 'Automat Film'], ['production', '']],
       [['Written, directed and produced by', 'Mateus Guzzo'], ['Co-produced by', 'Angelo Tupinambá, Ruli Moretti and Rodrigo Faustini']],
@@ -250,10 +258,9 @@ const I = {
       [['Sound and original score by', 'Thiago Liguori and Nelson Pinton'], ['A sound production by', 'Que Onda Sound and Vitrola Digital']],
       [['Colour by', 'Isabela Moura and Pedro Ferrarezzi'], ['Screenplay by', 'Mateus Guzzo and Alfredo Suppia']],
     ],
-    facts: [['Original title', '<i>Empresário do Terceiro Mundo</i>'], ['International title', '<i>Third World CEO</i>'], ['Country', 'Brazil'], ['Year', '2026'], ['Running time', '66 min'], ['Genre', 'Documentary fiction'], ['Language', 'Portuguese'], ['Shot', 'Belém do Pará, 2018']],
+    facts: [['Country', 'Brazil'], ['Year', '2026'], ['Running time', '66 min'], ['Genre', 'Documentary fiction'], ['Language', 'Portuguese'], ['Shot', 'Belém do Pará, 2018']],
     rec: [
       ['2026', 'LatinUy 18', 'https://filmfreeway.com/festivals/50323', 'Selected · 18th Festival Internacional de Cine Latino de Uruguay · Punta del Este, 4–8 November'],
-      ['2026', 'World premiere', '#premiere', '8th Festival de Cinema da Amazônia – Olhar do Norte · Mostra Amazônia | Longas-Metragens · Teatro Amazonas, Manaus'],
       ['2026', 'Occupy Cinema Selects', 'https://cinemaoccupy.substack.com/p/occupy-cinema-selects-presents-if', 'Selected alongside <i>If Birds Believed in God</i>, <i>Ambush</i> and <i>Saint-Sacrifice</i>'],
       ['2020', 'A conversation with Angelo Madson', '', 'Public talk with Mateus Guzzo · UC San Diego Visual Arts · online'],
       ['2020', '<i>Third World Manager</i>, MFA thesis', 'https://escholarship.org/uc/item/9g10v8pt', 'UC San Diego · eScholarship'],
@@ -266,11 +273,11 @@ const I = {
     title: ['Empresario', 'del Tercer', 'Mundo'],
     log: 'Un activista indígena de medios se asocia con un influencer de negocios para monetizar su radio web independiente convirtiéndola en película.',
     trB: 'Ver el tráiler', nlLab: 'Correo electrónico', nlBtn: 'Recibir noticias', nlHint: 'Noticias sobre proyecciones y estreno, pocas veces al año.', nlOk: 'Gracias, ya estás en la lista.', nlTodo: 'Las suscripciones aún no están conectadas. Escribe a hello@matguzzo.com y te añadimos.',
-    synH: 'Sinopsis', trH: 'Tráiler', play: 'Ver el tráiler', yt: 'Ver en YouTube', frH: 'Fotogramas',
+    synH: 'Sinopsis', trH: 'Tráiler', play: 'Ver el tráiler', yt: 'Ver en YouTube', frH: 'Fotografías',
     syn: 'Un retrato que desborda los géneros de Angelo Tupinambá, un activista indígena de medios que decide comercializar su radio web, inspirado por una charla en un hub de emprendimiento en Belém do Pará, Brasil. Con la ayuda de Mateus, consultor de negocios por accidente, la flamante sociedad recorre el paisaje mediático amazónico e inventa una nueva identidad para Angelo, este <em>Fitzcarraldo</em> de nuestros días, cuyas ambiciones ahora apuntan al cine.',
     dial: 'radio web · Belém do Pará · al aire desde junio de 2006',
     premH: 'Estreno mundial', date: '25 de septiembre de 2026', time: '18 h · Teatro Amazonas, Manaos', fest: '8.º Festival de Cinema da Amazônia – Olhar do Norte', mostra: 'Mostra Amazônia | Longas-Metragens, en la primera edición de la sección',
-    credH: 'Créditos', recH: 'Proyecciones y trayectoria', pressH: 'Prensa', contact: 'Contacto de prensa', kitH: 'Kit de prensa', up: 'Volver arriba',
+    credH: 'Créditos', recH: 'Proyecciones y trayectoria', salesH: 'Agente de ventas', contact: 'Contacto de prensa', kitH: 'Kit de prensa', up: 'Volver arriba',
     bill: [
       [['', 'Chabu Filmes'], ['presenta en asociación con', 'Films du Carnet e Idade Mídia'], ['una producción', 'Automat Film']],
       [['Escrita, dirigida y producida por', 'Mateus Guzzo'], ['Coproducida por', 'Angelo Tupinambá, Ruli Moretti y Rodrigo Faustini']],
@@ -278,10 +285,9 @@ const I = {
       [['Sonido y banda sonora original de', 'Thiago Liguori y Nelson Pinton'], ['Una producción sonora de', 'Que Onda Sound y Vitrola Digital']],
       [['Color de', 'Isabela Moura y Pedro Ferrarezzi'], ['Guion de', 'Mateus Guzzo y Alfredo Suppia']],
     ],
-    facts: [['Título original', '<i>Empresário do Terceiro Mundo</i>'], ['Título internacional', '<i>Third World CEO</i>'], ['País', 'Brasil'], ['Año', '2026'], ['Duración', '66 min'], ['Género', 'Docuficción'], ['Idioma', 'Portugués'], ['Rodaje', 'Belém do Pará, 2018']],
+    facts: [['País', 'Brasil'], ['Año', '2026'], ['Duración', '66 min'], ['Género', 'Docuficción'], ['Idioma', 'Portugués'], ['Rodaje', 'Belém do Pará, 2018']],
     rec: [
       ['2026', 'LatinUy 18', 'https://filmfreeway.com/festivals/50323', 'Selección · XVIII Festival Internacional de Cine Latino de Uruguay · Punta del Este, 4–8 de noviembre'],
-      ['2026', 'Estreno mundial', '#premiere', '8.º Festival de Cinema da Amazônia – Olhar do Norte · Mostra Amazônia | Longas-Metragens · Teatro Amazonas, Manaos'],
       ['2026', 'Occupy Cinema Selects', 'https://cinemaoccupy.substack.com/p/occupy-cinema-selects-presents-if', 'Seleccionada junto a <i>If Birds Believed in God</i>, <i>Ambush</i> y <i>Saint-Sacrifice</i>'],
       ['2020', 'Conversación con Angelo Madson', '', 'Charla pública con Mateus Guzzo · Artes Visuales, UC San Diego · en línea'],
       ['2020', '<i>Third World Manager</i>, tesis de MFA', 'https://escholarship.org/uc/item/9g10v8pt', 'UC San Diego · eScholarship'],
@@ -292,13 +298,13 @@ const I = {
   },
   pt: {
     title: ['Empresário', 'do Terceiro', 'Mundo'],
-    log: 'Um ativista indígena de mídia se associa a um influenciador de negócios para monetizar sua rádio web independente transformando-a em filme.',
+    log: 'Midiativista indígena Angelo Madson Tupinambá faz uma parceria com um influenciador de negócios para monetizar sua rádio web como um filme.',
     trB: 'Ver o trailer', nlLab: 'E-mail', nlBtn: 'Receber notícias', nlHint: 'Notícias sobre exibições e lançamento, poucas vezes por ano.', nlOk: 'Obrigado, você está na lista.', nlTodo: 'As inscrições ainda não estão conectadas. Escreva para hello@matguzzo.com e a gente adiciona você.',
-    synH: 'Sinopse', trH: 'Trailer', play: 'Ver o trailer', yt: 'Ver no YouTube', frH: 'Fotogramas',
+    synH: 'Sinopse', trH: 'Trailer', play: 'Ver o trailer', yt: 'Ver no YouTube', frH: 'Fotografias',
     syn: 'Um retrato que embaralha gêneros de Angelo Tupinambá, ativista indígena de mídia que decide comercializar sua rádio web, inspirado por uma palestra num hub de empreendedorismo em Belém do Pará. Com a ajuda do consultor de negócios acidental Mateus, a recém-formada sociedade navega pelo cenário midiático amazônico, inventando uma nova identidade para Angelo, um <em>Fitzcarraldo</em> dos dias de hoje, cujas ambições agora se voltam para o cinema.',
     dial: 'rádio web · Belém do Pará · no ar desde junho de 2006',
     premH: 'Estreia mundial', date: '25 de setembro de 2026', time: '18h · Teatro Amazonas, Manaus', fest: '8º Festival de Cinema da Amazônia – Olhar do Norte', mostra: 'Mostra Amazônia | Longas-Metragens, na primeira edição da mostra',
-    credH: 'Créditos', recH: 'Exibições e trajetória', pressH: 'Imprensa', contact: 'Assessoria de imprensa', kitH: 'Kit de imprensa', up: 'Voltar ao topo',
+    credH: 'Créditos', recH: 'Exibições e trajetória', salesH: 'Agente de vendas', contact: 'Assessoria de imprensa', kitH: 'Kit de imprensa', up: 'Voltar ao topo',
     bill: [
       [['', 'Chabu Filmes'], ['apresenta em associação com', 'Films du Carnet e Idade Mídia'], ['uma produção', 'Automat Film']],
       [['Escrito, dirigido e produzido por', 'Mateus Guzzo'], ['Co-produzido por', 'Angelo Tupinambá, Ruli Moretti e Rodrigo Faustini']],
@@ -306,10 +312,9 @@ const I = {
       [['Som e trilha sonora original por', 'Thiago Liguori e Nelson Pinton'], ['Uma produção sonora de', 'Que Onda Sound e Vitrola Digital']],
       [['Cor por', 'Isabela Moura e Pedro Ferrarezzi'], ['Roteiro de', 'Mateus Guzzo e Alfredo Suppia']],
     ],
-    facts: [['Título original', '<i>Empresário do Terceiro Mundo</i>'], ['Título internacional', '<i>Third World CEO</i>'], ['País', 'Brasil'], ['Ano', '2026'], ['Duração', '66 min'], ['Gênero', 'Documentário de ficção'], ['Idioma', 'Português'], ['Filmagem', 'Belém do Pará, 2018']],
+    facts: [['País', 'Brasil'], ['Ano', '2026'], ['Duração', '66 min'], ['Gênero', 'Documentário de ficção'], ['Idioma', 'Português'], ['Filmagem', 'Belém do Pará, 2018']],
     rec: [
       ['2026', 'LatinUy 18', 'https://filmfreeway.com/festivals/50323', 'Seleção · 18º Festival Internacional de Cine Latino de Uruguay · Punta del Este, 4 a 8 de novembro'],
-      ['2026', 'Estreia mundial', '#premiere', '8º Festival de Cinema da Amazônia – Olhar do Norte · Mostra Amazônia | Longas-Metragens · Teatro Amazonas, Manaus'],
       ['2026', 'Occupy Cinema Selects', 'https://cinemaoccupy.substack.com/p/occupy-cinema-selects-presents-if', 'Selecionado ao lado de <i>If Birds Believed in God</i>, <i>Ambush</i> e <i>Saint-Sacrifice</i>'],
       ['2020', 'Conversa com Angelo Madson', '', 'Conversa aberta com Mateus Guzzo · Artes Visuais, UC San Diego · online'],
       ['2020', '<i>Third World Manager</i>, dissertação de MFA', 'https://escholarship.org/uc/item/9g10v8pt', 'UC San Diego · eScholarship'],
@@ -356,10 +361,11 @@ function setLang(l) {
   const c = I[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach((el) => { const v = c[el.dataset.t]; if (typeof v === 'string') el.innerHTML = v; });
+  document.querySelectorAll('[data-ta]').forEach((el) => { const v = c[el.dataset.ta]; if (v) el.setAttribute('aria-label', v); });
   document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
   const h = $('#title'), n = c.title.length;
   h.lang = lang;
-  h.innerHTML = c.title.map((t, i) => `<span>${t}${i === 0 ? STAR : ''}${i === n - 1 ? NAMES : ''}</span>`).join('');
+  h.innerHTML = c.title.map((t, i) => `<span><span class="w">${t}${i === 0 ? STAR : ''}${i === n - 1 ? NAMES : ''}</span></span>`).join('');
   document.title = `${c.title.join(' ')} · ${lang === 'pt' ? 'Third World CEO' : 'Empresário do Terceiro Mundo'}`;
   $('#bill').innerHTML = c.bill.map((row) => `<p>${row.map(([r, nm]) => `${r ? `<small>${r}</small>` : ''}${nm ? `<b>${nm}</b>` : ''}`).join(' ')}</p>`).join('');
   $('#facts').innerHTML = c.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
@@ -441,11 +447,11 @@ figs.forEach((f) => fio.observe(f));
    moving the mouse cascades a dissolve outward from the cursor into the next still ---------- */
 const cv = $('#cv'), cx = cv.getContext('2d', { willReadFrequently: true });
 const B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + .5) / 64);
-const LV = 12, STEP = 255 / (LV - 1), FADE = 3200, SOFT = .3;
+const LV = 12, STEP = 255 / (LV - 1), FADE = 7000, EDGE = .06; // a ball opens at the cursor and spreads over ~7 s
 let W = 0, H = 0, img, buf, live = true, dirty = true;
 const PICS = [...Array(9)].map((_, i) => `assets/stills/still-${String(i + 1).padStart(2, '0')}.webp`);
 const pics = PICS.map(() => null), rgbs = PICS.map(() => null);
-const first = Math.max(0, Math.min(8, (parseInt(Q.get('still'), 10) || 7) - 1));
+const first = Math.max(0, Math.min(8, (parseInt(Q.get('still'), 10) || 8) - 1));
 let cur = first, nxt = first, going = false, t0 = 0, ox0 = .5, oy0 = .5, dmax = 1;
 const off = document.createElement('canvas'), octx = off.getContext('2d', { willReadFrequently: true });
 function rgbOf(i) {
@@ -493,7 +499,7 @@ const q = (v, th) => { let n = Math.floor(v / STEP + th); n = n < 0 ? 0 : n > LV
 function draw(now) {
   if (!img) return;
   const A = rgbs[cur], Bm = going ? rgbs[nxt] : null;
-  const p = going ? (now - t0) / FADE : 0;
+  const p = going ? Math.min(1, (now - t0) / FADE) : 0, ew = dmax * EDGE, R = (1 - (1 - p) ** 1.6) * (dmax + ew);
   for (let y = 0; y < H; y++) {
     const row = y * W, b8 = (y & 7) * 8, dy = y - oy0;
     for (let x = 0; x < W; x++) {
@@ -502,9 +508,8 @@ function draw(now) {
       if (A) {
         r = A[j]; g = A[j + 1]; b = A[j + 2];
         if (Bm) {
-          // the front leaves the cursor and spreads outward; the dither matrix frays its edge
-          const delay = (Math.sqrt((x - ox0) ** 2 + dy * dy) / dmax) * (1 - SOFT) + th * .08;
-          let u = (p - delay) / SOFT; u = u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
+          // a ball grows from the cursor; the dither matrix frays its rim
+          let u = (R - Math.sqrt((x - ox0) ** 2 + dy * dy) + (th - .5) * ew) / ew; u = u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
           if (u > 0) { const v = 1 - u; r = r * v + Bm[j] * u; g = g * v + Bm[j + 1] * u; b = b * v + Bm[j + 2] * u; }
         }
       }
@@ -512,7 +517,7 @@ function draw(now) {
     }
   }
   cx.putImageData(img, 0, 0);
-  if (going && p >= 1 + .1) { going = false; cur = nxt; }
+  if (going && p >= 1) { going = false; cur = nxt; }
   dirty = going;
 }
 let last = 0;
@@ -523,18 +528,16 @@ function loop(now) {
 const cvRO = new ResizeObserver(() => { size(); draw(performance.now()); }); cvRO.observe(cv);
 const io = new IntersectionObserver((e) => { live = e[0].isIntersecting && !document.hidden; }); io.observe(cv);
 document.addEventListener('visibilitychange', () => { live = !document.hidden; });
-let travel = 0, lastP = null;
+let armed = true, travel = 0, lastP = null;
+const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
 cv.addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse') return;
-  if (lastP) travel += Math.hypot(e.clientX - lastP.x, e.clientY - lastP.y);
+  if (lastP && !going) travel += Math.hypot(e.clientX - lastP.x, e.clientY - lastP.y);
   lastP = { x: e.clientX, y: e.clientY };
-  if (travel > 160) {
-    const r = cv.getBoundingClientRect();
-    if (nextPic((e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H)) travel = 0;
-  }
+  if (!going && (armed || travel > 700) && nextPic(...at(e))) { armed = false; travel = 0; }
 }, { passive: true });
-cv.addEventListener('pointerleave', () => { lastP = null; });
-cv.addEventListener('click', (e) => { const r = cv.getBoundingClientRect(); nextPic((e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H); });
+cv.addEventListener('pointerleave', () => { lastP = null; armed = true; });
+cv.addEventListener('click', (e) => nextPic(...at(e)));
 if (matchMedia('(hover: none)').matches) setInterval(() => { if (live) nextPic(W * Math.random(), H * Math.random()); }, 9000);
 requestAnimationFrame(loop);
 }
