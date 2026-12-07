@@ -36,10 +36,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <body>
 
 <style>
-.hero{position:relative}
-.pic{position:relative;height:clamp(340px,64vh,780px);background:#1f201c;overflow:hidden}
+.hero{position:relative;height:max(100svh,620px);background:#1f201c;overflow:hidden;color:#fff}
 #cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:crosshair}
-.over{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:flex-start;padding:.8rem var(--pad);pointer-events:none;background:linear-gradient(to bottom,rgba(20,20,18,.45),rgba(20,20,18,0))}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(20,20,18,.5),rgba(20,20,18,0) 22%,rgba(20,20,18,0) 45%,rgba(20,20,18,.7) 100%)}
+.over{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:flex-start;padding:.8rem var(--pad);pointer-events:none}
 .over>*{pointer-events:auto}
 .laurels{display:flex;gap:clamp(.4rem,1.5vw,1.2rem);padding-top:.4rem}
 .laurel{width:clamp(110px,12vw,180px);color:#fff;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
@@ -47,62 +47,61 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .langs{display:flex;gap:.1rem}
 .langs button{font:700 .85rem/1 var(--f);font-stretch:62%;letter-spacing:.1em;color:rgba(255,255,255,.75);background:none;border:0;padding:.75rem .55rem;min-width:44px;min-height:44px;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .langs button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:.4em}
-.thead{padding:clamp(1rem,2.5vw,2rem) var(--pad) 0}
-h1{margin:0;font-size:clamp(3.4rem,13vw,13.5rem);line-height:.78}
+.thead{position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad) clamp(1rem,2.5vw,2rem);pointer-events:none;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+h1{margin:0;font-size:clamp(3.4rem,13vw,13.5rem);line-height:.74;color:#fff}
 h1>span{display:block}
 h1>span:nth-child(1){text-align:right;padding-right:.5em}
 h1>span:nth-child(2){text-align:left}
-h1>span:nth-child(3),h1>span:last-child:not(:first-child):not(:nth-child(2)){text-align:center}
+h1>span:nth-child(3){text-align:center}
 h1 .w{position:relative;display:inline-block}
-h1 .star{position:absolute;left:100%;top:.02em;width:.34em;height:.34em;margin-left:.1em;color:var(--blue)}
-h1 .names{position:absolute;left:100%;top:.06em;margin-left:.22em;white-space:nowrap;text-align:left;font-size:max(.72rem,.08em);line-height:1.15;letter-spacing:.02em}
-.below{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(1.2rem,2.5vw,1.8rem);padding:clamp(1.6rem,3.5vw,2.8rem) var(--pad) clamp(2.5rem,5vw,4rem)}
-.log{font-weight:450;font-size:clamp(1.25rem,2.3vw,1.9rem);line-height:1.22;letter-spacing:-.01em;max-width:42rem;margin:0;text-wrap:balance}
-.act{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:.8rem 1rem}
-.trb{font:800 1.05rem/1 var(--f);font-stretch:70%;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:0 1.3rem;min-height:50px;display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;white-space:nowrap}
-.trb:hover{background:var(--blue)}
-.nl{display:grid;grid-template-columns:minmax(0,15rem) auto;align-items:center}
-.nl input{font:400 16px/1 var(--f);color:var(--ink);background:transparent;border:2px solid var(--ink);border-right:0;padding:0 1rem;min-height:50px;width:100%;border-radius:0}
-.nl input::placeholder{color:var(--mut)}
-.nl button{font:800 1.05rem/1 var(--f);font-stretch:70%;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--red);border:2px solid var(--ink);padding:0 1.1rem;min-height:50px;cursor:pointer;white-space:nowrap;border-radius:0}
-.nl button:hover{background:var(--ink)}
-.nlmsg{grid-column:1/-1;margin:.4rem 0 0;font-size:.88rem;color:var(--mut);text-align:center}
-@media (max-width:760px){.laurel{width:min(110px,30vw)}.nl{grid-template-columns:minmax(0,1fr) auto;width:100%}.pic{height:58vh}h1{font-size:16vw}h1 .names{position:static;display:block;text-align:center;margin:.3em 0 0;font-size:.8rem}}
+h1 .star{position:absolute;left:100%;top:.02em;width:.34em;height:.34em;margin-left:.1em;color:var(--blue);filter:drop-shadow(0 1px 4px rgba(0,0,0,.3))}
+h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:nowrap;text-align:left;font-size:max(.72rem,.08em);line-height:1.15;letter-spacing:.02em}
+@media (max-width:760px){.laurel{width:min(110px,30vw)}h1{font-size:16vw}h1 .names{position:static;display:block;text-align:center;margin:.4em 0 0;font-size:.8rem}}
 </style>
 <header class="hero" id="top">
-  <div class="pic">
-    <canvas id="cv" role="img" aria-label="Stills from the film"></canvas>
-    <div class="over">
-      <div class="laurels"><div class="laurel" id="laurelHero" role="img"></div><div class="laurel" id="laurelHero2" role="img"></div></div>
-      <nav class="langs" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="pt" aria-pressed="false">PT</button></nav>
-    </div>
+  <canvas id="cv" role="img" aria-label="Stills from the film"></canvas>
+  <div class="shade"></div>
+  <div class="over">
+    <div class="laurels"><div class="laurel" id="laurelHero" role="img"></div><div class="laurel" id="laurelHero2" role="img"></div></div>
+    <nav class="langs" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="pt" aria-pressed="false">PT</button></nav>
   </div>
   <div class="thead"><h1 class="d" id="title" lang="en"><span>Third</span><span>World</span><span>CEO</span></h1></div>
-  <div class="below">
-    <p class="log" data-t="log">Indigenous media activist partners with a business influencer to monetize his independent web radio as a movie.</p>
-    <div class="act">
-      <a class="trb" href="#trailer"><span aria-hidden="true">▶</span> <span data-t="trB">Watch the trailer</span></a>
-      <form class="nl" id="nl" novalidate>
-        <label class="sr" for="nlmail" data-t="nlLab">Email address</label>
-        <input id="nlmail" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
-        <button type="submit" data-t="nlBtn">Get news</button>
-        <p class="nlmsg" id="nlmsg" aria-live="polite" data-t="nlHint">News about screenings and release, a few times a year.</p>
-      </form>
-    </div>
-  </div>
 </header>
+
+<style>
+.dial{padding:1.4rem var(--pad) 1.2rem;background:var(--ink);color:var(--paper)}
+.dial svg{display:block;width:100%;height:56px;overflow:visible}
+.dial p{margin:.8rem 0 0;color:#a39d88;font-stretch:85%;font-size:.92rem}
+.dial p b{color:var(--paper);font-weight:700}
+</style>
+<div class="dial" aria-hidden="true">
+  <svg id="scale"></svg>
+  <p><b>Idade Mídia – Comunicação para Cidadania</b> · <span data-t="dial"></span></p>
+</div>
+
+<style>
+.intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.4rem;padding:clamp(2.5rem,5vw,4rem) var(--pad)}
+.log{font-weight:450;font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.22;letter-spacing:-.01em;max-width:44rem;margin:0;text-wrap:balance}
+.trb{font:800 1.05rem/1 var(--f);font-stretch:70%;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:0 1.3rem;min-height:50px;display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;white-space:nowrap}
+.trb:hover{background:var(--blue)}
+</style>
+<section class="intro">
+  <p class="log" data-t="log">Indigenous media activist partners with a business influencer to monetize his independent web radio as a movie.</p>
+  <a class="trb" href="#trailer"><span aria-hidden="true">▶</span> <span data-t="trB">Watch the trailer</span></a>
+</section>
+
 
 <style>
 .band{padding:clamp(3.5rem,8vw,7rem) var(--pad);border-top:2px solid var(--ink)}
 .grid{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:1.5rem 2rem;max-width:80rem}
 .syn{background:var(--ink);color:var(--paper)}
 .syn .lab{color:#a39d88}
-.syn p:not(.lab){font-weight:380;font-size:clamp(1.35rem,2.6vw,2.2rem);line-height:1.28;letter-spacing:-.012em;margin:0;max-width:54rem;text-wrap:pretty}
+.syn p{margin-inline:auto!important;font-weight:380;font-size:clamp(1.35rem,2.6vw,2.2rem);line-height:1.28;letter-spacing:-.012em;margin:0;max-width:54rem;text-wrap:pretty}
 .syn em{font-style:italic}
 @media (max-width:760px){.grid{grid-template-columns:1fr}}
 </style>
 <section class="band syn" id="synopsis">
-  <div class="grid"><p class="lab" data-t="synH">Synopsis</p><p data-t="syn"></p></div>
+  <p data-t="syn"></p>
 </section>
 
 <style>
@@ -134,20 +133,11 @@ h1 .names{position:absolute;left:100%;top:.06em;margin-left:.22em;white-space:no
 @media (max-width:600px){.strip figure{width:86vw}}
 </style>
 <section class="frames" id="frames" aria-label="Film stills">
-  <div class="fhead"><p class="lab" data-t="frH">Photographs</p><div class="fnav"><span id="fcount">01 / 09</span><button type="button" id="fprev" aria-label="Previous frame">←</button><button type="button" id="fnext" aria-label="Next frame">→</button></div></div>
+  <div class="fhead"><p class="lab" data-t="frH">Photographs</p><div class="fnav"><span id="fcount">01 / 18</span><button type="button" id="fprev" aria-label="Previous frame">←</button><button type="button" id="fnext" aria-label="Next frame">→</button></div></div>
   <div class="strip" id="strip" tabindex="0"></div>
 </section>
 
-<style>
-.dial{padding:1.4rem var(--pad) 1.2rem;border-top:2px solid var(--ink);background:var(--paper2)}
-.dial svg{display:block;width:100%;height:56px;overflow:visible}
-.dial p{margin:.8rem 0 0;color:var(--mut);font-stretch:85%;font-size:.92rem}
-.dial p b{color:var(--ink);font-weight:700}
-</style>
-<div class="dial" aria-hidden="true">
-  <svg id="scale"></svg>
-  <p><b>Idade Mídia – Comunicação para Cidadania</b> · <span data-t="dial"></span></p>
-</div>
+
 
 <style>
 .prem{background:var(--blue);color:#fff;border-top:2px solid var(--ink)}
@@ -226,6 +216,24 @@ dl.facts dd{margin:.15rem 0 0;font-weight:500}
 <section class="band credits" id="credits">
   <div class="bill" id="bill"></div>
   <dl class="facts" id="facts"></dl>
+</section>
+<style>
+.news{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:clamp(2.5rem,5vw,4rem) var(--pad);background:var(--paper);text-align:center}
+.nl{display:grid;grid-template-columns:minmax(0,18rem) auto;align-items:center}
+.nl input{font:400 16px/1 var(--f);color:var(--ink);background:transparent;border:2px solid var(--ink);border-right:0;padding:0 1rem;min-height:50px;width:100%;border-radius:0}
+.nl input::placeholder{color:var(--mut)}
+.nl button{font:800 1.05rem/1 var(--f);font-stretch:70%;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--red);border:2px solid var(--ink);padding:0 1.1rem;min-height:50px;cursor:pointer;white-space:nowrap;border-radius:0}
+.nl button:hover{background:var(--ink)}
+.nlmsg{grid-column:1/-1;margin:.5rem 0 0;font-size:.9rem;color:var(--mut)}
+@media (max-width:600px){.nl{grid-template-columns:minmax(0,1fr) auto;width:100%}}
+</style>
+<section class="news">
+  <form class="nl" id="nl" novalidate>
+    <label class="sr" for="nlmail" data-t="nlLab">Email address</label>
+    <input id="nlmail" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
+    <button type="submit" data-t="nlBtn">Get news</button>
+    <p class="nlmsg" id="nlmsg" aria-live="polite" data-t="nlHint">News about screenings and release, a few times a year.</p>
+  </form>
 </section>
 <footer>
   <a href="https://matguzzo.com/">matguzzo.com</a>
@@ -406,10 +414,10 @@ function drawDial() {
   const step = W < 520 ? 1 : 0.5;
   for (let f = f0; f <= f1 + 1e-6; f += step) {
     const x = ((f - f0) / (f1 - f0)) * (W - 2) + 1, major = Math.abs(f % 2) < 1e-6;
-    s += `<line x1="${x}" x2="${x}" y1="${major ? 14 : 22}" y2="34" stroke="#9b927a" stroke-width="1"/>`;
-    if (major && (W >= 520 || f % 4 === 0)) s += `<text x="${x}" y="52" fill="#6e6957" font-size="11" font-family="Archivo" font-stretch="75%" text-anchor="middle">${f}</text>`;
+    s += `<line x1="${x}" x2="${x}" y1="${major ? 14 : 22}" y2="34" stroke="#6b675a" stroke-width="1"/>`;
+    if (major && (W >= 520 || f % 4 === 0)) s += `<text x="${x}" y="52" fill="#a39d88" font-size="11" font-family="Archivo" font-stretch="75%" text-anchor="middle">${f}</text>`;
   }
-  s += `<line x1="0" x2="${W}" y1="34" y2="34" stroke="#cfc6aa"/><line id="needle" x1="0" x2="0" y1="2" y2="40" stroke="#c8392f" stroke-width="2"/>`;
+  s += `<line x1="0" x2="${W}" y1="34" y2="34" stroke="#3a3a34"/><line id="needle" x1="0" x2="0" y1="2" y2="40" stroke="#c8392f" stroke-width="2"/>`;
   sc.innerHTML = s;
   moveNeedle();
 }
@@ -430,9 +438,11 @@ $('#play').addEventListener('click', () => {
 });
 
 /* ---------- frames ---------- */
-const ALT = ['Angelo Tupinambá in front of a red mural', 'A man on the riverbank speaking into a microphone, a camera in his hand', 'A sound bike with a loudspeaker on a city street in Belém', 'A man in a T-shirt that reads “the future of work today”', 'A bus sign reading Ver-o-Peso at night', 'A wooden boat moored by a house on stilts', 'Angelo sitting on the bow of a boat on the river', 'Angelo in close-up, fist raised to his head', 'Angelo standing in the forest'];
+const ALT = { 1: 'Angelo Tupinambá in front of a red mural', 2: 'A man on the riverbank speaking into a microphone, a camera in his hand', 3: 'A sound bike with a loudspeaker on a city street in Belém', 4: 'A man in a T-shirt that reads “the future of work today”', 5: 'A bus sign reading Ver-o-Peso at night', 6: 'A wooden boat moored by a house on stilts', 7: 'Angelo sitting on the bow of a boat on the river', 8: 'Angelo in close-up, fist raised to his head', 9: 'Angelo standing in the forest', 10: 'A passenger boat crossing the river', 11: 'A man drawing on a flip chart at a talk', 12: 'Forest on the riverbank', 13: 'Angelo talking on a boat on the river', 14: 'A street at night in the rain', 15: 'A family in a canoe on the river', 16: 'Angelo in front of a Brazilian flag', 17: 'Angelo in a red shirt on an ironwork staircase', 18: 'A crowd at a party' };
+const ORDER = [10, 2, 1, 16, 3, 5, 14, 4, 11, 17, 12, 6, 15, 13, 7, 8, 9, 18];
+const still = (n) => `assets/stills/still-${String(n).padStart(2, '0')}.webp`;
 const strip = $('#strip');
-strip.innerHTML = ALT.map((a, i) => `<figure><img src="assets/stills/still-${String(i + 1).padStart(2, '0')}.webp" alt="${a}" width="1600" height="900" loading="lazy" decoding="async"><figcaption>${String(i + 1).padStart(2, '0')}</figcaption></figure>`).join('');
+strip.innerHTML = ORDER.map((n, i) => `<figure><img src="${still(n)}" alt="${ALT[n]}" width="1600" height="900" loading="lazy" decoding="async"><figcaption>${String(i + 1).padStart(2, '0')}</figcaption></figure>`).join('');
 const figs = [...strip.children];
 let fcur = 0;
 const showCount = () => { $('#fcount').textContent = `${String(fcur + 1).padStart(2, '0')} / ${String(figs.length).padStart(2, '0')}`; };
@@ -449,9 +459,9 @@ const cv = $('#cv'), cx = cv.getContext('2d', { willReadFrequently: true });
 const B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + .5) / 64);
 const LV = 12, STEP = 255 / (LV - 1), FADE = 7000, EDGE = .06; // a ball opens at the cursor and spreads over ~7 s
 let W = 0, H = 0, img, buf, live = true, dirty = true;
-const PICS = [...Array(9)].map((_, i) => `assets/stills/still-${String(i + 1).padStart(2, '0')}.webp`);
+const PICS = [8, 16, 7, 17, 1, 13, 9, 3, 15, 2, 10, 5, 4, 14, 11, 12, 6, 18].map(still); // hero sequence: Angelo first
 const pics = PICS.map(() => null), rgbs = PICS.map(() => null);
-const first = Math.max(0, Math.min(8, (parseInt(Q.get('still'), 10) || 8) - 1));
+const first = Math.max(0, Math.min(PICS.length - 1, (parseInt(Q.get('still'), 10) || 1) - 1));
 let cur = first, nxt = first, going = false, t0 = 0, ox0 = .5, oy0 = .5, dmax = 1;
 const off = document.createElement('canvas'), octx = off.getContext('2d', { willReadFrequently: true });
 function rgbOf(i) {
@@ -474,7 +484,7 @@ function loadPic(i) {
   im.src = PICS[i];
 }
 loadPic(first);
-addEventListener('load', () => PICS.forEach((_, i) => loadPic(i)));
+setTimeout(() => PICS.forEach((_, i) => loadPic(i)), 300);
 function nextPic(px, py) {
   if (going) return false;
   let n = (cur + 1) % PICS.length, tries = 0;
@@ -526,18 +536,19 @@ function loop(now) {
   if (!reduce) requestAnimationFrame(loop);
 }
 const cvRO = new ResizeObserver(() => { size(); draw(performance.now()); }); cvRO.observe(cv);
+cv.style.cursor = 'crosshair'; $('#top').style.cursor = 'crosshair';
 const io = new IntersectionObserver((e) => { live = e[0].isIntersecting && !document.hidden; }); io.observe(cv);
 document.addEventListener('visibilitychange', () => { live = !document.hidden; });
 let armed = true, travel = 0, lastP = null;
 const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
-cv.addEventListener('pointermove', (e) => {
-  if (e.pointerType !== 'mouse') return;
+$('#top').addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'touch') return;
   if (lastP && !going) travel += Math.hypot(e.clientX - lastP.x, e.clientY - lastP.y);
   lastP = { x: e.clientX, y: e.clientY };
   if (!going && (armed || travel > 700) && nextPic(...at(e))) { armed = false; travel = 0; }
 }, { passive: true });
-cv.addEventListener('pointerleave', () => { lastP = null; armed = true; });
-cv.addEventListener('click', (e) => nextPic(...at(e)));
+$('#top').addEventListener('pointerleave', () => { lastP = null; armed = true; });
+$('#top').addEventListener('click', (e) => { if (!e.target.closest('button,a')) nextPic(...at(e)); });
 if (matchMedia('(hover: none)').matches) setInterval(() => { if (live) nextPic(W * Math.random(), H * Math.random()); }, 9000);
 requestAnimationFrame(loop);
 }
