@@ -62,6 +62,8 @@ h1[data-id="4"] span{width:fit-content;background:var(--red);color:var(--bg);pad
 .rb{margin-top:1.2rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
 .rb button{font:600 .95rem/1 var(--f);font-stretch:90%;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:.8rem 1.1rem;min-height:44px;border-radius:999px;cursor:pointer}
 .rb button:hover{background:var(--ink);color:var(--bg)}
+.rb .trb{font:700 .95rem/1 var(--f);font-stretch:90%;background:var(--red);color:var(--bg);padding:.8rem 1.1rem;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;text-decoration:none}
+.rb .trb:hover{background:var(--ink)}
 .rb small{color:var(--mut);font-stretch:75%;font-size:.8rem;letter-spacing:.06em}
 .laurels{display:flex;flex-direction:column;gap:.25rem}
 .laurel{width:clamp(140px,15vw,220px);color:var(--ink)}
@@ -81,7 +83,7 @@ h1[data-id="4"] span{width:fit-content;background:var(--red);color:var(--bg);pad
       <h1 id="title" data-id="0" lang="pt"><span>Empresário</span> <span>do Terceiro</span> <span>Mundo</span></h1>
       <p class="sub"><i>Third World CEO</i> · <span data-t="by">a film by Mateus Guzzo</span></p>
       <p class="meta" data-t="meta">Brazil · 2026 · 66 min · Documentary fiction</p>
-      <div class="rb"><button id="rebrand" type="button" data-t="rebrand">Rebrand</button><small id="idn" aria-live="polite"></small></div>
+      <div class="rb"><a class="trb" href="#trailer" data-t="trB">▶ Trailer</a><button id="rebrand" type="button" data-t="rebrand">Rebrand</button><small id="idn" aria-live="polite"></small></div>
     </div>
     <div class="laurels"><div class="laurel" id="laurelHero" role="img"></div><div class="laurel" id="laurelHero2" role="img"></div></div>
   </div>
@@ -102,6 +104,26 @@ h1[data-id="4"] span{width:fit-content;background:var(--red);color:var(--bg);pad
   </div>
 </section>
 
+
+<style>
+.tv{position:relative;aspect-ratio:16/9;background:#111611;max-width:62rem;overflow:hidden}
+.tv button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.tv button img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) brightness(.75)}
+.tv button::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(13,17,14,0) 0 2px,rgba(13,17,14,.34) 2px 3px)}
+.tv .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;display:flex;align-items:center;gap:.7rem;background:var(--red);color:var(--bg);font-weight:750;font-stretch:95%;font-size:1.05rem;padding:.95rem 1.4rem;border-radius:999px;white-space:nowrap}
+.tv button:hover .pb,.tv button:focus-visible .pb{background:var(--ink)}
+.tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tlink{margin:.9rem 0 0;color:var(--mut);font-stretch:85%;font-size:.92rem}
+</style>
+<section class="band" id="trailer">
+  <div class="grid">
+    <p class="lab" data-t="trH">Trailer</p>
+    <div>
+      <div class="tv" id="tv"><button type="button" id="play"><img src="assets/stills/still-07.webp" alt="" loading="lazy"><span class="pb"><span aria-hidden="true">▶</span> <span data-t="play">Play the trailer</span></span></button></div>
+      <p class="tlink"><a href="https://www.youtube.com/watch?v=j_WfujUe62g" data-t="yt">Watch on YouTube</a></p>
+    </div>
+  </div>
+</section>
 <style>
 .frames{padding:clamp(3rem,6vw,5rem) 0 clamp(2rem,4vw,3rem);border-top:1px solid var(--rule)}
 .fhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0 var(--pad) 1.2rem}
@@ -242,7 +264,7 @@ const I = {
   en: {
     air: 'On air', by: 'a film by Mateus Guzzo', meta: 'Brazil · 2026 · 66 min · Documentary fiction',
     rebrand: 'Rebrand', idn: (n, t) => `Identity ${n} of ${t}`,
-    synH: 'Synopsis', frH: 'Frames', 
+    synH: 'Synopsis', trH: 'Trailer', trB: '▶ Trailer', play: 'Play the trailer', yt: 'Watch on YouTube', frH: 'Frames', 
     syn: 'A genre-bending portrait of Angelo Tupinambá, an indigenous media activist who decides to market his web radio station, inspired by a talk at an entrepreneurial hub in Belém do Pará, Brazil. With the help of accidental business consultant Mateus, the partnering team navigates the Amazonian media landscape, devising a new identity for Angelo, this current-day <em>Fitzcarraldo</em>, whose ambitions now turn to cinema.',
     dial: 'web radio · Belém do Pará · on air since June 2006',
     premH: 'World premiere', date: '25 September 2026', time: '6 pm · Teatro Amazonas, Manaus',
@@ -265,7 +287,7 @@ const I = {
   es: {
     air: 'Al aire', by: 'una película de Mateus Guzzo', meta: 'Brasil · 2026 · 66 min · Docuficción',
     rebrand: 'Nueva identidad', idn: (n, t) => `Identidad ${n} de ${t}`,
-    synH: 'Sinopsis', frH: 'Fotogramas', 
+    synH: 'Sinopsis', trH: 'Tráiler', trB: '▶ Tráiler', play: 'Ver el tráiler', yt: 'Ver en YouTube', frH: 'Fotogramas', 
     syn: 'Un retrato que desborda los géneros de Angelo Tupinambá, un activista indígena de medios que decide comercializar su radio web, inspirado por una charla en un hub de emprendimiento en Belém do Pará, Brasil. Con la ayuda de Mateus, consultor de negocios por accidente, la flamante sociedad recorre el paisaje mediático amazónico e inventa una nueva identidad para Angelo, este <em>Fitzcarraldo</em> de nuestros días, cuyas ambiciones ahora apuntan al cine.',
     dial: 'radio web · Belém do Pará · al aire desde junio de 2006',
     premH: 'Estreno mundial', date: '25 de septiembre de 2026', time: '18 h · Teatro Amazonas, Manaos',
@@ -288,7 +310,7 @@ const I = {
   pt: {
     air: 'No ar', by: 'um filme de Mateus Guzzo', meta: 'Brasil · 2026 · 66 min · Documentário de ficção',
     rebrand: 'Nova identidade', idn: (n, t) => `Identidade ${n} de ${t}`,
-    synH: 'Sinopse', frH: 'Fotogramas', 
+    synH: 'Sinopse', trH: 'Trailer', trB: '▶ Trailer', play: 'Ver o trailer', yt: 'Ver no YouTube', frH: 'Fotogramas', 
     syn: 'Um retrato que embaralha gêneros de Angelo Tupinambá, ativista indígena de mídia que decide comercializar sua rádio web, inspirado por uma palestra num hub de empreendedorismo em Belém do Pará. Com a ajuda do consultor de negócios acidental Mateus, a recém-formada sociedade navega pelo cenário midiático amazônico, inventando uma nova identidade para Angelo, um <em>Fitzcarraldo</em> dos dias de hoje, cujas ambições agora se voltam para o cinema.',
     dial: 'rádio web · Belém do Pará · no ar desde junho de 2006',
     premH: 'Estreia mundial', date: '25 de setembro de 2026', time: '18h · Teatro Amazonas, Manaus',
@@ -405,51 +427,99 @@ addEventListener('scroll', moveNeedle, { passive: true });
 if (Q.has('poster')) document.documentElement.classList.add('poster');
 
 
+
+/* ---------- trailer: YouTube loads only when asked ---------- */
+$('#play').addEventListener('click', () => {
+  $('#tv').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/j_WfujUe62g?autoplay=1&rel=0" title="Empresário do Terceiro Mundo, trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+});
 /* ---------- frames ---------- */
 const ALT = ['Angelo Madson Tupinambá in front of a red mural', 'A man on the riverbank speaking into a microphone, a camera in his hand', 'A sound bike with a loudspeaker on a city street in Belém', 'A man in a T-shirt that reads “the future of work today”', 'A bus sign reading Ver-o-Peso at night', 'A wooden boat moored by a house on stilts', 'Angelo sitting on the bow of a boat on the river', 'Angelo in close-up, fist raised to his head', 'Angelo standing in the forest'];
 const strip = $('#strip');
 strip.innerHTML = ALT.map((a, i) => `<figure><img src="assets/stills/still-${String(i + 1).padStart(2, '0')}.webp" alt="${a}" width="1600" height="900" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async"><figcaption>${String(i + 1).padStart(2, '0')}</figcaption></figure>`).join('');
 const figs = [...strip.children];
-let cur = 0;
-function showCount() { $('#fcount').textContent = `${String(cur + 1).padStart(2, '0')} / ${String(figs.length).padStart(2, '0')}`; }
-function go(i) { cur = Math.max(0, Math.min(figs.length - 1, i)); strip.scrollTo({ left: figs[cur].offsetLeft - strip.offsetLeft - parseFloat(getComputedStyle(strip).paddingLeft), behavior: reduce ? 'auto' : 'smooth' }); showCount(); }
-$('#fprev').addEventListener('click', () => go(cur - 1));
-$('#fnext').addEventListener('click', () => go(cur + 1));
-strip.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
-const fio = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > .6) { cur = figs.indexOf(e.target); showCount(); } }); }, { root: strip, threshold: [.6] });
+let fcur = 0;
+function showCount() { $('#fcount').textContent = `${String(fcur + 1).padStart(2, '0')} / ${String(figs.length).padStart(2, '0')}`; }
+function go(i) { fcur = Math.max(0, Math.min(figs.length - 1, i)); strip.scrollTo({ left: figs[fcur].offsetLeft - strip.offsetLeft - parseFloat(getComputedStyle(strip).paddingLeft), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); showCount(); }
+$('#fprev').addEventListener('click', () => go(fcur - 1));
+$('#fnext').addEventListener('click', () => go(fcur + 1));
+strip.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(fcur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(fcur - 1); } });
+const fio = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > .6) { fcur = figs.indexOf(e.target); showCount(); } }); }, { root: strip, threshold: [.6] });
 figs.forEach((f) => fio.observe(f));
 
-/* ---------- broadcast canvas: two transmitters, Bayer-dithered, interlaced ---------- */
-const cv = $('#cv'), cx = cv.getContext('2d');
+/* ---------- broadcast canvas: dithered stills under two drifting transmitters, interlaced ---------- */
+const cv = $('#cv'), cx = cv.getContext('2d', { willReadFrequently: true });
 const B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + .5) / 64);
-let W = 0, H = 0, img, buf, frame = 0, live = true, t0 = performance.now();
-const tgt = { x: .28, y: .3 }, src = { x: .28, y: .3 };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ON = 0xff002aff, OFF = 0xff0e110d, PIC = 0xff66849a, DIM = 0xff283647; // ABGR: signal red, jungle night, river mud, dark mud
+let W = 0, H = 0, img, buf, frame = 0, live = true, t0 = performance.now();
+const src = { x: .3, y: .3 }, tgt = { x: .3, y: .3 };
+let rng = (Date.now() % 2147483647) || 1;
+const rand = () => (rng = (rng * 16807) % 2147483647) / 2147483647;
+function retarget() { tgt.x = .1 + rand() * .8; tgt.y = .1 + rand() * .8; setTimeout(retarget, 7000 + rand() * 6000); }
+retarget();
+
+/* stills: luminance maps at canvas resolution, dissolved through the Bayer matrix */
+const PICS = [...Array(9)].map((_, i) => `assets/stills/still-${String(i + 1).padStart(2, '0')}.webp`);
+const pics = PICS.map(() => null), lums = PICS.map(() => null);
+const first = Math.max(0, Math.min(8, (parseInt(Q.get('still'), 10) || 1) - 1));
+let cur = first, nxt = first, mix = 1, mixStart = 0;
+const off = document.createElement('canvas'), ox = off.getContext('2d', { willReadFrequently: true });
+function lumOf(i) {
+  const im = pics[i]; if (!im || !W) return null;
+  off.width = W; off.height = H;
+  const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+  ox.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  const d = ox.getImageData(0, 0, W, H).data, L = new Float32Array(W * H);
+  for (let j = 0, k = 0; j < L.length; j++, k += 4) { const v = (.2126 * d[k] + .7152 * d[k + 1] + .0722 * d[k + 2]) / 255; L[j] = Math.min(1, Math.max(0, (v - .12) * 1.45)); }
+  return L;
+}
+function loadPic(i) {
+  if (pics[i]) return;
+  const im = new Image(); im.decoding = 'async';
+  im.onload = () => { pics[i] = im; lums[i] = lumOf(i); if (reduce) draw(performance.now()); };
+  im.src = PICS[i]; pics[i] = 0;
+}
+loadPic(first);
+addEventListener('load', () => PICS.forEach((_, i) => loadPic(i)));
+function nextPic() {
+  if (mix < 1) return;
+  let n = (cur + 1) % PICS.length, tries = 0;
+  while (!lums[n] && tries++ < PICS.length) n = (n + 1) % PICS.length;
+  if (!lums[n] || n === cur) return;
+  nxt = n; mix = reduce ? 1 : 0; mixStart = performance.now();
+  if (reduce) { cur = nxt; draw(performance.now()); }
+}
+
 function size() {
   const r = cv.getBoundingClientRect();
   const cell = Math.max(3, Math.ceil(Math.sqrt((r.width * r.height) / 95000)));
   W = Math.max(40, Math.ceil(r.width / cell)); H = Math.max(40, Math.ceil(r.height / cell));
   cv.width = W; cv.height = H;
   img = cx.createImageData(W, H); buf = new Uint32Array(img.data.buffer);
+  for (let i = 0; i < PICS.length; i++) if (pics[i]) lums[i] = lumOf(i);
 }
-const ON = 0xff002aff, OFF = 0xff0e110d, DIM = 0xff32465a; // red, jungle night, river mud // ABGR little-endian: red, near-black, deep red
 function draw(now) {
   if (!img) return;
   const t = (now - t0) / 1000;
-  src.x += (tgt.x - src.x) * .04; src.y += (tgt.y - src.y) * .04;
-  const ax = W * .76, ay = H * .52;
-  const bx = W * (src.x + .03 * Math.sin(t * .4)), by = H * (src.y + .03 * Math.cos(t * .33));
-  const k = 0.2 * Math.max(1, 300 / Math.max(W, H)) ** .5, field = frame & 1;
+  if (!reduce) { src.x += (tgt.x - src.x) * .006; src.y += (tgt.y - src.y) * .006; }
+  if (mix < 1) { mix = Math.min(1, (now - mixStart) / 1600); if (mix >= 1) cur = nxt; }
+  const La = lums[cur], Lb = mix < 1 ? lums[nxt] : null;
+  const ax = W * (.76 + .04 * Math.sin(t * .05)), ay = H * (.52 + .05 * Math.cos(t * .043));
+  const bx = W * src.x, by = H * src.y;
+  const k = 0.2 * Math.max(1, 300 / Math.max(W, H)) ** .5, field = frame & 1, ph = t * 1.1;
   let seed = (frame * 2654435761) >>> 0;
   for (let y = 0; y < H; y++) {
-    const dya = y - ay, dyb = y - by, row = y * W, lace = ((y + field) & 1) ? .58 : 1, b8 = (y & 7) * 8;
+    const dya = y - ay, dyb = y - by, row = y * W, lace = ((y + field) & 1) ? .6 : 1, b8 = (y & 7) * 8, b8r = ((y + 3) & 7) * 8;
     for (let x = 0; x < W; x++) {
+      const i = row + x, th = B[b8 + (x & 7)], th2 = B[b8r + ((x + 5) & 7)];
       const da = Math.sqrt((x - ax) ** 2 + dya * dya), db = Math.sqrt((x - bx) ** 2 + dyb * dyb);
-      const w = Math.sin(da * k - t * 2.1) / (1 + da * .018) + Math.sin(db * k - t * 2.1 + 1.4) / (1 + db * .02);
+      const w = Math.sin(da * k - ph) / (1 + da * .008) + Math.sin(db * k - ph + 1.4) / (1 + db * .01);
       seed = (seed * 1664525 + 1013904223) >>> 0;
-      let v = (.36 + .42 * w + ((seed >>> 24) / 255 - .5) * .22) * lace * (.5 + .55 * (x / W));
-      const th = B[b8 + (x & 7)];
-      buf[row + x] = v > th ? ON : v > th * .55 ? DIM : OFF;
+      const g = ((seed >>> 24) / 255 - .5) * .2, side = .45 + .6 * (x / W);
+      const L = Lb && th < mix ? Lb : La;
+      const p = L ? (L[i] + g) * lace * side : 0;
+      const r = (.5 * w - .02 + g) * lace * side;
+      buf[i] = r > th2 ? ON : p > th ? PIC : (L ? (p > th * .45 ? DIM : OFF) : (r > th2 * .5 ? DIM : OFF));
     }
   }
   cx.putImageData(img, 0, 0);
@@ -457,18 +527,22 @@ function draw(now) {
 }
 let last = 0;
 function loop(now) {
-  if (live && now - last > 33) { draw(now); last = now; }
+  if (live && now - last > 40) { draw(now); last = now; }
   if (!reduce) requestAnimationFrame(loop);
 }
 const cvRO = new ResizeObserver(() => { size(); draw(performance.now()); }); cvRO.observe(cv);
 const io = new IntersectionObserver((e) => { live = e[0].isIntersecting && !document.hidden; }); io.observe(cv);
 document.addEventListener('visibilitychange', () => { live = !document.hidden; });
-addEventListener('pointermove', (e) => {
-  const r = cv.getBoundingClientRect();
-  tgt.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-  tgt.y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-  if (reduce) { src.x = tgt.x; src.y = tgt.y; draw(performance.now()); }
+/* hover the hero to change the picture; touch screens advance on their own */
+let travel = 0, lastP = null;
+$('#top').addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  if (lastP) travel += Math.hypot(e.clientX - lastP.x, e.clientY - lastP.y);
+  lastP = { x: e.clientX, y: e.clientY };
+  if (travel > 380) { travel = 0; nextPic(); }
 }, { passive: true });
+$('#top').addEventListener('pointerleave', () => { lastP = null; });
+if (matchMedia('(hover: none)').matches && !Q.has('poster')) setInterval(() => { if (live) nextPic(); }, 9000);
 requestAnimationFrame(loop);
 }
 </script>
