@@ -63,7 +63,7 @@ html{scroll-padding-top:54px}
 <nav class="bar" id="bar" aria-label="Sections">
   <a class="bt" href="#top"><span data-t="short">Empresário do Terceiro Mundo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.7 7.6L12 18l-6.7 4 1.7-7.6L1.2 9.3l7.7-.7z"/></svg></a>
   <div class="bl">
-    <a href="#synopsis" data-t="nSyn">Sinopse</a><a href="#trailer" data-t="nTr">Trailer</a><a href="#frames" data-t="nPh">Fotografias</a><a href="#premiere" data-t="nPrem">Estreia</a><a href="#credits" data-t="nCr">Créditos</a><a href="#press" data-t="nCo">Contato</a>
+    <a href="#synopsis" data-t="nSyn">Sinopse</a><a href="#trailer" data-t="nTr">Trailer</a><a href="#frames" data-t="nPh">Fotografias</a><a href="#credits" data-t="nCr">Créditos</a><a href="#premiere" data-t="nPrem">Estreia</a><a href="#press" data-t="nCo">Contato</a>
   </div>
   <div class="langs"><button data-l="en" aria-pressed="false">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="pt" aria-pressed="true">PT</button></div>
 </nav>
@@ -169,6 +169,24 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 </section>
 
 <style>
+.credits{background:var(--ink);color:var(--paper)}
+.credits .bill small,.credits dl.facts dt{color:#a39d88}
+.credits dl.facts{border-top-color:var(--paper)}
+.credits dl.facts div{border-color:#3a3a34}
+.bill{margin:1.6rem auto 0;max-width:72rem;text-align:center;font-stretch:62%;text-transform:uppercase;line-height:1.02;text-wrap:balance}
+.bill p{margin:0 0 .35rem}
+.bill small{font-weight:600;font-size:clamp(.62rem,.9vw,.78rem);letter-spacing:.01em;color:var(--mut);vertical-align:.45em;margin:0 .25em}
+.bill b{font-weight:800;font-size:clamp(1.05rem,2.1vw,1.7rem)}
+dl.facts{margin:3rem auto 0;max-width:72rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:0 1.5rem;border-top:2px solid var(--ink)}
+dl.facts div{padding:.8rem 0;border-bottom:1px solid var(--rule)}
+dl.facts dt{color:var(--mut);font-stretch:70%;font-size:.88rem;text-transform:uppercase;letter-spacing:.06em}
+dl.facts dd{margin:.15rem 0 0;font-weight:500}
+</style>
+<section class="band credits" id="credits">
+  <div class="bill" id="bill"></div>
+</section>
+
+<style>
 .prem{background:var(--blue);color:#fff;border-top:2px solid var(--ink)}
 .prem .lab{color:rgba(255,255,255,.8)}
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;max-width:80rem;margin:0 auto}
@@ -193,23 +211,7 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 
 
 
-<style>
-.credits{background:var(--ink);color:var(--paper)}
-.credits .bill small,.credits dl.facts dt{color:#a39d88}
-.credits dl.facts{border-top-color:var(--paper)}
-.credits dl.facts div{border-color:#3a3a34}
-.bill{margin:1.6rem auto 0;max-width:72rem;text-align:center;font-stretch:62%;text-transform:uppercase;line-height:1.02;text-wrap:balance}
-.bill p{margin:0 0 .35rem}
-.bill small{font-weight:600;font-size:clamp(.62rem,.9vw,.78rem);letter-spacing:.01em;color:var(--mut);vertical-align:.45em;margin:0 .25em}
-.bill b{font-weight:800;font-size:clamp(1.05rem,2.1vw,1.7rem)}
-dl.facts{margin:3rem auto 0;max-width:72rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:0 1.5rem;border-top:2px solid var(--ink)}
-dl.facts div{padding:.8rem 0;border-bottom:1px solid var(--rule)}
-dl.facts dt{color:var(--mut);font-stretch:70%;font-size:.88rem;text-transform:uppercase;letter-spacing:.06em}
-dl.facts dd{margin:.15rem 0 0;font-weight:500}
-</style>
-<section class="band credits" id="credits">
-  <div class="bill" id="bill"></div>
-</section>
+
 
 <style>
 .recs{background:var(--ink);color:var(--paper)}
