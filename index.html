@@ -101,7 +101,7 @@ h1.d>span:nth-child(3){justify-content:center}
 h1 .w{position:relative;display:block;line-height:.78}
 h1 .star{position:absolute;left:100%;top:.02em;width:.34em;height:.34em;margin-left:.1em;color:var(--blue);filter:drop-shadow(0 1px 4px rgba(0,0,0,.3))}
 h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:nowrap;text-align:left;font-size:max(.72rem,.08em);line-height:1.15;letter-spacing:.02em}
-@media (max-width:760px){.laurel{width:min(110px,30vw)}h1{font-size:13.5vw}.thead{padding-bottom:calc(2.2rem + 100lvh - 100svh)}h1.d>span:nth-child(1){padding-left:.6em}h1.d>span:nth-child(2){padding-right:.6em}h1 .names{position:static;display:block;text-align:center;margin:.4em 0 0;font-size:.8rem}}
+@media (max-width:760px){.laurel{width:min(110px,30vw)}h1{font-size:13.5vw}.thead{padding-bottom:calc(4.2rem + 100lvh - 100svh)}h1.d>span:nth-child(1){padding-left:.6em}h1.d>span:nth-child(2){padding-right:.6em}h1 .names{position:static;display:block;text-align:center;margin:.4em 0 0;font-size:.8rem}}
 </style>
 <header class="hero" id="top">
   <canvas id="cv" role="img" aria-label="Stills from the film"></canvas>
@@ -548,7 +548,9 @@ const FX = { 1: .45, 2: .5, 3: .62, 4: .44, 5: .56, 6: .56, 7: .58, 8: .45, 9: .
 const PICS = SEQ.map(still);
 const pics = PICS.map(() => null);
 let W = 0, H = 0, img, buf, live = true, cur = 0, nxt = 0, A = null, Bn = null, tf = 0, fading = false, raf = 0, last = 0;
-const KB = reduce ? 1 : 1.05, DUR = HOLD + 2 * FADE; // ken burns: each still drifts 5% over the time it is on screen
+const KB = reduce ? 1 : 1.05, DUR = HOLD + 2 * FADE;
+const GR = reduce ? 0 : .55, NZ = new Float32Array(65536); for (let k = 0; k < 65536; k++) NZ[k] = (Math.random() + Math.random() - 1) * GR; // film grain: a little noise in the dither threshold, reshuffled every frame
+let gx = 0, gy = 0; // ken burns: each still drifts 5% over the time it is on screen
 const off = document.createElement('canvas'), octx = off.getContext('2d', { willReadFrequently: true });
 function srcOf(i, t0) {
   const im = pics[i]; if (!im || !W) return null;
@@ -585,11 +587,13 @@ function draw(now, m) {
   if (!img || !A) return;
   frame(A, now);
   const two = Bn && m > 0; if (two) frame(Bn, now);
+  gx = Math.random() * 256 | 0; gy = Math.random() * 256 | 0;
   const a = A.d, ac = A.cols, b = two ? Bn.d : null, bc = two ? Bn.cols : null, k1 = 1 - m;
   for (let y = 0; y < H; y++) {
     const row = y * W, b8 = (y & 7) * 8, ar = A.rows[y], br = two ? Bn.rows[y] : 0;
+    const nr = ((y + gy) & 255) << 8;
     for (let x = 0; x < W; x++) {
-      const th = B[b8 + (x & 7)], ja = ar + ac[x];
+      const th = B[b8 + (x & 7)] + NZ[nr | ((x + gx) & 255)], ja = ar + ac[x];
       let r = a[ja], g = a[ja + 1], bl = a[ja + 2];
       if (two) { const jb = br + bc[x]; r = r * k1 + b[jb] * m; g = g * k1 + b[jb + 1] * m; bl = bl * k1 + b[jb + 2] * m; }
       buf[row + x] = 0xff000000 | (q(bl, th) << 16) | (q(g, th) << 8) | q(r, th);
@@ -613,9 +617,9 @@ function size() {
   cv.width = W; cv.height = H;
   img = cx.createImageData(W, H); buf = new Uint32Array(img.data.buffer);
   const now = performance.now();
-  if (A) A = srcOf(cur, A.t0);
+  A = srcOf(cur, A ? A.t0 : now);
   if (fading) Bn = srcOf(nxt, Bn ? Bn.t0 : tf);
-  draw(now, fading ? mix(now) : 0);
+  draw(now, fading ? mix(now) : 0); kick();
 }
 async function advance() {
   if (fading || !live) return;
