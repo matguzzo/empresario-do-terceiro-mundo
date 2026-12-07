@@ -7,7 +7,7 @@ Single-page website for the film by Mateus Guzzo (Brazil, 2026, 66 min). English
 - `press/`: world-premiere and LatinUy 18 laurels (white and black, transparent PNG, per language) and 2:3 posters per language.
 - `og.png`: social preview card.
 
-The hero is a live drawing: nine film stills, dithered with an 8×8 Bayer matrix and drawn interlaced after the film’s 60i footage, under two slowly drifting radio transmitters (the radio and the consultant). Moving the mouse across it dissolves to the next still; touch screens advance on their own. `?still=1–9` picks the first frame. "Rebrand" cycles the title through five identities.
+The hero holds only the title (per language), logline, laurels, trailer button and newsletter sign-up. Behind it, nine film stills are colour-dithered (8×8 Bayer, 5 levels per channel) and drawn interlaced after the film’s 60i footage, with two slowly drifting radio rings shimmering through. Moving the mouse over it starts a slow dissolve to the next still; touch screens advance on their own. The newsletter form needs a subscribe URL in `NEWSLETTER_ACTION`. `?still=1–9` picks the first frame.
 
 Posters are the page itself in poster mode: open `index.html?lang=pt&poster` at 1000×1500 and screenshot at 2×.
 

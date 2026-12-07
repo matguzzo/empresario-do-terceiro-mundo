@@ -15,9 +15,9 @@
 <style>
 /* VOICE   terse, art-house, the matguzzo.com register: Archivo + Rubik on black, one red.
    IDEA    a broadcast: Angelo's web radio and the consultant's signal, two transmitters interfering.
-   PICTURE 8×8 Bayer-dithered interference rings, drawn interlaced like the film's 60i footage.
+   PICTURE the film's stills, colour-dithered (8×8 Bayer, 5 levels per channel), interlaced like the 60i footage, with radio rings shimmering through.
    COLOUR  taken from the stills: jungle-night ground #0d110e, overcast paper #e6e6df, Guamá river mud #a99174, signal red #ff2a00.
-   TYPE    Archivo variable (width 62–125) for everything, Rubik for the rebrands; LAYOUT: poster hero, then a press-book column. */
+   TYPE    Archivo variable (width 62–125); LAYOUT: poster hero (title, logline, laurels, trailer, newsletter), then a press-book column. */
 @font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
 @font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-italic.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
 @font-face{font-family:"Rubik";src:url("assets/fonts/rubik-latin-wght-normal.woff2") format("woff2");font-weight:300 900;font-display:swap}
@@ -38,52 +38,50 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 .hero{position:relative;min-height:max(100svh,600px);display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(20deg,rgba(13,17,14,.94) 18%,rgba(13,17,14,.55) 48%,rgba(13,17,14,0) 78%),linear-gradient(to bottom,rgba(13,17,14,.7),transparent 18%)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem var(--pad)}
-.who{font-weight:800;font-stretch:112%;font-size:1.05rem;text-decoration:none;white-space:nowrap}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:1rem;padding:1rem var(--pad)}
 .langs{display:flex;gap:.2rem}
 .langs button{font:650 .8rem/1 var(--f);font-stretch:75%;letter-spacing:.08em;color:var(--mut);background:none;border:0;padding:.75rem .55rem;min-width:44px;min-height:44px;cursor:pointer}
 .langs button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:.4em}
 .langs button:hover{color:var(--ink)}
-.air{display:flex;align-items:center;gap:.5rem;justify-self:end;padding:0 var(--pad)}
-.air i{width:.6rem;height:.6rem;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:blink 1.6s steps(2,jump-none) infinite}
-@keyframes blink{50%{opacity:.25}}
 .head{align-self:end;padding:0 var(--pad) clamp(1.5rem,4vw,3rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:end}
-h1{margin:0 0 1.1rem;font-weight:850;font-stretch:122%;font-size:clamp(2.6rem,8.6vw,8.6rem);line-height:.9;letter-spacing:-.035em;text-wrap:balance;transition:font-weight .6s,font-stretch .6s,color .4s,letter-spacing .6s,background-color .4s}
+h1{margin:0 0 1rem;font-weight:850;font-stretch:122%;font-size:clamp(2.6rem,8.6vw,8.6rem);line-height:.9;letter-spacing:-.035em;text-wrap:balance}
 h1 span{display:block}
-h1[data-id="1"]{font-weight:200;font-stretch:62%;letter-spacing:.02em;text-transform:uppercase;color:var(--red)}
-h1[data-id="2"]{font-family:"Rubik",var(--f);font-weight:800;text-transform:lowercase;letter-spacing:-.05em}
-h1[data-id="2"] span:last-child::after{content:".";color:var(--red)}
-h1[data-id="3"]{font-style:italic;font-weight:900;font-stretch:125%;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-h1[data-id="4"]{font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em}
-h1[data-id="4"] span{width:fit-content;background:var(--red);color:var(--bg);padding:0 .08em;margin-bottom:.04em}
-.sub{font-weight:600;font-stretch:108%;font-size:clamp(1.15rem,2.2vw,1.7rem);margin:0 0 .35rem;letter-spacing:-.01em}
-.sub i{font-weight:500}
-.meta{color:var(--mut);margin:0;font-stretch:85%}
-.rb{margin-top:1.2rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
-.rb button{font:600 .95rem/1 var(--f);font-stretch:90%;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:.8rem 1.1rem;min-height:44px;border-radius:999px;cursor:pointer}
-.rb button:hover{background:var(--ink);color:var(--bg)}
-.rb .trb{font:700 .95rem/1 var(--f);font-stretch:90%;background:var(--red);color:var(--bg);padding:.8rem 1.1rem;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;text-decoration:none}
-.rb .trb:hover{background:var(--ink)}
-.rb small{color:var(--mut);font-stretch:75%;font-size:.8rem;letter-spacing:.06em}
+.log{font-weight:350;font-size:clamp(1.1rem,1.9vw,1.55rem);line-height:1.3;max-width:40rem;margin:0 0 1.5rem;text-wrap:pretty}
+.act{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.9rem 1.2rem}
+.trb{font:700 1rem/1 var(--f);font-stretch:90%;background:var(--red);color:var(--bg);padding:0 1.3rem;min-height:48px;display:inline-flex;align-items:center;border-radius:999px;text-decoration:none;white-space:nowrap}
+.trb:hover{background:var(--ink)}
+.nl{display:grid;grid-template-columns:minmax(0,15rem) auto;gap:.4rem;align-items:center}
+.nl input{font:400 16px/1 var(--f);color:var(--ink);background:rgba(13,17,14,.55);border:1px solid rgba(230,230,223,.45);border-radius:999px;padding:0 1.1rem;min-height:48px;width:100%}
+.nl input::placeholder{color:var(--mut)}
+.nl input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.nl button{font:650 1rem/1 var(--f);font-stretch:90%;color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:0 1.2rem;min-height:48px;cursor:pointer;white-space:nowrap}
+.nl button:hover{background:var(--red)}
+.nlmsg{grid-column:1/-1;margin:.2rem 0 0 1.1rem;font-stretch:85%;font-size:.85rem;color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .laurels{display:flex;flex-direction:column;gap:.25rem}
 .laurel{width:clamp(140px,15vw,220px);color:var(--ink)}
 .laurel svg{display:block;width:100%;height:auto}
 .pbill{display:none}
-@media (max-width:760px){.head{grid-template-columns:1fr}.laurels{order:-1;flex-direction:row}.laurel{width:min(160px,42vw)}.air{display:none}}
+@media (max-width:760px){.head{grid-template-columns:1fr}.laurels{order:-1;flex-direction:row}.laurel{width:min(150px,40vw)}.nl{grid-template-columns:minmax(0,1fr) auto;width:100%}}
 </style>
 <header class="hero" id="top">
   <canvas id="cv" aria-hidden="true"></canvas>
   <div class="top">
-    <a class="who" href="https://matguzzo.com/">Mateus Guzzo</a>
     <nav class="langs" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="pt" aria-pressed="false">PT</button></nav>
   </div>
-  <p class="air lab" aria-hidden="true"><i></i><span data-t="air">On air</span></p>
   <div class="head">
     <div>
-      <h1 id="title" data-id="0" lang="pt"><span>Empresário</span> <span>do Terceiro</span> <span>Mundo</span></h1>
-      <p class="sub"><i>Third World CEO</i> · <span data-t="by">a film by Mateus Guzzo</span></p>
-      <p class="meta" data-t="meta">Brazil · 2026 · 66 min · Documentary fiction</p>
-      <div class="rb"><a class="trb" href="#trailer" data-t="trB">▶ Trailer</a><button id="rebrand" type="button" data-t="rebrand">Rebrand</button><small id="idn" aria-live="polite"></small></div>
+      <h1 id="title" lang="en"><span>Third World</span> <span>CEO</span></h1>
+      <p class="log" data-t="log">A genre-bending portrait of Angelo Tupinambá, an indigenous media activist who decides to market his web radio station.</p>
+      <div class="act">
+        <a class="trb" href="#trailer" data-t="trB">▶ Watch the trailer</a>
+        <form class="nl" id="nl" novalidate>
+          <label class="sr" for="nlmail" data-t="nlLab">Email address</label>
+          <input id="nlmail" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
+          <button type="submit" data-t="nlBtn">Get news</button>
+          <p class="nlmsg" id="nlmsg" aria-live="polite" data-t="nlHint">News about screenings and release, a few times a year.</p>
+        </form>
+      </div>
     </div>
     <div class="laurels"><div class="laurel" id="laurelHero" role="img"></div><div class="laurel" id="laurelHero2" role="img"></div></div>
   </div>
@@ -263,8 +261,7 @@ const Q = new URLSearchParams(location.search);
 const I = {
   en: {
     air: 'On air', by: 'a film by Mateus Guzzo', meta: 'Brazil · 2026 · 66 min · Documentary fiction',
-    rebrand: 'Rebrand', idn: (n, t) => `Identity ${n} of ${t}`,
-    synH: 'Synopsis', trH: 'Trailer', trB: '▶ Trailer', play: 'Play the trailer', yt: 'Watch on YouTube', frH: 'Frames', 
+    synH: 'Synopsis', title: ['Third World', 'CEO'], log: 'A genre-bending portrait of Angelo Tupinambá, an indigenous media activist who decides to market his web radio station.', nlLab: 'Email address', nlBtn: 'Get news', nlHint: 'News about screenings and release, a few times a year.', nlOk: 'Thanks, you’re on the list.', nlTodo: 'Sign-ups aren’t connected yet. Write to hello@matguzzo.com and we’ll add you.', trH: 'Trailer', trB: '▶ Watch the trailer', play: 'Play the trailer', yt: 'Watch on YouTube', frH: 'Frames', 
     syn: 'A genre-bending portrait of Angelo Tupinambá, an indigenous media activist who decides to market his web radio station, inspired by a talk at an entrepreneurial hub in Belém do Pará, Brazil. With the help of accidental business consultant Mateus, the partnering team navigates the Amazonian media landscape, devising a new identity for Angelo, this current-day <em>Fitzcarraldo</em>, whose ambitions now turn to cinema.',
     dial: 'web radio · Belém do Pará · on air since June 2006',
     premH: 'World premiere', date: '25 September 2026', time: '6 pm · Teatro Amazonas, Manaus',
@@ -286,8 +283,7 @@ const I = {
   },
   es: {
     air: 'Al aire', by: 'una película de Mateus Guzzo', meta: 'Brasil · 2026 · 66 min · Docuficción',
-    rebrand: 'Nueva identidad', idn: (n, t) => `Identidad ${n} de ${t}`,
-    synH: 'Sinopsis', trH: 'Tráiler', trB: '▶ Tráiler', play: 'Ver el tráiler', yt: 'Ver en YouTube', frH: 'Fotogramas', 
+    synH: 'Sinopsis', title: ['Empresario', 'del Tercer', 'Mundo'], log: 'Un retrato que desborda los géneros de Angelo Tupinambá, un activista indígena de medios que decide comercializar su radio web.', nlLab: 'Correo electrónico', nlBtn: 'Recibir noticias', nlHint: 'Noticias sobre proyecciones y estreno, pocas veces al año.', nlOk: 'Gracias, ya estás en la lista.', nlTodo: 'Las suscripciones aún no están conectadas. Escribe a hello@matguzzo.com y te añadimos.', trH: 'Tráiler', trB: '▶ Ver el tráiler', play: 'Ver el tráiler', yt: 'Ver en YouTube', frH: 'Fotogramas', 
     syn: 'Un retrato que desborda los géneros de Angelo Tupinambá, un activista indígena de medios que decide comercializar su radio web, inspirado por una charla en un hub de emprendimiento en Belém do Pará, Brasil. Con la ayuda de Mateus, consultor de negocios por accidente, la flamante sociedad recorre el paisaje mediático amazónico e inventa una nueva identidad para Angelo, este <em>Fitzcarraldo</em> de nuestros días, cuyas ambiciones ahora apuntan al cine.',
     dial: 'radio web · Belém do Pará · al aire desde junio de 2006',
     premH: 'Estreno mundial', date: '25 de septiembre de 2026', time: '18 h · Teatro Amazonas, Manaos',
@@ -309,8 +305,7 @@ const I = {
   },
   pt: {
     air: 'No ar', by: 'um filme de Mateus Guzzo', meta: 'Brasil · 2026 · 66 min · Documentário de ficção',
-    rebrand: 'Nova identidade', idn: (n, t) => `Identidade ${n} de ${t}`,
-    synH: 'Sinopse', trH: 'Trailer', trB: '▶ Trailer', play: 'Ver o trailer', yt: 'Ver no YouTube', frH: 'Fotogramas', 
+    synH: 'Sinopse', title: ['Empresário', 'do Terceiro', 'Mundo'], log: 'Um retrato que embaralha gêneros de Angelo Tupinambá, ativista indígena de mídia que decide comercializar sua rádio web.', nlLab: 'E-mail', nlBtn: 'Receber notícias', nlHint: 'Notícias sobre exibições e lançamento, poucas vezes por ano.', nlOk: 'Obrigado, você está na lista.', nlTodo: 'As inscrições ainda não estão conectadas. Escreva para hello@matguzzo.com e a gente adiciona você.', trH: 'Trailer', trB: '▶ Ver o trailer', play: 'Ver o trailer', yt: 'Ver no YouTube', frH: 'Fotogramas', 
     syn: 'Um retrato que embaralha gêneros de Angelo Tupinambá, ativista indígena de mídia que decide comercializar sua rádio web, inspirado por uma palestra num hub de empreendedorismo em Belém do Pará. Com a ajuda do consultor de negócios acidental Mateus, a recém-formada sociedade navega pelo cenário midiático amazônico, inventando uma nova identidade para Angelo, um <em>Fitzcarraldo</em> dos dias de hoje, cujas ambições agora se voltam para o cinema.',
     dial: 'rádio web · Belém do Pará · no ar desde junho de 2006',
     premH: 'Estreia mundial', date: '25 de setembro de 2026', time: '18h · Teatro Amazonas, Manaus',
@@ -331,8 +326,7 @@ const I = {
     laurel2: ['Seleção', 'LatinUy 18', 'Festival Internacional de Cine Latino', 'de Uruguay · Punta del Este 2026'],
   },
 };
-const IDS = 5;
-let lang = 'en', idn = 0;
+let lang = 'en';
 
 /* ---------- laurel (also rendered to the PNGs in /press) ---------- */
 function laurelSVG(lines, small = 11.5) {
@@ -382,7 +376,8 @@ function setLang(l) {
   $('#laurelHero').setAttribute('aria-label', c.laurel.join(', '));
   $('#laurelHero2').setAttribute('aria-label', c.laurel2.join(', '));
   $('#laurelBig').setAttribute('aria-label', c.laurel.join(', '));
-  $('#idn').textContent = c.idn(idn + 1, IDS);
+  const h = $('#title'); h.lang = lang; h.innerHTML = c.title.map((t) => `<span>${t}</span>`).join(' ');
+  document.title = `${c.title.join(' ')} · ${lang === 'pt' ? 'Third World CEO' : 'Empresário do Terceiro Mundo'}`;
   try { localStorage.setItem('edtm-lang', lang); } catch (e) {}
 }
 let start = Q.get('lang');
@@ -391,11 +386,16 @@ if (!start) { const n = (navigator.language || 'en').slice(0, 2); start = n === 
 setLang(start);
 document.querySelectorAll('.langs button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.l)));
 
-/* ---------- rebrand: the consultancy's identity exercises ---------- */
-$('#rebrand').addEventListener('click', () => {
-  idn = (idn + 1) % IDS;
-  $('#title').dataset.id = String(idn);
-  $('#idn').textContent = I[lang].idn(idn + 1, IDS);
+/* ---------- newsletter: set NEWSLETTER_ACTION to a listmonk/Buttondown subscribe URL to switch it on ---------- */
+const NEWSLETTER_ACTION = '';
+$('#nl').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.currentTarget, m = $('#nlmsg'), mail = f.email.value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { f.email.focus(); f.email.setAttribute('aria-invalid', 'true'); return; }
+  f.email.removeAttribute('aria-invalid');
+  if (!NEWSLETTER_ACTION) { m.textContent = I[lang].nlTodo; return; }
+  try { await fetch(NEWSLETTER_ACTION, { method: 'POST', mode: 'no-cors', body: new FormData(f) }); m.textContent = I[lang].nlOk; f.reset(); }
+  catch (err) { m.textContent = I[lang].nlTodo; }
 });
 
 /* ---------- tuning dial ---------- */
@@ -446,80 +446,80 @@ strip.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preve
 const fio = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > .6) { fcur = figs.indexOf(e.target); showCount(); } }); }, { root: strip, threshold: [.6] });
 figs.forEach((f) => fio.observe(f));
 
-/* ---------- broadcast canvas: dithered stills under two drifting transmitters, interlaced ---------- */
+/* ---------- hero: the film's stills, colour-dithered and interlaced, radio rings shimmering through ---------- */
 const cv = $('#cv'), cx = cv.getContext('2d', { willReadFrequently: true });
 const B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + .5) / 64);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ON = 0xff002aff, OFF = 0xff0e110d, PIC = 0xff66849a, DIM = 0xff283647; // ABGR: signal red, jungle night, river mud, dark mud
+const LV = 5, STEP = 255 / (LV - 1), FADE = 3800; // 5 levels per channel; dissolve length in ms
 let W = 0, H = 0, img, buf, frame = 0, live = true, t0 = performance.now();
 const src = { x: .3, y: .3 }, tgt = { x: .3, y: .3 };
 let rng = (Date.now() % 2147483647) || 1;
 const rand = () => (rng = (rng * 16807) % 2147483647) / 2147483647;
-function retarget() { tgt.x = .1 + rand() * .8; tgt.y = .1 + rand() * .8; setTimeout(retarget, 7000 + rand() * 6000); }
+function retarget() { tgt.x = .1 + rand() * .8; tgt.y = .1 + rand() * .8; setTimeout(retarget, 8000 + rand() * 7000); }
 retarget();
 
-/* stills: luminance maps at canvas resolution, dissolved through the Bayer matrix */
 const PICS = [...Array(9)].map((_, i) => `assets/stills/still-${String(i + 1).padStart(2, '0')}.webp`);
-const pics = PICS.map(() => null), lums = PICS.map(() => null);
+const pics = PICS.map(() => null), rgbs = PICS.map(() => null);
 const first = Math.max(0, Math.min(8, (parseInt(Q.get('still'), 10) || 1) - 1));
 let cur = first, nxt = first, mix = 1, mixStart = 0;
 const off = document.createElement('canvas'), ox = off.getContext('2d', { willReadFrequently: true });
-function lumOf(i) {
+function rgbOf(i) {
   const im = pics[i]; if (!im || !W) return null;
   off.width = W; off.height = H;
-  const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+  const sc = Math.max(W / im.naturalWidth, H / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
   ox.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
-  const d = ox.getImageData(0, 0, W, H).data, L = new Float32Array(W * H);
-  for (let j = 0, k = 0; j < L.length; j++, k += 4) { const v = (.2126 * d[k] + .7152 * d[k + 1] + .0722 * d[k + 2]) / 255; L[j] = Math.min(1, Math.max(0, (v - .12) * 1.45)); }
-  return L;
+  return ox.getImageData(0, 0, W, H).data;
 }
 function loadPic(i) {
-  if (pics[i]) return;
+  if (pics[i] !== null) return;
+  pics[i] = 0;
   const im = new Image(); im.decoding = 'async';
-  im.onload = () => { pics[i] = im; lums[i] = lumOf(i); if (reduce) draw(performance.now()); };
-  im.src = PICS[i]; pics[i] = 0;
+  im.onload = () => { pics[i] = im; rgbs[i] = rgbOf(i); if (reduce) draw(performance.now()); };
+  im.src = PICS[i];
 }
 loadPic(first);
 addEventListener('load', () => PICS.forEach((_, i) => loadPic(i)));
 function nextPic() {
-  if (mix < 1) return;
+  if (mix < 1) return false;
   let n = (cur + 1) % PICS.length, tries = 0;
-  while (!lums[n] && tries++ < PICS.length) n = (n + 1) % PICS.length;
-  if (!lums[n] || n === cur) return;
-  nxt = n; mix = reduce ? 1 : 0; mixStart = performance.now();
-  if (reduce) { cur = nxt; draw(performance.now()); }
+  while (!rgbs[n] && tries++ < PICS.length) n = (n + 1) % PICS.length;
+  if (!rgbs[n] || n === cur) return false;
+  nxt = n; mixStart = performance.now();
+  if (reduce) { cur = nxt; mix = 1; draw(performance.now()); } else mix = 0;
+  return true;
 }
-
 function size() {
   const r = cv.getBoundingClientRect();
-  const cell = Math.max(3, Math.ceil(Math.sqrt((r.width * r.height) / 95000)));
+  const cell = Math.max(3, Math.ceil(Math.sqrt((r.width * r.height) / 110000)));
   W = Math.max(40, Math.ceil(r.width / cell)); H = Math.max(40, Math.ceil(r.height / cell));
   cv.width = W; cv.height = H;
   img = cx.createImageData(W, H); buf = new Uint32Array(img.data.buffer);
-  for (let i = 0; i < PICS.length; i++) if (pics[i]) lums[i] = lumOf(i);
+  for (let i = 0; i < PICS.length; i++) if (pics[i]) rgbs[i] = rgbOf(i);
 }
+const q = (v, th) => { let n = Math.floor(v / STEP + th); n = n < 0 ? 0 : n > LV - 1 ? LV - 1 : n; return Math.round(n * STEP); };
 function draw(now) {
   if (!img) return;
   const t = (now - t0) / 1000;
-  if (!reduce) { src.x += (tgt.x - src.x) * .006; src.y += (tgt.y - src.y) * .006; }
-  if (mix < 1) { mix = Math.min(1, (now - mixStart) / 1600); if (mix >= 1) cur = nxt; }
-  const La = lums[cur], Lb = mix < 1 ? lums[nxt] : null;
+  if (!reduce) { src.x += (tgt.x - src.x) * .005; src.y += (tgt.y - src.y) * .005; }
+  if (mix < 1) { const u = Math.min(1, (now - mixStart) / FADE); mix = u * u * (3 - 2 * u); if (u >= 1) { mix = 1; cur = nxt; } }
+  const A = rgbs[cur], Bm = mix < 1 ? rgbs[nxt] : null, m = mix, im1 = 1 - mix;
   const ax = W * (.76 + .04 * Math.sin(t * .05)), ay = H * (.52 + .05 * Math.cos(t * .043));
   const bx = W * src.x, by = H * src.y;
-  const k = 0.2 * Math.max(1, 300 / Math.max(W, H)) ** .5, field = frame & 1, ph = t * 1.1;
-  let seed = (frame * 2654435761) >>> 0;
+  const k = 0.2 * Math.max(1, 300 / Math.max(W, H)) ** .5, field = frame & 1, ph = t * .9;
   for (let y = 0; y < H; y++) {
-    const dya = y - ay, dyb = y - by, row = y * W, lace = ((y + field) & 1) ? .6 : 1, b8 = (y & 7) * 8, b8r = ((y + 3) & 7) * 8;
+    const dya = y - ay, dyb = y - by, row = y * W, lace = ((y + field) & 1) ? .8 : 1, b8 = (y & 7) * 8;
     for (let x = 0; x < W; x++) {
-      const i = row + x, th = B[b8 + (x & 7)], th2 = B[b8r + ((x + 5) & 7)];
+      const i = row + x, j = i * 4, th = B[b8 + (x & 7)];
       const da = Math.sqrt((x - ax) ** 2 + dya * dya), db = Math.sqrt((x - bx) ** 2 + dyb * dyb);
       const w = Math.sin(da * k - ph) / (1 + da * .008) + Math.sin(db * k - ph + 1.4) / (1 + db * .01);
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      const g = ((seed >>> 24) / 255 - .5) * .2, side = .45 + .6 * (x / W);
-      const L = Lb && th < mix ? Lb : La;
-      const p = L ? (L[i] + g) * lace * side : 0;
-      const r = (.5 * w - .02 + g) * lace * side;
-      buf[i] = r > th2 ? ON : p > th ? PIC : (L ? (p > th * .45 ? DIM : OFF) : (r > th2 * .5 ? DIM : OFF));
+      let r, g, b;
+      if (A) {
+        r = A[j]; g = A[j + 1]; b = A[j + 2];
+        if (Bm) { r = r * im1 + Bm[j] * m; g = g * im1 + Bm[j + 1] * m; b = b * im1 + Bm[j + 2] * m; }
+        const f = lace * (1 + .14 * w);
+        r *= f; g *= f; b *= f;
+      } else { r = 13 + 40 * w * lace; g = 17 + 30 * w * lace; b = 14 + 20 * w * lace; }
+      buf[i] = 0xff000000 | (q(b, th) << 16) | (q(g, th) << 8) | q(r, th);
     }
   }
   cx.putImageData(img, 0, 0);
@@ -533,16 +533,16 @@ function loop(now) {
 const cvRO = new ResizeObserver(() => { size(); draw(performance.now()); }); cvRO.observe(cv);
 const io = new IntersectionObserver((e) => { live = e[0].isIntersecting && !document.hidden; }); io.observe(cv);
 document.addEventListener('visibilitychange', () => { live = !document.hidden; });
-/* hover the hero to change the picture; touch screens advance on their own */
+/* moving the mouse over the hero starts a slow dissolve to the next still; touch screens advance on their own */
 let travel = 0, lastP = null;
 $('#top').addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse') return;
   if (lastP) travel += Math.hypot(e.clientX - lastP.x, e.clientY - lastP.y);
   lastP = { x: e.clientX, y: e.clientY };
-  if (travel > 380) { travel = 0; nextPic(); }
+  if (travel > 240 && nextPic()) travel = 0;
 }, { passive: true });
 $('#top').addEventListener('pointerleave', () => { lastP = null; });
-if (matchMedia('(hover: none)').matches && !Q.has('poster')) setInterval(() => { if (live) nextPic(); }, 9000);
+if (matchMedia('(hover: none)').matches && !Q.has('poster')) setInterval(() => { if (live) nextPic(); }, 10000);
 requestAnimationFrame(loop);
 }
 </script>
@@ -551,7 +551,7 @@ requestAnimationFrame(loop);
 /* poster mode: 2:3 sheet rendered for the press kit */
 html.poster body>*:not(.hero){display:none}
 html.poster .hero{width:1000px;height:1500px;min-height:0;grid-template-rows:auto 1fr auto auto}
-html.poster .langs,html.poster .rb,html.poster .air{display:none}
+html.poster .top,html.poster .act{display:none}
 html.poster .head{grid-template-columns:1fr;padding-bottom:1rem}
 html.poster .laurels{order:-1;margin-bottom:1.5rem;gap:1rem;flex-direction:row}html.poster .laurel{width:260px}
 html.poster h1{font-size:7rem}
