@@ -5,7 +5,7 @@ Single-page website for the film by Mateus Guzzo (Brazil, 2026, 66 min). English
 - `index.html`: the whole site: copy, styles and scripts. All text lives in the `I` object near the top of the script.
 - `assets/fonts/`: Archivo (SIL Open Font License), shared with matguzzo.com.
 - `press/`: world-premiere and LatinUy 18 laurels (white and black, transparent PNG, per language).
-- `og.png`: social preview card.
+- `og.jpg`: social preview card.
 
 The look follows the film's poster: cream stock, black condensed capitals, a blue star (Belém flag blue), sections alternating paper and ink. The hero is a full-screen still with the laurels and languages over it and the white title at the bottom (a compact block, lines staggered right, left, centre). Moving the mouse over it sends a wave out from the cursor (about 2.4 s); inside its wide band the two stills interleave in squares of several sizes before the next of 18 stills takes over; touch screens advance on their own. Then: logline with the Idade Mídia link; synopsis with the radio dial; trailer; premiere (photo: `assets/premiere.jpg`); photographs (drag or scroll sideways); credits; sales agent, press kit and newsletter (set a subscribe URL in `NEWSLETTER_ACTION`); footer.
 

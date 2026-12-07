@@ -8,9 +8,9 @@
 <meta property="og:title" content="Third World CEO · Empresário do Terceiro Mundo">
 <meta property="og:description" content="Indigenous media activist partners with a business influencer to monetize his independent web radio as a movie.">
 <meta property="og:type" content="video.movie">
-<meta property="og:image" content="og.png">
+<meta property="og:image" content="og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="artifact-thumbnail" href="og.png">
+<link rel="artifact-thumbnail" href="og.jpg">
 <script>
 /* Google Analytics 4: put the measurement ID (G-XXXXXXX) here to switch tracking on.
    Consent mode starts with storage denied, so it runs without cookies until a consent tool says otherwise. */
@@ -407,7 +407,7 @@ function setLang(l) {
   h.innerHTML = c.title.map((t, i) => `<span><span class="w">${t}${i === 0 ? STAR : ''}${i === n - 1 ? NAMES : ''}</span></span>`).join('');
   document.title = `${c.title.join(' ')} · ${lang === 'pt' ? 'Third World CEO' : 'Empresário do Terceiro Mundo'}`;
   $('#bill').innerHTML = c.bill.map((row) => `<p>${row.map(([r, nm]) => `${r ? `<small>${r}</small>` : ''}${nm ? `<b>${nm}</b>` : ''}`).join(' ')}</p>`).join('');
-  const files = [`press/laurel-${lang}-white.png`, `press/laurel-${lang}-black.png`, `press/laurel-latinuy-${lang}-white.png`, `press/laurel-latinuy-${lang}-black.png`, 'og.png'];
+  const files = [`press/laurel-${lang}-white.png`, `press/laurel-${lang}-black.png`, `press/laurel-latinuy-${lang}-white.png`, `press/laurel-latinuy-${lang}-black.png`, 'og.jpg'];
   $('#kit').innerHTML = c.kit.map(([t, f], i) => `<li><a href="${files[i]}">${t}<span>${f}</span></a></li>`).join('');
   const svg = laurelSVG(c.laurel);
   $('#laurelHero').innerHTML = svg; $('#laurelBig').innerHTML = svg;
