@@ -11,6 +11,18 @@
 <meta property="og:image" content="og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="artifact-thumbnail" href="og.png">
+<script>
+/* Google Analytics 4: put the measurement ID (G-XXXXXXX) here to switch tracking on.
+   Consent mode starts with storage denied, so it runs without cookies until a consent tool says otherwise. */
+window.GA_ID = '';
+if (window.GA_ID && !/claude\.ai|claudeusercontent/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('js', new Date()); gtag('config', window.GA_ID, { anonymize_ip: true });
+  const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.GA_ID; document.head.appendChild(g);
+}
+</script>
 <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE   the film's own poster: a printed one-sheet, loud title, quiet credits.
@@ -69,27 +81,17 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 </header>
 
 <style>
-.dial{padding:1.4rem var(--pad) 1.2rem;background:var(--ink);color:var(--paper)}
-.dial svg{display:block;width:100%;height:56px;overflow:visible}
-</style>
-<div class="dial" aria-hidden="true">
-  <svg id="scale"></svg>
-</div>
-
-<style>
 .intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.4rem;padding:clamp(2.5rem,5vw,4rem) var(--pad)}
 .log{font-weight:450;font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.22;letter-spacing:-.01em;max-width:44rem;margin:0;text-wrap:balance}
 .trb{font:800 1.05rem/1 var(--f);font-stretch:70%;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:0 1.3rem;min-height:50px;display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;white-space:nowrap}
 .trb:hover{background:var(--blue)}
-.im{font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.04em;font-size:1.05rem;text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-color:var(--blue);margin-top:-.4rem}
+.im{font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.04em;font-size:1.05rem;text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-color:var(--blue);}
 .im:hover{color:var(--blue)}
 </style>
 <section class="intro">
   <p class="log" data-t="log">Indigenous media activist partners with a business influencer to monetize his independent web radio as a movie.</p>
   <a class="im" href="https://idademidia.org/">Idade Mídia – Comunicação para Cidadania <span aria-hidden="true">↗</span></a>
-  <a class="trb" href="#trailer"><span aria-hidden="true">▶</span> <span data-t="trB">Watch the trailer</span></a>
 </section>
-
 
 <style>
 .band{padding:clamp(3.5rem,8vw,7rem) var(--pad);border-top:2px solid var(--ink)}
@@ -99,9 +101,14 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 .syn p{margin-inline:auto!important;font-weight:380;font-size:clamp(1.35rem,2.6vw,2.2rem);line-height:1.28;letter-spacing:-.012em;margin:0;max-width:54rem;text-wrap:pretty}
 .syn em{font-style:italic}
 @media (max-width:760px){.grid{grid-template-columns:1fr}}
+.dial{margin:clamp(2.5rem,5vw,4rem) auto 0;max-width:54rem}
+.dial svg{display:block;width:100%;height:56px;overflow:visible}
 </style>
 <section class="band syn" id="synopsis">
   <p data-t="syn"></p>
+  <div class="dial" aria-hidden="true">
+    <svg id="scale"></svg>
+  </div>
 </section>
 
 <style>
@@ -109,35 +116,14 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 .tv{position:relative;aspect-ratio:16/9;max-height:92vh;width:100%;overflow:hidden}
 .tv button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center}
 .tv button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tv .pb{position:relative;width:clamp(84px,9vw,128px);aspect-ratio:1;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;transition:transform .3s,background .3s}
-.tv .pb svg{width:38%;margin-left:8%}
+.tv .pb{position:relative;display:inline-flex;align-items:center;gap:.6rem;background:var(--paper);color:var(--ink);font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(1.4rem,2.4vw,2.1rem);line-height:1;padding:.7em 1em;transition:transform .3s,background .3s}
+.tv .pb svg{width:.62em;height:.75em}
 .tv button:hover .pb,.tv button:focus-visible .pb{background:var(--red);color:#fff;transform:scale(1.06)}
 .tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 <section class="tvs" id="trailer">
-  <div class="tv" id="tv"><button type="button" id="play" data-ta="play" aria-label="Play the trailer"><img src="assets/stills/still-07.webp" alt="" loading="lazy"><span class="pb"><svg viewBox="0 0 10 12" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg></span></button></div>
+  <div class="tv" id="tv"><button type="button" id="play"><img src="assets/stills/still-07.webp" alt="" loading="lazy"><span class="pb"><svg viewBox="0 0 10 12" aria-hidden="true"><path fill="currentColor" d="M0 0l10 6-10 6z"/></svg><span data-t="trB">Watch trailer</span></span></button></div>
 </section>
-
-<style>
-.frames{padding:clamp(3rem,6vw,5rem) 0 clamp(2rem,4vw,3rem);border-top:2px solid var(--ink)}
-.fhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0 var(--pad) 1.2rem}
-.fnav{display:flex;align-items:center;gap:.4rem}
-.fnav span{color:var(--mut);font-stretch:70%;font-size:.95rem;font-variant-numeric:tabular-nums;margin-right:.6rem}
-.fnav button{width:46px;height:46px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 1.1rem/1 var(--f);cursor:pointer}
-.fnav button:hover{background:var(--ink);color:var(--paper)}
-.strip{display:flex;gap:clamp(.6rem,1.2vw,1rem);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none}
-.strip::-webkit-scrollbar{display:none}
-.strip figure{flex:none;margin:0;width:min(78vw,1000px);scroll-snap-align:start;position:relative;aspect-ratio:16/9;background:#1f201c;overflow:hidden}
-.strip img{display:block;width:100%;height:100%;object-fit:cover}
-.strip figcaption{position:absolute;left:.7rem;bottom:.5rem;font-weight:900;font-stretch:62%;font-size:.9rem;letter-spacing:.06em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-@media (max-width:600px){.strip figure{width:86vw}}
-</style>
-<section class="frames" id="frames" aria-label="Film stills">
-  <div class="fhead"><p class="lab" data-t="frH">Photographs</p><div class="fnav"><span id="fcount">01 / 18</span><button type="button" id="fprev" aria-label="Previous frame">←</button><button type="button" id="fnext" aria-label="Next frame">→</button></div></div>
-  <div class="strip" id="strip" tabindex="0"></div>
-</section>
-
-
 
 <style>
 .prem{background:var(--blue);color:#fff;border-top:2px solid var(--ink)}
@@ -162,7 +148,45 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
   </div>
 </section>
 
+<style>
+.frames{padding:clamp(3rem,6vw,5rem) 0 clamp(2rem,4vw,3rem);border-top:2px solid var(--ink)}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0 var(--pad) 1.2rem}
+.fnav{display:flex;align-items:center;gap:.4rem}
+.fnav span{color:var(--mut);font-stretch:70%;font-size:.95rem;font-variant-numeric:tabular-nums;margin-right:.6rem}
+.fnav button{width:46px;height:46px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 1.1rem/1 var(--f);cursor:pointer}
+.fnav button:hover{background:var(--ink);color:var(--paper)}
+.strip{display:flex;gap:clamp(.6rem,1.2vw,1rem);overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--pad) 1rem;scroll-padding:0 var(--pad);scrollbar-width:thin;scrollbar-color:var(--ink) transparent;cursor:grab;overscroll-behavior-x:contain}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.strip.drag img{pointer-events:none}
+.strip::-webkit-scrollbar{height:6px}
+.strip::-webkit-scrollbar-thumb{background:var(--ink)}
+.strip figure{flex:none;margin:0;width:min(62vw,900px);scroll-snap-align:start;position:relative;aspect-ratio:16/9;background:#1f201c;overflow:hidden}
+.strip img{display:block;width:100%;height:100%;object-fit:cover}
+.strip figcaption{position:absolute;left:.7rem;bottom:.5rem;font-weight:900;font-stretch:62%;font-size:.9rem;letter-spacing:.06em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+@media (max-width:600px){.strip figure{width:86vw}}
+</style>
+<section class="frames" id="frames" aria-label="Film stills">
+  <div class="fhead"><p class="lab" data-t="frH">Photographs</p><div class="fnav"><span id="fcount">01 / 18</span><button type="button" id="fprev" aria-label="Previous frame">←</button><button type="button" id="fnext" aria-label="Next frame">→</button></div></div>
+  <div class="strip" id="strip" tabindex="0"></div>
+</section>
 
+<style>
+.credits{background:var(--ink);color:var(--paper)}
+.credits .bill small,.credits dl.facts dt{color:#a39d88}
+.credits dl.facts{border-top-color:var(--paper)}
+.credits dl.facts div{border-color:#3a3a34}
+.bill{margin:1.6rem auto 0;max-width:72rem;text-align:center;font-stretch:62%;text-transform:uppercase;line-height:1.02;text-wrap:balance}
+.bill p{margin:0 0 .35rem}
+.bill small{font-weight:600;font-size:clamp(.62rem,.9vw,.78rem);letter-spacing:.01em;color:var(--mut);vertical-align:.45em;margin:0 .25em}
+.bill b{font-weight:800;font-size:clamp(1.05rem,2.1vw,1.7rem)}
+dl.facts{margin:3rem auto 0;max-width:72rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:0 1.5rem;border-top:2px solid var(--ink)}
+dl.facts div{padding:.8rem 0;border-bottom:1px solid var(--rule)}
+dl.facts dt{color:var(--mut);font-stretch:70%;font-size:.88rem;text-transform:uppercase;letter-spacing:.06em}
+dl.facts dd{margin:.15rem 0 0;font-weight:500}
+</style>
+<section class="band credits" id="credits">
+  <div class="bill" id="bill"></div>
+</section>
 
 <style>
 .recs{background:var(--ink);color:var(--paper)}
@@ -184,37 +208,8 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 .kit a{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;text-decoration:none;font-weight:600}
 .kit a span{color:var(--mut);font-stretch:80%;font-size:.88rem;white-space:nowrap}
 .kit a:hover{color:var(--blue)}
-footer{padding:1.6rem var(--pad) 2rem;background:var(--ink);color:var(--paper);border-top:1px solid #3a3a34;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2.5rem;font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:.04em;font-size:1.3rem}
-footer a{text-decoration:none}
-footer a:hover{color:var(--red)}
 @media (max-width:860px){.press .two{grid-template-columns:1fr}}
-</style>
-
-<section class="band press" id="press">
-  <div class="two">
-    <div><p class="lab" data-t="salesH">Sales agent</p><h2 class="d">Isabella Ricchero</h2><p>Agência Ingá</p></div>
-    <div><p class="lab" data-t="kitH">Press kit</p><ul class="kit" id="kit"></ul></div>
-  </div>
-</section>
-<style>
-.credits{background:var(--ink);color:var(--paper)}
-.credits .bill small,.credits dl.facts dt{color:#a39d88}
-.credits dl.facts{border-top-color:var(--paper)}
-.credits dl.facts div{border-color:#3a3a34}
-.bill{margin:1.6rem auto 0;max-width:72rem;text-align:center;font-stretch:62%;text-transform:uppercase;line-height:1.02;text-wrap:balance}
-.bill p{margin:0 0 .35rem}
-.bill small{font-weight:600;font-size:clamp(.62rem,.9vw,.78rem);letter-spacing:.01em;color:var(--mut);vertical-align:.45em;margin:0 .25em}
-.bill b{font-weight:800;font-size:clamp(1.05rem,2.1vw,1.7rem)}
-dl.facts{margin:3rem auto 0;max-width:72rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:0 1.5rem;border-top:2px solid var(--ink)}
-dl.facts div{padding:.8rem 0;border-bottom:1px solid var(--rule)}
-dl.facts dt{color:var(--mut);font-stretch:70%;font-size:.88rem;text-transform:uppercase;letter-spacing:.06em}
-dl.facts dd{margin:.15rem 0 0;font-weight:500}
-</style>
-<section class="band credits" id="credits">
-  <div class="bill" id="bill"></div>
-</section>
-<style>
-.news{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:clamp(2.5rem,5vw,4rem) var(--pad);background:var(--paper);text-align:center}
+.news{grid-column:1/-1;border-top:2px solid var(--ink);margin-top:clamp(2.5rem,5vw,4rem);padding-top:clamp(2rem,4vw,3rem);display:flex;flex-direction:column;align-items:center;text-align:center}
 .nl{display:grid;grid-template-columns:minmax(0,18rem) auto;align-items:center}
 .nl input{font:400 16px/1 var(--f);color:var(--ink);background:transparent;border:2px solid var(--ink);border-right:0;padding:0 1rem;min-height:50px;width:100%;border-radius:0}
 .nl input::placeholder{color:var(--mut)}
@@ -223,18 +218,58 @@ dl.facts dd{margin:.15rem 0 0;font-weight:500}
 .nlmsg{grid-column:1/-1;margin:.5rem 0 0;font-size:.9rem;color:var(--mut)}
 @media (max-width:600px){.nl{grid-template-columns:minmax(0,1fr) auto;width:100%}}
 </style>
-<section class="news">
-  <form class="nl" id="nl" novalidate>
-    <label class="sr" for="nlmail" data-t="nlLab">Email address</label>
-    <input id="nlmail" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
-    <button type="submit" data-t="nlBtn">Get news</button>
-    <p class="nlmsg" id="nlmsg" aria-live="polite" data-t="nlHint">News about screenings and release, a few times a year.</p>
-  </form>
+<section class="band press" id="press">
+  <div class="two">
+    <div><p class="lab" data-t="salesH">Sales agent</p><h2 class="d">Isabella Ricchero</h2><p>Agência Ingá</p></div>
+    <div><p class="lab" data-t="kitH">Press kit</p><ul class="kit" id="kit"></ul></div>
+    <div class="news">
+      <form class="nl" id="nl" novalidate>
+        <label class="sr" for="nlmail" data-t="nlLab">Email address</label>
+        <input id="nlmail" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
+        <button type="submit" data-t="nlBtn">Get news</button>
+        <p class="nlmsg" id="nlmsg" aria-live="polite" data-t="nlHint">News about screenings and release, a few times a year.</p>
+      </form>
+    </div>
+  </div>
 </section>
+
+<style>
+footer{background:var(--ink);color:var(--paper);padding:clamp(3rem,6vw,5rem) var(--pad) 1.6rem;display:grid;gap:2rem;justify-items:center;text-align:center}
+.ft{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.15em .3em;font-size:clamp(1.8rem,4.6vw,4rem)}
+.fstar{width:.5em;height:.5em;color:var(--blue)}
+.fl{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.4rem}
+.fl a{font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:.2rem}
+.fl a:hover{color:var(--red)}
+.fc{margin:0;color:#8f8a77;font-size:.82rem;letter-spacing:.04em;border-top:1px solid #3a3a34;padding-top:1.2rem;width:100%}
+</style>
 <footer>
-  <a href="https://matguzzo.com/">matguzzo.com</a>
-  <a href="https://idademidia.org/">idademidia.org</a>
+  <p class="ft d"><span>Third World CEO</span><svg class="fstar" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.7 7.6L12 18l-6.7 4 1.7-7.6L1.2 9.3l7.7-.7z"/></svg><span lang="pt">Empresário do Terceiro Mundo</span></p>
+  <nav class="fl"><a href="https://matguzzo.com/">matguzzo.com</a><a href="https://idademidia.org/">idademidia.org</a></nav>
+  <p class="fc">© 2026 Mateus Guzzo · Brasil · 66 min</p>
 </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <script>
 {
@@ -249,7 +284,7 @@ const I = {
   en: {
     title: ['Third', 'World', 'CEO'],
     log: 'Indigenous media activist partners with a business influencer to monetize his independent web radio as a movie.',
-    trB: 'Watch the trailer', nlLab: 'Email address', nlBtn: 'Get news', nlHint: 'News about screenings and release, a few times a year.', nlOk: 'Thanks, you’re on the list.', nlTodo: 'Sign-ups aren’t connected yet. Write to hello@matguzzo.com and we’ll add you.',
+    trB: 'Watch trailer', nlLab: 'Email address', nlBtn: 'Get news', nlHint: 'News about screenings and release, a few times a year.', nlOk: 'Thanks, you’re on the list.', nlTodo: 'Sign-ups aren’t connected yet. Write to hello@matguzzo.com and we’ll add you.',
     synH: 'Synopsis', trH: 'Trailer', play: 'Play the trailer', yt: 'Watch on YouTube', frH: 'Photographs',
     syn: 'A genre-bending portrait of Angelo Tupinambá, an indigenous media activist who decides to market his web radio station, inspired by a talk at an entrepreneurial hub in Belém do Pará, Brazil. With the help of accidental business consultant Mateus, the partnering team navigates the Amazonian media landscape, devising a new identity for Angelo, this current-day <em>Fitzcarraldo</em>, whose ambitions now turn to cinema.',
     dial: 'web radio · Belém do Pará · on air since June 2006',
@@ -276,7 +311,7 @@ const I = {
   es: {
     title: ['Empresario', 'del Tercer', 'Mundo'],
     log: 'Un activista indígena de medios se asocia con un influencer de negocios para monetizar su radio web independiente convirtiéndola en película.',
-    trB: 'Ver el tráiler', nlLab: 'Correo electrónico', nlBtn: 'Recibir noticias', nlHint: 'Noticias sobre proyecciones y estreno, pocas veces al año.', nlOk: 'Gracias, ya estás en la lista.', nlTodo: 'Las suscripciones aún no están conectadas. Escribe a hello@matguzzo.com y te añadimos.',
+    trB: 'Ver tráiler', nlLab: 'Correo electrónico', nlBtn: 'Recibir noticias', nlHint: 'Noticias sobre proyecciones y estreno, pocas veces al año.', nlOk: 'Gracias, ya estás en la lista.', nlTodo: 'Las suscripciones aún no están conectadas. Escribe a hello@matguzzo.com y te añadimos.',
     synH: 'Sinopsis', trH: 'Tráiler', play: 'Ver el tráiler', yt: 'Ver en YouTube', frH: 'Fotografías',
     syn: 'Un retrato que desborda los géneros de Angelo Tupinambá, un activista indígena de medios que decide comercializar su radio web, inspirado por una charla en un hub de emprendimiento en Belém do Pará, Brasil. Con la ayuda de Mateus, consultor de negocios por accidente, la flamante sociedad recorre el paisaje mediático amazónico e inventa una nueva identidad para Angelo, este <em>Fitzcarraldo</em> de nuestros días, cuyas ambiciones ahora apuntan al cine.',
     dial: 'radio web · Belém do Pará · al aire desde junio de 2006',
@@ -303,7 +338,7 @@ const I = {
   pt: {
     title: ['Empresário', 'do Terceiro', 'Mundo'],
     log: 'Midiativista indígena Angelo Madson Tupinambá faz uma parceria com um influenciador de negócios para monetizar sua rádio web como um filme.',
-    trB: 'Ver o trailer', nlLab: 'E-mail', nlBtn: 'Receber notícias', nlHint: 'Notícias sobre exibições e lançamento, poucas vezes por ano.', nlOk: 'Obrigado, você está na lista.', nlTodo: 'As inscrições ainda não estão conectadas. Escreva para hello@matguzzo.com e a gente adiciona você.',
+    trB: 'Ver trailer', nlLab: 'E-mail', nlBtn: 'Receber notícias', nlHint: 'Notícias sobre exibições e lançamento, poucas vezes por ano.', nlOk: 'Obrigado, você está na lista.', nlTodo: 'As inscrições ainda não estão conectadas. Escreva para hello@matguzzo.com e a gente adiciona você.',
     synH: 'Sinopse', trH: 'Trailer', play: 'Ver o trailer', yt: 'Ver no YouTube', frH: 'Fotografias',
     syn: 'Um retrato que embaralha gêneros de Angelo Tupinambá, ativista indígena de mídia que decide comercializar sua rádio web, inspirado por uma palestra num hub de empreendedorismo em Belém do Pará. Com a ajuda do consultor de negócios acidental Mateus, a recém-formada sociedade navega pelo cenário midiático amazônico, inventando uma nova identidade para Angelo, um <em>Fitzcarraldo</em> dos dias de hoje, cujas ambições agora se voltam para o cinema.',
     dial: 'rádio web · Belém do Pará · no ar desde junho de 2006',
@@ -450,6 +485,11 @@ $('#fnext').addEventListener('click', () => go(fcur + 1));
 strip.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(fcur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(fcur - 1); } });
 const fio = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > .6) { fcur = figs.indexOf(e.target); showCount(); } }); }, { root: strip, threshold: [.6] });
 figs.forEach((f) => fio.observe(f));
+{ let down = false, sx = 0, sl = 0, moved = 0;
+  strip.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = strip.scrollLeft; });
+  addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.abs(dx); if (moved > 4) strip.classList.add('drag'); strip.scrollLeft = sl - dx; });
+  addEventListener('pointerup', () => { down = false; strip.classList.remove('drag'); });
+  strip.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && strip.scrollWidth > strip.clientWidth) { const max = strip.scrollWidth - strip.clientWidth; if ((e.deltaY > 0 && strip.scrollLeft < max - 1) || (e.deltaY < 0 && strip.scrollLeft > 0)) { e.preventDefault(); strip.scrollLeft += e.deltaY; } } }, { passive: false }); }
 
 /* ---------- hero picture: full-colour stills, finely dithered like printed grain;
    moving the mouse cascades a dissolve outward from the cursor into the next still ---------- */
