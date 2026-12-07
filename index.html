@@ -3,12 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Third World CEO · Empresário do Terceiro Mundo</title>
-<meta name="description" content="Third World CEO (Empresário do Terceiro Mundo), a film by Mateus Guzzo with Angelo Tupinambá. Brazil, 2026, 66 min. World premiere at the 8th Festival de Cinema da Amazônia – Olhar do Norte, Manaus. Selected for LatinUy 18, Punta del Este.">
-<meta property="og:title" content="Third World CEO · Empresário do Terceiro Mundo">
-<meta property="og:description" content="Indigenous media activist partners with a business influencer to monetize his independent web radio as a movie.">
+<title>Empresário do Terceiro Mundo</title>
+<meta name="description" content="Midiativista indígena Angelo Madson Tupinambá faz uma parceria com um influenciador de negócios para monetizar sua rádio web como um filme.">
+<meta property="og:title" content="Empresário do Terceiro Mundo">
+<meta property="og:site_name" content="Empresário do Terceiro Mundo">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:url" content="https://empresariodoterceiromundo.com.br/">
+<link rel="canonical" href="https://empresariodoterceiromundo.com.br/">
+<meta property="og:description" content="Midiativista indígena Angelo Madson Tupinambá faz uma parceria com um influenciador de negócios para monetizar sua rádio web como um filme.">
 <meta property="og:type" content="video.movie">
-<meta property="og:image" content="og.jpg">
+<meta property="og:image" content="https://empresariodoterceiromundo.com.br/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Empresário do Terceiro Mundo">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="artifact-thumbnail" href="og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -538,20 +547,30 @@ const SEQ = [13, 3, 29, 1, 10, 4, 16, 22, 26, 5, 28, 9, 15, 23, 18, 27, 11, 21, 
 const FX = { 1: .45, 2: .5, 3: .62, 4: .44, 5: .56, 6: .56, 7: .58, 8: .45, 9: .53, 10: .45, 11: .44, 12: .5, 13: .72, 14: .45, 15: .47, 16: .3, 17: .46, 18: .45, 19: .42, 20: .44, 21: .45, 22: .42, 23: .61, 24: .7, 25: .45, 26: .58, 27: .43, 28: .55, 29: .52, 30: .8 };
 const PICS = SEQ.map(still);
 const pics = PICS.map(() => null);
-let W = 0, H = 0, img, buf, live = true, cur = 0, nxt = 0, A = null, Bn = null, t0 = 0, fading = false;
+let W = 0, H = 0, img, buf, live = true, cur = 0, nxt = 0, A = null, Bn = null, tf = 0, fading = false, raf = 0, last = 0;
+const KB = reduce ? 1 : 1.05, DUR = HOLD + 2 * FADE; // ken burns: each still drifts 5% over the time it is on screen
 const off = document.createElement('canvas'), octx = off.getContext('2d', { willReadFrequently: true });
-function rgbOf(i) {
+function srcOf(i, t0) {
   const im = pics[i]; if (!im || !W) return null;
-  off.width = W; off.height = H;
-  const sc = Math.max(W / im.naturalWidth, H / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
-  const fx = FX[SEQ[i]] ?? .5, ox = Math.min(0, Math.max(W - dw, W / 2 - fx * dw)), oy = Math.min(0, Math.max(H - dh, H / 2 - .42 * dh));
+  const SW = Math.ceil(W * KB), SH = Math.ceil(H * KB);
+  off.width = SW; off.height = SH;
+  const sc = Math.max(SW / im.naturalWidth, SH / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+  const fx = FX[SEQ[i]] ?? .5, ox = Math.min(0, Math.max(SW - dw, SW / 2 - fx * dw)), oy = Math.min(0, Math.max(SH - dh, SH / 2 - .42 * dh));
   octx.drawImage(im, ox, oy, dw, dh);
-  const d = octx.getImageData(0, 0, W, H).data;
+  const d = octx.getImageData(0, 0, SW, SH).data;
   for (let k = 0; k < d.length; k += 4) {
     const l = .299 * d[k] + .587 * d[k + 1] + .114 * d[k + 2];
     for (let c = 0; c < 3; c++) d[k + c] = Math.max(0, Math.min(255, ((l + (d[k + c] - l) * 1.15) - 128) * 1.05 + 128));
   }
-  return d;
+  const cl = (v) => Math.min(1, Math.max(0, v));
+  return { d, SW, SH, t0, dir: i % 2 ? -1 : 1, ax: cl((ox + fx * dw) / SW), ay: cl((oy + .42 * dh) / SH), cols: new Int32Array(W), rows: new Int32Array(H) };
+}
+function frame(s, now) { // where each screen pixel reads from, at this moment of the slow zoom (anchored on the still's subject)
+  let p = Math.min(1, Math.max(0, (now - s.t0) / DUR)); if (s.dir < 0) p = 1 - p;
+  const e = p * p * (3 - 2 * p) * .35 + p * .65, z = 1 + (KB - 1) * e;
+  const vw = s.SW / z, vh = s.SH / z, x0 = s.ax * (s.SW - vw), y0 = s.ay * (s.SH - vh), kx = vw / W, ky = vh / H;
+  for (let x = 0; x < W; x++) s.cols[x] = Math.min(s.SW - 1, (x0 + (x + .5) * kx) | 0) * 4;
+  for (let y = 0; y < H; y++) s.rows[y] = Math.min(s.SH - 1, (y0 + (y + .5) * ky) | 0) * s.SW * 4;
 }
 function load(i) {
   return new Promise((res) => {
@@ -562,49 +581,56 @@ function load(i) {
   });
 }
 const q = (v, th) => { let n = Math.floor(v / STEP + th); n = n < 0 ? 0 : n > LV - 1 ? LV - 1 : n; return Math.round(n * STEP); };
-function draw(m) {
+function draw(now, m) {
   if (!img || !A) return;
-  const k1 = 1 - m;
+  frame(A, now);
+  const two = Bn && m > 0; if (two) frame(Bn, now);
+  const a = A.d, ac = A.cols, b = two ? Bn.d : null, bc = two ? Bn.cols : null, k1 = 1 - m;
   for (let y = 0; y < H; y++) {
-    const row = y * W, b8 = (y & 7) * 8;
+    const row = y * W, b8 = (y & 7) * 8, ar = A.rows[y], br = two ? Bn.rows[y] : 0;
     for (let x = 0; x < W; x++) {
-      const i = row + x, j = i * 4, th = B[b8 + (x & 7)];
-      let r = A[j], g = A[j + 1], b = A[j + 2];
-      if (Bn && m > 0) { r = r * k1 + Bn[j] * m; g = g * k1 + Bn[j + 1] * m; b = b * k1 + Bn[j + 2] * m; }
-      buf[i] = 0xff000000 | (q(b, th) << 16) | (q(g, th) << 8) | q(r, th);
+      const th = B[b8 + (x & 7)], ja = ar + ac[x];
+      let r = a[ja], g = a[ja + 1], bl = a[ja + 2];
+      if (two) { const jb = br + bc[x]; r = r * k1 + b[jb] * m; g = g * k1 + b[jb + 1] * m; bl = bl * k1 + b[jb + 2] * m; }
+      buf[row + x] = 0xff000000 | (q(bl, th) << 16) | (q(g, th) << 8) | q(r, th);
     }
   }
   cx.putImageData(img, 0, 0);
 }
+const mix = (now) => { const u = Math.min(1, (now - tf) / FADE); return u * u * (3 - 2 * u); };
+function tick(now) {
+  raf = 0;
+  if (!live || !A) return;
+  if (fading && now - tf >= FADE) { cur = nxt; A = Bn; Bn = null; fading = false; draw(now, 0); last = now; }
+  else if (now - last >= 32) { draw(now, fading ? mix(now) : 0); last = now; }
+  if (fading || KB > 1) raf = requestAnimationFrame(tick);
+}
+const kick = () => { if (!raf && live) raf = requestAnimationFrame(tick); };
 function size() {
   const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
   const cell = Math.max(1, Math.ceil(Math.sqrt((r.width * r.height * dpr * dpr) / 900000)));
   W = Math.max(40, Math.ceil(r.width * dpr / cell)); H = Math.max(40, Math.ceil(r.height * dpr / cell));
   cv.width = W; cv.height = H;
   img = cx.createImageData(W, H); buf = new Uint32Array(img.data.buffer);
-  A = rgbOf(cur); Bn = fading ? rgbOf(nxt) : null;
-  draw(0);
+  const now = performance.now();
+  if (A) A = srcOf(cur, A.t0);
+  if (fading) Bn = srcOf(nxt, Bn ? Bn.t0 : tf);
+  draw(now, fading ? mix(now) : 0);
 }
 async function advance() {
   if (fading || !live) return;
   nxt = (cur + 1) % PICS.length;
   if (!(await load(nxt))) { cur = nxt; return; }
-  Bn = rgbOf(nxt); fading = true; t0 = performance.now();
+  tf = performance.now(); Bn = srcOf(nxt, tf); fading = true;
   load((nxt + 1) % PICS.length);
-  const step = (now) => {
-    const u = Math.min(1, (now - t0) / FADE), m = u * u * (3 - 2 * u);
-    draw(m);
-    if (u < 1) requestAnimationFrame(step);
-    else { cur = nxt; A = Bn; Bn = null; fading = false; }
-  };
-  requestAnimationFrame(step);
+  kick();
 }
 const cvRO = new ResizeObserver(() => size()); cvRO.observe(cv);
-const io = new IntersectionObserver((e) => { live = e[0].isIntersecting && !document.hidden; }); io.observe(cv);
-document.addEventListener('visibilitychange', () => { live = !document.hidden; });
+const io = new IntersectionObserver((e) => { live = e[0].isIntersecting && !document.hidden; kick(); }); io.observe(cv);
+document.addEventListener('visibilitychange', () => { live = !document.hidden; kick(); });
 const firstIdx = Math.max(0, Math.min(PICS.length - 1, (parseInt(Q.get('still'), 10) || 1) - 1));
 cur = firstIdx;
-load(cur).then(() => { A = rgbOf(cur); draw(0); load((cur + 1) % PICS.length); setInterval(advance, HOLD + FADE); });
+load(cur).then(() => { const now = performance.now(); A = srcOf(cur, now); draw(now, 0); kick(); load((cur + 1) % PICS.length); setInterval(advance, HOLD + FADE); });
 }
 </script>
 </body>
