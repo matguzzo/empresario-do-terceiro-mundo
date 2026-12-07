@@ -48,7 +48,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .langs button{font:700 .85rem/1 var(--f);font-stretch:62%;letter-spacing:.1em;color:rgba(255,255,255,.75);background:none;border:0;padding:.75rem .55rem;min-width:44px;min-height:44px;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .langs button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:.4em}
 .thead{position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad) clamp(1rem,2.5vw,2rem);pointer-events:none;text-shadow:0 2px 24px rgba(0,0,0,.25)}
-h1{margin:0;font-size:clamp(3.4rem,13vw,13.5rem);line-height:.74;color:#fff}
+h1{margin:0;font-size:clamp(3.4rem,9.4vw,9.8rem);line-height:.69;color:#fff}
 h1>span{display:block}
 h1>span:nth-child(1){text-align:right;padding-right:.5em}
 h1>span:nth-child(2){text-align:left}
@@ -71,12 +71,9 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 <style>
 .dial{padding:1.4rem var(--pad) 1.2rem;background:var(--ink);color:var(--paper)}
 .dial svg{display:block;width:100%;height:56px;overflow:visible}
-.dial p{margin:.8rem 0 0;color:#a39d88;font-stretch:85%;font-size:.92rem}
-.dial p b{color:var(--paper);font-weight:700}
 </style>
 <div class="dial" aria-hidden="true">
   <svg id="scale"></svg>
-  <p><b>Idade Mídia – Comunicação para Cidadania</b> · <span data-t="dial"></span></p>
 </div>
 
 <style>
@@ -84,9 +81,12 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 .log{font-weight:450;font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.22;letter-spacing:-.01em;max-width:44rem;margin:0;text-wrap:balance}
 .trb{font:800 1.05rem/1 var(--f);font-stretch:70%;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:0 1.3rem;min-height:50px;display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;white-space:nowrap}
 .trb:hover{background:var(--blue)}
+.im{font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.04em;font-size:1.05rem;text-decoration-thickness:2px;text-underline-offset:.3em;text-decoration-color:var(--blue);margin-top:-.4rem}
+.im:hover{color:var(--blue)}
 </style>
 <section class="intro">
   <p class="log" data-t="log">Indigenous media activist partners with a business influencer to monetize his independent web radio as a movie.</p>
+  <a class="im" href="https://idademidia.org/">Idade Mídia – Comunicação para Cidadania <span aria-hidden="true">↗</span></a>
   <a class="trb" href="#trailer"><span aria-hidden="true">▶</span> <span data-t="trB">Watch the trailer</span></a>
 </section>
 
@@ -143,6 +143,9 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 .prem{background:var(--blue);color:#fff;border-top:2px solid var(--ink)}
 .prem .lab{color:rgba(255,255,255,.8)}
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);align-items:center;max-width:80rem}
+.pphoto{display:none;margin:calc(-1 * clamp(3.5rem,8vw,7rem)) calc(-1 * var(--pad)) clamp(2.5rem,5vw,4rem)}
+.pphoto.on{display:block}
+.pphoto img{display:block;width:100%;max-height:86vh;object-fit:cover}
 .pl{color:#fff;max-width:400px;width:100%}
 .pl svg{display:block;width:100%;height:auto}
 .date{margin:.5rem 0 1rem;font-size:clamp(3rem,7vw,6rem)}
@@ -152,13 +155,10 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 @media (max-width:760px){.pgrid{grid-template-columns:1fr}.pl{max-width:280px}}
 </style>
 <section class="band prem" id="premiere">
+  <figure class="pphoto" id="pphoto"><img src="assets/premiere.jpg" alt="" data-ta="premAlt"></figure>
   <div class="pgrid">
     <div class="pl" id="laurelBig" role="img"></div>
-    <div class="pinfo">
-      <p class="date d"><span data-t="date"></span><small data-t="time"></small></p>
-      <p class="f" data-t="fest"></p>
-      <p class="m" data-t="mostra"></p>
-    </div>
+    <div class="pinfo"><p class="date d"><span data-t="date"></span><small data-t="time"></small></p></div>
   </div>
 </section>
 
@@ -189,10 +189,7 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--red)}
 @media (max-width:860px){.press .two{grid-template-columns:1fr}}
 </style>
-<section class="band recs" id="record">
-  <p class="lab" data-t="recH">Screenings and record</p>
-  <ul class="rec" id="rec"></ul>
-</section>
+
 <section class="band press" id="press">
   <div class="two">
     <div><p class="lab" data-t="salesH">Sales agent</p><h2 class="d">Isabella Ricchero</h2><p>Agência Ingá</p></div>
@@ -215,7 +212,6 @@ dl.facts dd{margin:.15rem 0 0;font-weight:500}
 </style>
 <section class="band credits" id="credits">
   <div class="bill" id="bill"></div>
-  <dl class="facts" id="facts"></dl>
 </section>
 <style>
 .news{display:flex;flex-direction:column;align-items:center;gap:.8rem;padding:clamp(2.5rem,5vw,4rem) var(--pad);background:var(--paper);text-align:center}
@@ -257,7 +253,7 @@ const I = {
     synH: 'Synopsis', trH: 'Trailer', play: 'Play the trailer', yt: 'Watch on YouTube', frH: 'Photographs',
     syn: 'A genre-bending portrait of Angelo Tupinambá, an indigenous media activist who decides to market his web radio station, inspired by a talk at an entrepreneurial hub in Belém do Pará, Brazil. With the help of accidental business consultant Mateus, the partnering team navigates the Amazonian media landscape, devising a new identity for Angelo, this current-day <em>Fitzcarraldo</em>, whose ambitions now turn to cinema.',
     dial: 'web radio · Belém do Pará · on air since June 2006',
-    premH: 'World premiere', date: '25 September 2026', time: '6 pm · Teatro Amazonas, Manaus', fest: '8th Festival de Cinema da Amazônia – Olhar do Norte', mostra: 'Mostra Amazônia | Longas-Metragens, in the section’s first edition',
+    premH: 'World premiere', date: '25 September 2026', time: 'Teatro Amazonas, Manaus', premAlt: 'The world premiere at the Teatro Amazonas, Manaus', fest: '8th Festival de Cinema da Amazônia – Olhar do Norte', mostra: 'Mostra Amazônia | Longas-Metragens, in the section’s first edition',
     credH: 'Credits', recH: 'Screenings and record', salesH: 'Sales agent', contact: 'Press contact', kitH: 'Press kit', up: 'Back to top',
     bill: [
       [['', 'Chabu Filmes'], ['presents in association with', 'Films du Carnet and Idade Mídia'], ['an', 'Automat Film'], ['production', '']],
@@ -284,7 +280,7 @@ const I = {
     synH: 'Sinopsis', trH: 'Tráiler', play: 'Ver el tráiler', yt: 'Ver en YouTube', frH: 'Fotografías',
     syn: 'Un retrato que desborda los géneros de Angelo Tupinambá, un activista indígena de medios que decide comercializar su radio web, inspirado por una charla en un hub de emprendimiento en Belém do Pará, Brasil. Con la ayuda de Mateus, consultor de negocios por accidente, la flamante sociedad recorre el paisaje mediático amazónico e inventa una nueva identidad para Angelo, este <em>Fitzcarraldo</em> de nuestros días, cuyas ambiciones ahora apuntan al cine.',
     dial: 'radio web · Belém do Pará · al aire desde junio de 2006',
-    premH: 'Estreno mundial', date: '25 de septiembre de 2026', time: '18 h · Teatro Amazonas, Manaos', fest: '8.º Festival de Cinema da Amazônia – Olhar do Norte', mostra: 'Mostra Amazônia | Longas-Metragens, en la primera edición de la sección',
+    premH: 'Estreno mundial', date: '25 de septiembre de 2026', time: 'Teatro Amazonas, Manaos', premAlt: 'El estreno mundial en el Teatro Amazonas, Manaos', fest: '8.º Festival de Cinema da Amazônia – Olhar do Norte', mostra: 'Mostra Amazônia | Longas-Metragens, en la primera edición de la sección',
     credH: 'Créditos', recH: 'Proyecciones y trayectoria', salesH: 'Agente de ventas', contact: 'Contacto de prensa', kitH: 'Kit de prensa', up: 'Volver arriba',
     bill: [
       [['', 'Chabu Filmes'], ['presenta en asociación con', 'Films du Carnet e Idade Mídia'], ['una producción', 'Automat Film']],
@@ -311,7 +307,7 @@ const I = {
     synH: 'Sinopse', trH: 'Trailer', play: 'Ver o trailer', yt: 'Ver no YouTube', frH: 'Fotografias',
     syn: 'Um retrato que embaralha gêneros de Angelo Tupinambá, ativista indígena de mídia que decide comercializar sua rádio web, inspirado por uma palestra num hub de empreendedorismo em Belém do Pará. Com a ajuda do consultor de negócios acidental Mateus, a recém-formada sociedade navega pelo cenário midiático amazônico, inventando uma nova identidade para Angelo, um <em>Fitzcarraldo</em> dos dias de hoje, cujas ambições agora se voltam para o cinema.',
     dial: 'rádio web · Belém do Pará · no ar desde junho de 2006',
-    premH: 'Estreia mundial', date: '25 de setembro de 2026', time: '18h · Teatro Amazonas, Manaus', fest: '8º Festival de Cinema da Amazônia – Olhar do Norte', mostra: 'Mostra Amazônia | Longas-Metragens, na primeira edição da mostra',
+    premH: 'Estreia mundial', date: '25 de setembro de 2026', time: 'Teatro Amazonas, Manaus', premAlt: 'A estreia mundial no Teatro Amazonas, Manaus', fest: '8º Festival de Cinema da Amazônia – Olhar do Norte', mostra: 'Mostra Amazônia | Longas-Metragens, na primeira edição da mostra',
     credH: 'Créditos', recH: 'Exibições e trajetória', salesH: 'Agente de vendas', contact: 'Assessoria de imprensa', kitH: 'Kit de imprensa', up: 'Voltar ao topo',
     bill: [
       [['', 'Chabu Filmes'], ['apresenta em associação com', 'Films du Carnet e Idade Mídia'], ['uma produção', 'Automat Film']],
@@ -376,8 +372,6 @@ function setLang(l) {
   h.innerHTML = c.title.map((t, i) => `<span><span class="w">${t}${i === 0 ? STAR : ''}${i === n - 1 ? NAMES : ''}</span></span>`).join('');
   document.title = `${c.title.join(' ')} · ${lang === 'pt' ? 'Third World CEO' : 'Empresário do Terceiro Mundo'}`;
   $('#bill').innerHTML = c.bill.map((row) => `<p>${row.map(([r, nm]) => `${r ? `<small>${r}</small>` : ''}${nm ? `<b>${nm}</b>` : ''}`).join(' ')}</p>`).join('');
-  $('#facts').innerHTML = c.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-  $('#rec').innerHTML = c.rec.map(([y, t, hr, m]) => `<li><span class="y">${y}</span><div><p class="t">${hr ? `<a href="${hr}">${t}</a>` : t}</p><p class="m">${m}</p></div></li>`).join('');
   const files = [`press/laurel-${lang}-white.png`, `press/laurel-${lang}-black.png`, `press/laurel-latinuy-${lang}-white.png`, `press/laurel-latinuy-${lang}-black.png`, 'og.png'];
   $('#kit').innerHTML = c.kit.map(([t, f], i) => `<li><a href="${files[i]}">${t}<span>${f}</span></a></li>`).join('');
   const svg = laurelSVG(c.laurel);
@@ -431,6 +425,10 @@ function moveNeedle() {
 const dialRO = new ResizeObserver(drawDial); dialRO.observe(sc);
 addEventListener('scroll', moveNeedle, { passive: true });
 
+
+/* ---------- premiere photo: shown once assets/premiere.jpg exists ---------- */
+{ const im = $('#pphoto img'), show = () => { if (im.naturalWidth) $('#pphoto').classList.add('on'); };
+  if (im.complete) show(); else im.addEventListener('load', show); }
 
 /* ---------- trailer: YouTube loads only when asked ---------- */
 $('#play').addEventListener('click', () => {
@@ -548,6 +546,10 @@ $('#top').addEventListener('pointermove', (e) => {
   if (!going && (armed || travel > 700) && nextPic(...at(e))) { armed = false; travel = 0; }
 }, { passive: true });
 $('#top').addEventListener('pointerleave', () => { lastP = null; armed = true; });
+$('#top').addEventListener('mouseenter', (e) => { if (!going && nextPic(...at(e))) armed = false; });
+let lastHover = performance.now();
+$('#top').addEventListener('mousemove', () => { lastHover = performance.now(); }, { passive: true });
+setInterval(() => { if (live && !going && performance.now() - lastHover > 12000) nextPic(W * (.25 + Math.random() * .5), H * (.25 + Math.random() * .5)); }, 12000);
 $('#top').addEventListener('click', (e) => { if (!e.target.closest('button,a')) nextPic(...at(e)); });
 if (matchMedia('(hover: none)').matches) setInterval(() => { if (live) nextPic(W * Math.random(), H * Math.random()); }, 9000);
 requestAnimationFrame(loop);
