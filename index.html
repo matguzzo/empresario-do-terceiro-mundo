@@ -15,7 +15,7 @@
 <style>
 /* VOICE   terse, art-house, the matguzzo.com register: Archivo + Rubik on black, one red.
    IDEA    a broadcast: Angelo's web radio and the consultant's signal, two transmitters interfering.
-   PICTURE the film's stills, colour-dithered (8×8 Bayer, 5 levels per channel), interlaced like the 60i footage, with radio rings shimmering through.
+   PICTURE the film's stills, finely colour-dithered (8×8 Bayer, 12 levels per channel), dissolving slowly into each other.
    COLOUR  taken from the stills: jungle-night ground #0d110e, overcast paper #e6e6df, Guamá river mud #a99174, signal red #ff2a00.
    TYPE    Archivo variable (width 62–125); LAYOUT: poster hero (title, logline, laurels, trailer, newsletter), then a press-book column. */
 @font-face{font-family:"Archivo";src:url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
@@ -446,17 +446,12 @@ strip.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preve
 const fio = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > .6) { fcur = figs.indexOf(e.target); showCount(); } }); }, { root: strip, threshold: [.6] });
 figs.forEach((f) => fio.observe(f));
 
-/* ---------- hero: the film's stills, colour-dithered and interlaced, radio rings shimmering through ---------- */
+/* ---------- hero: the film's stills, finely colour-dithered, dissolving into each other ---------- */
 const cv = $('#cv'), cx = cv.getContext('2d', { willReadFrequently: true });
 const B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + .5) / 64);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LV = 5, STEP = 255 / (LV - 1), FADE = 3800; // 5 levels per channel; dissolve length in ms
-let W = 0, H = 0, img, buf, frame = 0, live = true, t0 = performance.now();
-const src = { x: .3, y: .3 }, tgt = { x: .3, y: .3 };
-let rng = (Date.now() % 2147483647) || 1;
-const rand = () => (rng = (rng * 16807) % 2147483647) / 2147483647;
-function retarget() { tgt.x = .1 + rand() * .8; tgt.y = .1 + rand() * .8; setTimeout(retarget, 8000 + rand() * 7000); }
-retarget();
+const LV = 12, STEP = 255 / (LV - 1), FADE = 3800; // 12 levels per channel: a fine dither; dissolve length in ms
+let W = 0, H = 0, img, buf, live = true, dirty = true;
 
 const PICS = [...Array(9)].map((_, i) => `assets/stills/still-${String(i + 1).padStart(2, '0')}.webp`);
 const pics = PICS.map(() => null), rgbs = PICS.map(() => null);
@@ -474,7 +469,7 @@ function loadPic(i) {
   if (pics[i] !== null) return;
   pics[i] = 0;
   const im = new Image(); im.decoding = 'async';
-  im.onload = () => { pics[i] = im; rgbs[i] = rgbOf(i); if (reduce) draw(performance.now()); };
+  im.onload = () => { pics[i] = im; rgbs[i] = rgbOf(i); dirty = true; if (reduce) draw(performance.now()); };
   im.src = PICS[i];
 }
 loadPic(first);
@@ -484,13 +479,13 @@ function nextPic() {
   let n = (cur + 1) % PICS.length, tries = 0;
   while (!rgbs[n] && tries++ < PICS.length) n = (n + 1) % PICS.length;
   if (!rgbs[n] || n === cur) return false;
-  nxt = n; mixStart = performance.now();
+  nxt = n; mixStart = performance.now(); dirty = true;
   if (reduce) { cur = nxt; mix = 1; draw(performance.now()); } else mix = 0;
   return true;
 }
 function size() {
   const r = cv.getBoundingClientRect();
-  const cell = Math.max(3, Math.ceil(Math.sqrt((r.width * r.height) / 110000)));
+  const cell = Math.max(2, Math.ceil(Math.sqrt((r.width * r.height) / 360000)));
   W = Math.max(40, Math.ceil(r.width / cell)); H = Math.max(40, Math.ceil(r.height / cell));
   cv.width = W; cv.height = H;
   img = cx.createImageData(W, H); buf = new Uint32Array(img.data.buffer);
@@ -499,38 +494,30 @@ function size() {
 const q = (v, th) => { let n = Math.floor(v / STEP + th); n = n < 0 ? 0 : n > LV - 1 ? LV - 1 : n; return Math.round(n * STEP); };
 function draw(now) {
   if (!img) return;
-  const t = (now - t0) / 1000;
-  if (!reduce) { src.x += (tgt.x - src.x) * .005; src.y += (tgt.y - src.y) * .005; }
   if (mix < 1) { const u = Math.min(1, (now - mixStart) / FADE); mix = u * u * (3 - 2 * u); if (u >= 1) { mix = 1; cur = nxt; } }
   const A = rgbs[cur], Bm = mix < 1 ? rgbs[nxt] : null, m = mix, im1 = 1 - mix;
-  const ax = W * (.76 + .04 * Math.sin(t * .05)), ay = H * (.52 + .05 * Math.cos(t * .043));
-  const bx = W * src.x, by = H * src.y;
-  const k = 0.2 * Math.max(1, 300 / Math.max(W, H)) ** .5, field = frame & 1, ph = t * .9;
   for (let y = 0; y < H; y++) {
-    const dya = y - ay, dyb = y - by, row = y * W, lace = ((y + field) & 1) ? .8 : 1, b8 = (y & 7) * 8;
+    const row = y * W, lace = (y & 1) ? .9 : 1, b8 = (y & 7) * 8;
     for (let x = 0; x < W; x++) {
       const i = row + x, j = i * 4, th = B[b8 + (x & 7)];
-      const da = Math.sqrt((x - ax) ** 2 + dya * dya), db = Math.sqrt((x - bx) ** 2 + dyb * dyb);
-      const w = Math.sin(da * k - ph) / (1 + da * .008) + Math.sin(db * k - ph + 1.4) / (1 + db * .01);
-      let r, g, b;
+      let r = 13, g = 17, b = 14;
       if (A) {
         r = A[j]; g = A[j + 1]; b = A[j + 2];
         if (Bm) { r = r * im1 + Bm[j] * m; g = g * im1 + Bm[j + 1] * m; b = b * im1 + Bm[j + 2] * m; }
-        const f = lace * (1 + .14 * w);
-        r *= f; g *= f; b *= f;
-      } else { r = 13 + 40 * w * lace; g = 17 + 30 * w * lace; b = 14 + 20 * w * lace; }
+        r *= lace; g *= lace; b *= lace;
+      }
       buf[i] = 0xff000000 | (q(b, th) << 16) | (q(g, th) << 8) | q(r, th);
     }
   }
   cx.putImageData(img, 0, 0);
-  frame++;
+  dirty = mix < 1;
 }
 let last = 0;
 function loop(now) {
-  if (live && now - last > 40) { draw(now); last = now; }
+  if (live && dirty && now - last > 33) { draw(now); last = now; }
   if (!reduce) requestAnimationFrame(loop);
 }
-const cvRO = new ResizeObserver(() => { size(); draw(performance.now()); }); cvRO.observe(cv);
+const cvRO = new ResizeObserver(() => { size(); dirty = true; draw(performance.now()); }); cvRO.observe(cv);
 const io = new IntersectionObserver((e) => { live = e[0].isIntersecting && !document.hidden; }); io.observe(cv);
 document.addEventListener('visibilitychange', () => { live = !document.hidden; });
 /* moving the mouse over the hero starts a slow dissolve to the next still; touch screens advance on their own */
