@@ -63,7 +63,7 @@ html{scroll-padding-top:54px}
 <nav class="bar" id="bar" aria-label="Sections">
   <a class="bt" href="#top"><span data-t="short">Empresário do Terceiro Mundo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.7 7.6L12 18l-6.7 4 1.7-7.6L1.2 9.3l7.7-.7z"/></svg></a>
   <div class="bl">
-    <a href="#synopsis" data-t="nSyn">Sinopse</a><a href="#trailer" data-t="nTr">Trailer</a><a href="#premiere" data-t="nPrem">Estreia</a><a href="#frames" data-t="nPh">Fotografias</a><a href="#credits" data-t="nCr">Créditos</a><a href="#press" data-t="nCo">Contato</a>
+    <a href="#synopsis" data-t="nSyn">Sinopse</a><a href="#trailer" data-t="nTr">Trailer</a><a href="#frames" data-t="nPh">Fotografias</a><a href="#premiere" data-t="nPrem">Estreia</a><a href="#credits" data-t="nCr">Créditos</a><a href="#press" data-t="nCo">Contato</a>
   </div>
   <div class="langs"><button data-l="en" aria-pressed="false">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="pt" aria-pressed="true">PT</button></div>
 </nav>
@@ -147,6 +147,28 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
 </section>
 
 <style>
+.frames{padding:clamp(3rem,6vw,5rem) 0 clamp(2rem,4vw,3rem);border-top:2px solid var(--ink)}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0 var(--pad) 1.2rem}
+.fnav{display:flex;align-items:center;gap:.4rem}
+.fnav span{color:var(--mut);font-stretch:70%;font-size:.95rem;font-variant-numeric:tabular-nums;margin-right:.6rem}
+.fnav button{width:46px;height:46px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 1.1rem/1 var(--f);cursor:pointer}
+.fnav button:hover{background:var(--ink);color:var(--paper)}
+.strip{display:flex;gap:clamp(.6rem,1.2vw,1rem);overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--pad) 1rem;scroll-padding:0 var(--pad);scrollbar-width:thin;scrollbar-color:var(--ink) transparent;cursor:grab;overscroll-behavior-x:contain}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.strip.drag img{pointer-events:none}
+.strip::-webkit-scrollbar{height:6px}
+.strip::-webkit-scrollbar-thumb{background:var(--ink)}
+.strip figure{flex:none;margin:0;width:min(62vw,900px);scroll-snap-align:start;position:relative;aspect-ratio:16/9;background:#1f201c;overflow:hidden}
+.strip img{display:block;width:100%;height:100%;object-fit:cover}
+.strip figcaption{position:absolute;left:.7rem;bottom:.5rem;font-weight:900;font-stretch:62%;font-size:.9rem;letter-spacing:.06em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+@media (max-width:600px){.strip figure{width:86vw}}
+</style>
+<section class="frames" id="frames" aria-label="Film stills">
+  <div class="fhead"><p class="lab" data-t="frH">Photographs</p><div class="fnav"><span id="fcount">01 / 18</span><button type="button" id="fprev" aria-label="Previous frame">←</button><button type="button" id="fnext" aria-label="Next frame">→</button></div></div>
+  <div class="strip" id="strip" tabindex="0"></div>
+</section>
+
+<style>
 .prem{background:var(--blue);color:#fff;border-top:2px solid var(--ink)}
 .prem .lab{color:rgba(255,255,255,.8)}
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;max-width:80rem;margin:0 auto}
@@ -169,27 +191,7 @@ h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:now
   </div>
 </section>
 
-<style>
-.frames{padding:clamp(3rem,6vw,5rem) 0 clamp(2rem,4vw,3rem);border-top:2px solid var(--ink)}
-.fhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0 var(--pad) 1.2rem}
-.fnav{display:flex;align-items:center;gap:.4rem}
-.fnav span{color:var(--mut);font-stretch:70%;font-size:.95rem;font-variant-numeric:tabular-nums;margin-right:.6rem}
-.fnav button{width:46px;height:46px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 1.1rem/1 var(--f);cursor:pointer}
-.fnav button:hover{background:var(--ink);color:var(--paper)}
-.strip{display:flex;gap:clamp(.6rem,1.2vw,1rem);overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--pad) 1rem;scroll-padding:0 var(--pad);scrollbar-width:thin;scrollbar-color:var(--ink) transparent;cursor:grab;overscroll-behavior-x:contain}
-.strip.drag{cursor:grabbing;scroll-snap-type:none}
-.strip.drag img{pointer-events:none}
-.strip::-webkit-scrollbar{height:6px}
-.strip::-webkit-scrollbar-thumb{background:var(--ink)}
-.strip figure{flex:none;margin:0;width:min(62vw,900px);scroll-snap-align:start;position:relative;aspect-ratio:16/9;background:#1f201c;overflow:hidden}
-.strip img{display:block;width:100%;height:100%;object-fit:cover}
-.strip figcaption{position:absolute;left:.7rem;bottom:.5rem;font-weight:900;font-stretch:62%;font-size:.9rem;letter-spacing:.06em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-@media (max-width:600px){.strip figure{width:86vw}}
-</style>
-<section class="frames" id="frames" aria-label="Film stills">
-  <div class="fhead"><p class="lab" data-t="frH">Photographs</p><div class="fnav"><span id="fcount">01 / 18</span><button type="button" id="fprev" aria-label="Previous frame">←</button><button type="button" id="fnext" aria-label="Next frame">→</button></div></div>
-  <div class="strip" id="strip" tabindex="0"></div>
-</section>
+
 
 <style>
 .credits{background:var(--ink);color:var(--paper)}
@@ -527,7 +529,7 @@ figs.forEach((f) => fio.observe(f));
    moving the mouse cascades a dissolve outward from the cursor into the next still ---------- */
 const cv = $('#cv'), cx = cv.getContext('2d', { willReadFrequently: true });
 const B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + .5) / 64);
-const LV = 28, STEP = 255 / (LV - 1), FADE = 2400, EDGE = .5; // a wave leaves the cursor; inside its wide band the two pictures interleave
+const LV = 28, STEP = 255 / (LV - 1), FADE = 2600, EDGE = .022; // an uneven front leaves the cursor; a thin, gritty seam separates the two pictures
 let W = 0, H = 0, img, buf, live = true, dirty = true;
 const PICS = [8, 16, 7, 17, 1, 13, 9, 3, 15, 2, 10, 5, 4, 14, 11, 12, 6, 18].map(still); // hero sequence: Angelo first
 const pics = PICS.map(() => null), rgbs = PICS.map(() => null);
@@ -563,6 +565,7 @@ function nextPic(px, py) {
   nxt = n; ox0 = px; oy0 = py;
   dmax = Math.max(Math.hypot(ox0, oy0), Math.hypot(W - ox0, oy0), Math.hypot(ox0, H - oy0), Math.hypot(W - ox0, H - oy0));
   going = true; t0 = performance.now(); dirty = true; seedR = (seedR * 48271) % 2147483647;
+  A1 = .12 + Math.random() * .2; A2 = .08 + Math.random() * .15; A3 = .04 + Math.random() * .08; P1 = Math.random() * 6.28; P2 = Math.random() * 6.28; P3 = Math.random() * 6.28;
   return true;
 }
 function size() {
@@ -574,13 +577,20 @@ function size() {
   for (let i = 0; i < PICS.length; i++) if (pics[i]) rgbs[i] = rgbOf(i);
   dirty = true;
 }
-let seedR = 1;
+let seedR = 1, A1 = .2, A2 = .15, A3 = .08, P1 = 0, P2 = 0, P3 = 0;
+const VN = 12; // smooth value noise on a coarse grid
+function vnoise(x, y) {
+  const gx = x / (W / VN), gy = y / (H / VN), ix = gx | 0, iy = gy | 0, fx = gx - ix, fy = gy - iy;
+  const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+  const a = hash(ix, iy + 991), b = hash(ix + 1, iy + 991), c = hash(ix, iy + 992), e = hash(ix + 1, iy + 992);
+  return (a + (b - a) * sx) * (1 - sy) + (c + (e - c) * sx) * sy;
+}
 const hash = (a, b) => { let h = (a * 374761393 + b * 668265263 + seedR * 2246822519) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 const q = (v, th) => { let n = Math.floor(v / STEP + th); n = n < 0 ? 0 : n > LV - 1 ? LV - 1 : n; return Math.round(n * STEP); };
 function draw(now) {
   if (!img) return;
   const A = rgbs[cur], Bm = going ? rgbs[nxt] : null;
-  const p = going ? Math.min(1, (now - t0) / FADE) : 0, ew = dmax * EDGE, R = p * (dmax + ew * 1.1);
+  const p = going ? Math.min(1, (now - t0) / FADE) : 0, ew = dmax * EDGE, R = p * dmax * 1.7 - dmax * .18;
   for (let y = 0; y < H; y++) {
     const row = y * W, b8 = (y & 7) * 8, dy = y - oy0;
     for (let x = 0; x < W; x++) {
@@ -591,11 +601,11 @@ function draw(now) {
         if (Bm) {
           // a ball grows from the cursor; the dither matrix frays its rim
           // rough rim: coarse squares and fine grain decide which pixels have already turned over
-          const d = Math.sqrt((x - ox0) ** 2 + dy * dy);
-          const nb = .4 * hash(x >> 1, y >> 1) + .35 * hash(x >> 3, y >> 3) + .25 * hash(x >> 5, y >> 5);
-          const k = (R - d) / ew + (nb - .5) * 1.1 + (th - .5) * .2; // <0 old picture, >1 new, between: the mixing band
-          if (k >= 1) { r = Bm[j]; g = Bm[j + 1]; b = Bm[j + 2]; }
-          else if (k > 0) { const pick = hash(x >> 2, (y >> 2) + 7) < k; const m = pick ? .8 : .2, n = 1 - m; r = Bm[j] * m + r * n; g = Bm[j + 1] * m + g * n; b = Bm[j + 2] * m + b * n; }
+          const dx = x - ox0, d = Math.sqrt(dx * dx + dy * dy), a = Math.atan2(dy, dx);
+          // some directions run ahead of others; a soft field bends the front further
+          const lobes = A1 * Math.sin(2 * a + P1) + A2 * Math.sin(3 * a + P2) + A3 * Math.sin(5 * a + P3);
+          const de = d * (1 - lobes) - vnoise(x, y) * dmax * .18;
+          if (R - de + (hash(x >> 1, y >> 1) - .5) * ew > 0) { r = Bm[j]; g = Bm[j + 1]; b = Bm[j + 2]; }
         }
       }
       buf[i] = 0xff000000 | (q(b, th) << 16) | (q(g, th) << 8) | q(r, th);
