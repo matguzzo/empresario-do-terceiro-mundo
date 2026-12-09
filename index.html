@@ -91,7 +91,8 @@ html{scroll-padding-top:54px}
 .over>*{pointer-events:auto}
 .laurels{display:flex;gap:clamp(.4rem,1.5vw,1.2rem);padding-top:.4rem}
 .laurel{width:clamp(110px,12vw,180px);color:#fff;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
-.laurel svg{display:block;width:100%;height:auto}
+.laurel svg,.laurel img{display:block;width:100%;height:auto}
+.laurel.lo{width:clamp(120px,13vw,196px)}
 .langs{display:flex;gap:.1rem}
 .langs button{font:700 .85rem/1 var(--f);font-stretch:62%;letter-spacing:.1em;color:rgba(255,255,255,.75);background:none;border:0;padding:.75rem .55rem;min-width:44px;min-height:44px;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .langs button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:.4em}
@@ -104,13 +105,13 @@ h1.d>span:nth-child(3){justify-content:center}
 h1 .w{position:relative;display:block;line-height:.78}
 h1 .star{position:absolute;left:100%;top:.02em;width:.34em;height:.34em;margin-left:.1em;color:var(--blue);filter:drop-shadow(0 1px 4px rgba(0,0,0,.3))}
 h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:nowrap;text-align:left;font-size:max(.72rem,.08em);line-height:1.15;letter-spacing:.02em}
-@media (max-width:760px){.laurel{width:min(110px,30vw)}h1{font-size:13.5vw}.thead{padding-bottom:calc(4.2rem + var(--ext) + 100lvh - 100svh)}h1.d>span:nth-child(1){padding-left:.6em}h1.d>span:nth-child(2){padding-right:.6em}h1 .names{position:static;display:block;text-align:center;margin:.4em 0 0;font-size:.8rem}}
+@media (max-width:760px){.laurel{width:min(110px,30vw)}.laurel.lo{width:min(124px,33vw)}h1{font-size:13.5vw}.thead{padding-bottom:calc(4.2rem + var(--ext) + 100lvh - 100svh)}h1.d>span:nth-child(1){padding-left:.6em}h1.d>span:nth-child(2){padding-right:.6em}h1 .names{position:static;display:block;text-align:center;margin:.4em 0 0;font-size:.8rem}}
 </style>
 <header class="hero" id="top">
   <canvas id="cv" role="img" aria-label="Stills from the film"></canvas>
   <div class="shade"></div>
   <div class="over">
-    <div class="laurels"><div class="laurel" id="laurelHero" role="img"></div><div class="laurel" id="laurelHero2" role="img"></div></div>
+    <div class="laurels"><div class="laurel lo"><img src="assets/laurel-olhar.png" alt="8º Festival de Cinema da Amazônia – Olhar do Norte" width="668" height="572"></div><div class="laurel" id="laurelHero2" role="img"></div></div>
     <nav class="langs" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="pt" aria-pressed="false">PT</button></nav>
   </div>
   <div class="thead"><h1 class="d" id="title" lang="pt"><span>Empresário</span><span>do Terceiro</span><span>Mundo</span></h1></div>
@@ -210,17 +211,18 @@ dl.facts dd{margin:.15rem 0 0;font-weight:500}
 .pphoto.on{display:block}
 .pphoto img{display:block;width:100%;height:auto;max-height:88vh;object-fit:cover;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 .pl{color:#fff;max-width:340px;width:100%}
-.pl svg{display:block;width:100%;height:auto}
+.pl svg,.pl img{display:block;width:100%;height:auto}
+.pinfo .ph{margin:0 0 -1.4rem;font:600 .8rem/1.2 var(--f);letter-spacing:.22em;text-transform:uppercase;opacity:.85}
 .date{margin:.5rem 0 1rem;font-size:clamp(3rem,7vw,6rem)}
 .date small{display:block;font-size:.45em;margin-top:.25em;line-height:1}
 .pinfo p.f{margin:0 0 .3rem;font-weight:650;font-size:1.25rem;line-height:1.35}
 .pinfo p.m{margin:0;font-size:1.08rem}
-@media (max-width:760px){.pgrid{grid-template-columns:1fr}.pl{max-width:280px}.pinfo{display:contents;text-align:center}.pl{order:-1;justify-self:center}.pinfo .date{margin:0}}
+@media (max-width:760px){.pgrid{grid-template-columns:1fr}.pl{max-width:280px}.pinfo{display:contents;text-align:center}.pl{order:-1;justify-self:center}.pinfo .ph{margin:0 0 -1.2rem}.pinfo .date{margin:0}}
 </style>
 <section class="band prem" id="premiere">
   <div class="pgrid">
     <figure class="pphoto" id="pphoto"><img src="assets/premiere.jpg" alt="" data-ta="premAlt" decoding="async"></figure>
-    <div class="pinfo"><div class="pl" id="laurelBig" role="img"></div><p class="date d"><span data-t="date"></span><small data-t="time"></small></p></div>
+    <div class="pinfo"><div class="pl"><img src="assets/laurel-olhar.png" alt="8º Festival de Cinema da Amazônia – Olhar do Norte" width="668" height="572"></div><p class="ph" data-t="premH"></p><p class="date d"><span data-t="date"></span><small data-t="time"></small></p></div>
   </div>
 </section>
 
@@ -346,7 +348,7 @@ const I = {
       ['2020', 'A conversation with Angelo Madson', '', 'Public talk with Mateus Guzzo · UC San Diego Visual Arts · online'],
       ['2020', '<i>Third World Manager</i>, MFA thesis', 'https://escholarship.org/uc/item/9g10v8pt', 'UC San Diego · eScholarship'],
     ],
-    kit: [['Laurel, world premiere · white', 'PNG'], ['Laurel, world premiere · black', 'PNG'], ['Laurel, LatinUy 18 · white', 'PNG'], ['Laurel, LatinUy 18 · black', 'PNG'], ['Social card', 'PNG · 1200×630']],
+    kit: [['Laurel, Olhar do Norte · white', 'PNG'], ['Laurel, Olhar do Norte · black', 'PNG'], ['Laurel, LatinUy 18 · white', 'PNG'], ['Laurel, LatinUy 18 · black', 'PNG'], ['Social card', 'JPG · 1200×630']],
     laurel: ['World Premiere', 'Olhar do Norte', '8th Festival de Cinema da Amazônia', 'Mostra Amazônia · Manaus 2026'],
     laurel2: ['Selection', 'LatinUy 18', 'Festival Internacional de Cine Latino', 'de Uruguay · Punta del Este 2026'],
   },
@@ -374,7 +376,7 @@ const I = {
       ['2020', 'Conversación con Angelo Madson', '', 'Charla pública con Mateus Guzzo · Artes Visuales, UC San Diego · en línea'],
       ['2020', '<i>Third World Manager</i>, tesis de MFA', 'https://escholarship.org/uc/item/9g10v8pt', 'UC San Diego · eScholarship'],
     ],
-    kit: [['Laurel, estreno mundial · blanco', 'PNG'], ['Laurel, estreno mundial · negro', 'PNG'], ['Laurel, LatinUy 18 · blanco', 'PNG'], ['Laurel, LatinUy 18 · negro', 'PNG'], ['Imagen para redes', 'PNG · 1200×630']],
+    kit: [['Laurel, Olhar do Norte · blanco', 'PNG'], ['Laurel, Olhar do Norte · negro', 'PNG'], ['Laurel, LatinUy 18 · blanco', 'PNG'], ['Laurel, LatinUy 18 · negro', 'PNG'], ['Imagen para redes', 'JPG · 1200×630']],
     laurel: ['Estreno Mundial', 'Olhar do Norte', '8.º Festival de Cinema da Amazônia', 'Mostra Amazônia · Manaos 2026'],
     laurel2: ['Selección', 'LatinUy 18', 'Festival Internacional de Cine Latino', 'de Uruguay · Punta del Este 2026'],
   },
@@ -402,7 +404,7 @@ const I = {
       ['2020', 'Conversa com Angelo Madson', '', 'Conversa aberta com Mateus Guzzo · Artes Visuais, UC San Diego · online'],
       ['2020', '<i>Third World Manager</i>, dissertação de MFA', 'https://escholarship.org/uc/item/9g10v8pt', 'UC San Diego · eScholarship'],
     ],
-    kit: [['Laurel, estreia mundial · branco', 'PNG'], ['Laurel, estreia mundial · preto', 'PNG'], ['Laurel, LatinUy 18 · branco', 'PNG'], ['Laurel, LatinUy 18 · preto', 'PNG'], ['Card para redes', 'PNG · 1200×630']],
+    kit: [['Laurel, Olhar do Norte · branco', 'PNG'], ['Laurel, Olhar do Norte · preto', 'PNG'], ['Laurel, LatinUy 18 · branco', 'PNG'], ['Laurel, LatinUy 18 · preto', 'PNG'], ['Card para redes', 'JPG · 1200×630']],
     laurel: ['Estreia Mundial', 'Olhar do Norte', '8º Festival de Cinema da Amazônia', 'Mostra Amazônia · Manaus 2026'],
     laurel2: ['Seleção', 'LatinUy 18', 'Festival Internacional de Cine Latino', 'de Uruguay · Punta del Este 2026'],
   },
@@ -451,14 +453,10 @@ function setLang(l) {
   h.innerHTML = c.title.map((t, i) => `<span><span class="w">${t}${i === 0 ? STAR : ''}${i === n - 1 ? NAMES : ''}</span></span>`).join('');
   document.title = `${c.title.join(' ')} · ${lang === 'pt' ? 'Third World CEO' : 'Empresário do Terceiro Mundo'}`;
   $('#bill').innerHTML = c.bill.map((row) => `<p>${row.map(([r, nm]) => `${r ? `<small>${r}</small>` : ''}${nm ? `<b>${nm}</b>` : ''}`).join(' ')}</p>`).join('');
-  const files = [`press/laurel-${lang}-white.png`, `press/laurel-${lang}-black.png`, `press/laurel-latinuy-${lang}-white.png`, `press/laurel-latinuy-${lang}-black.png`, 'og.jpg'];
+  const files = ['press/laurel-olhar-do-norte-white.png', 'press/laurel-olhar-do-norte-black.png', `press/laurel-latinuy-${lang}-white.png`, `press/laurel-latinuy-${lang}-black.png`, 'og.jpg'];
   $('#kit').innerHTML = c.kit.map(([t, f], i) => `<li><a href="${files[i]}">${t}<span>${f}</span></a></li>`).join('');
-  const svg = laurelSVG(c.laurel);
-  $('#laurelHero').innerHTML = svg; $('#laurelBig').innerHTML = svg;
   $('#laurelHero2').innerHTML = laurelSVG(c.laurel2, 10.2);
-  $('#laurelHero').setAttribute('aria-label', c.laurel.join(', '));
   $('#laurelHero2').setAttribute('aria-label', c.laurel2.join(', '));
-  $('#laurelBig').setAttribute('aria-label', c.laurel.join(', '));
   try { localStorage.setItem('edtm-lang', lang); } catch (e) {}
 }
 let start = Q.get('lang');
