@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* iPhone Safari 26+: the page scrolls under the floating bottom bar, but screen-height units stop above it; let the hero reach under it */
+(function(){var u=navigator.userAgent,v=/Version\/(\d+)/.exec(u);if(/iPhone|iPod/.test(u)&&v&&+v[1]>=26)document.documentElement.classList.add('ios26')})();</script>
 <title>Empresário do Terceiro Mundo</title>
 <meta name="description" content="Midiativista indígena Angelo Madson Tupinambá faz uma parceria com um influenciador de negócios para monetizar sua rádio web como um filme.">
 <meta property="og:title" content="Empresário do Terceiro Mundo">
@@ -81,7 +83,8 @@ html{scroll-padding-top:54px}
 </nav>
 
 <style>
-.hero{position:relative;height:max(100vh,620px);height:max(100lvh,620px);background:#1f201c;overflow:hidden;color:#fff}
+:root{--ext:0px}.ios26{--ext:64px}
+.hero{position:relative;height:max(100vh,620px);height:max(calc(100lvh + var(--ext)),620px);background:#1f201c;overflow:hidden;color:#fff}
 #cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(20,20,18,.5),rgba(20,20,18,0) 22%,rgba(20,20,18,0) 45%,rgba(20,20,18,.7) 100%)}
 .over{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:flex-start;padding:.8rem var(--pad);pointer-events:none}
@@ -92,7 +95,7 @@ html{scroll-padding-top:54px}
 .langs{display:flex;gap:.1rem}
 .langs button{font:700 .85rem/1 var(--f);font-stretch:62%;letter-spacing:.1em;color:rgba(255,255,255,.75);background:none;border:0;padding:.75rem .55rem;min-width:44px;min-height:44px;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .langs button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:.4em}
-.thead{position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad) calc(clamp(1rem,2.5vw,2rem) + 100lvh - 100svh);pointer-events:none;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.thead{position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad) calc(clamp(1rem,2.5vw,2rem) + var(--ext) + 100lvh - 100svh);pointer-events:none;text-shadow:0 2px 24px rgba(0,0,0,.25)}
 h1{margin:0 auto;width:fit-content;font-size:clamp(3.4rem,9.4vw,6.4rem);color:#fff;padding-top:.05em}
 h1.d>span{display:flex;line-height:.78;height:.79em}
 h1.d>span:nth-child(1){justify-content:flex-end;padding-left:1.3em}
@@ -101,7 +104,7 @@ h1.d>span:nth-child(3){justify-content:center}
 h1 .w{position:relative;display:block;line-height:.78}
 h1 .star{position:absolute;left:100%;top:.02em;width:.34em;height:.34em;margin-left:.1em;color:var(--blue);filter:drop-shadow(0 1px 4px rgba(0,0,0,.3))}
 h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:nowrap;text-align:left;font-size:max(.72rem,.08em);line-height:1.15;letter-spacing:.02em}
-@media (max-width:760px){.laurel{width:min(110px,30vw)}h1{font-size:13.5vw}.thead{padding-bottom:calc(4.2rem + 100lvh - 100svh)}h1.d>span:nth-child(1){padding-left:.6em}h1.d>span:nth-child(2){padding-right:.6em}h1 .names{position:static;display:block;text-align:center;margin:.4em 0 0;font-size:.8rem}}
+@media (max-width:760px){.laurel{width:min(110px,30vw)}h1{font-size:13.5vw}.thead{padding-bottom:calc(4.2rem + var(--ext) + 100lvh - 100svh)}h1.d>span:nth-child(1){padding-left:.6em}h1.d>span:nth-child(2){padding-right:.6em}h1 .names{position:static;display:block;text-align:center;margin:.4em 0 0;font-size:.8rem}}
 </style>
 <header class="hero" id="top">
   <canvas id="cv" role="img" aria-label="Stills from the film"></canvas>
