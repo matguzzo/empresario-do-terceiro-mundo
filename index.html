@@ -92,7 +92,6 @@ html{scroll-padding-top:54px}
 .laurels{display:flex;gap:clamp(.4rem,1.5vw,1.2rem);padding-top:.4rem}
 .laurel{width:clamp(110px,12vw,180px);color:#fff;filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
 .laurel svg,.laurel img{display:block;width:100%;height:auto}
-.laurel.lo{width:clamp(120px,13vw,196px)}
 .langs{display:flex;gap:.1rem}
 .langs button{font:700 .85rem/1 var(--f);font-stretch:62%;letter-spacing:.1em;color:rgba(255,255,255,.75);background:none;border:0;padding:.75rem .55rem;min-width:44px;min-height:44px;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .langs button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:.4em}
@@ -105,13 +104,13 @@ h1.d>span:nth-child(3){justify-content:center}
 h1 .w{position:relative;display:block;line-height:.78}
 h1 .star{position:absolute;left:100%;top:.02em;width:.34em;height:.34em;margin-left:.1em;color:var(--blue);filter:drop-shadow(0 1px 4px rgba(0,0,0,.3))}
 h1 .names{position:absolute;left:100%;top:.1em;margin-left:.22em;white-space:nowrap;text-align:left;font-size:max(.72rem,.08em);line-height:1.15;letter-spacing:.02em}
-@media (max-width:760px){.laurel{width:min(110px,30vw)}.laurel.lo{width:min(124px,33vw)}h1{font-size:13.5vw}.thead{padding-bottom:calc(4.2rem + var(--ext) + 100lvh - 100svh)}h1.d>span:nth-child(1){padding-left:.6em}h1.d>span:nth-child(2){padding-right:.6em}h1 .names{position:static;display:block;text-align:center;margin:.4em 0 0;font-size:.8rem}}
+@media (max-width:760px){.laurel{width:min(110px,30vw)}h1{font-size:13.5vw}.thead{padding-bottom:calc(4.2rem + var(--ext) + 100lvh - 100svh)}h1.d>span:nth-child(1){padding-left:.6em}h1.d>span:nth-child(2){padding-right:.6em}h1 .names{position:static;display:block;text-align:center;margin:.4em 0 0;font-size:.8rem}}
 </style>
 <header class="hero" id="top">
   <canvas id="cv" role="img" aria-label="Stills from the film"></canvas>
   <div class="shade"></div>
   <div class="over">
-    <div class="laurels"><div class="laurel lo"><img src="assets/laurel-olhar.png" alt="8º Festival de Cinema da Amazônia – Olhar do Norte" width="668" height="572"></div><div class="laurel" id="laurelHero2" role="img"></div></div>
+    <div class="laurels"><div class="laurel" id="laurelHero" role="img"></div><div class="laurel" id="laurelHero2" role="img"></div></div>
     <nav class="langs" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="pt" aria-pressed="false">PT</button></nav>
   </div>
   <div class="thead"><h1 class="d" id="title" lang="pt"><span>Empresário</span><span>do Terceiro</span><span>Mundo</span></h1></div>
@@ -455,6 +454,8 @@ function setLang(l) {
   $('#bill').innerHTML = c.bill.map((row) => `<p>${row.map(([r, nm]) => `${r ? `<small>${r}</small>` : ''}${nm ? `<b>${nm}</b>` : ''}`).join(' ')}</p>`).join('');
   const files = ['press/laurel-olhar-do-norte-white.png', 'press/laurel-olhar-do-norte-black.png', `press/laurel-latinuy-${lang}-white.png`, `press/laurel-latinuy-${lang}-black.png`, 'og.jpg'];
   $('#kit').innerHTML = c.kit.map(([t, f], i) => `<li><a href="${files[i]}">${t}<span>${f}</span></a></li>`).join('');
+  $('#laurelHero').innerHTML = laurelSVG(c.laurel);
+  $('#laurelHero').setAttribute('aria-label', c.laurel.join(', '));
   $('#laurelHero2').innerHTML = laurelSVG(c.laurel2, 10.2);
   $('#laurelHero2').setAttribute('aria-label', c.laurel2.join(', '));
   try { localStorage.setItem('edtm-lang', lang); } catch (e) {}
