@@ -212,7 +212,7 @@ dl.facts dd{margin:.15rem 0 0;font-weight:500}
 .date small{display:block;font-size:.45em;margin-top:.25em;line-height:1}
 .pinfo p.f{margin:0 0 .3rem;font-weight:650;font-size:1.25rem;line-height:1.35}
 .pinfo p.m{margin:0;font-size:1.08rem}
-@media (max-width:760px){.pgrid{grid-template-columns:1fr}.pl{max-width:280px}}
+@media (max-width:760px){.pgrid{grid-template-columns:1fr}.pl{max-width:280px}.pinfo{align-items:center;text-align:center}}
 </style>
 <section class="band prem" id="premiere">
   <div class="pgrid">
@@ -274,13 +274,14 @@ dl.facts dd{margin:.15rem 0 0;font-weight:500}
 footer{background:var(--ink);color:var(--paper);padding:clamp(3rem,6vw,5rem) var(--pad) 1.6rem;display:grid;gap:2rem;justify-items:center;text-align:center}
 .ft{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.15em .3em;font-size:clamp(1.8rem,4.6vw,4rem)}
 .fstar{width:.5em;height:.5em;color:var(--blue)}
+@media (max-width:760px){.ft{flex-direction:column;gap:.35em}}
 .fl{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.4rem}
 .fl a{font-weight:800;font-stretch:70%;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:.2rem}
 .fl a:hover{color:var(--red)}
 .fc{margin:0;color:#8f8a77;font-size:.82rem;letter-spacing:.04em;border-top:1px solid #3a3a34;padding-top:1.2rem;width:100%}
 </style>
 <footer>
-  <p class="ft d"><span>Third World CEO</span><svg class="fstar" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.7 7.6L12 18l-6.7 4 1.7-7.6L1.2 9.3l7.7-.7z"/></svg><span lang="pt">Empresário do Terceiro Mundo</span></p>
+  <p class="ft d"><span>Empresário do Terceiro Mundo</span><svg class="fstar" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.7 7.6L12 18l-6.7 4 1.7-7.6L1.2 9.3l7.7-.7z"/></svg><span lang="en">Third World CEO</span></p>
   <nav class="fl"><a href="https://matguzzo.com/">matguzzo.com</a><a href="https://idademidia.org/">idademidia.org</a></nav>
   <p class="fc">© 2026 Mateus Guzzo · Brasil · 66 min</p>
 </footer>
@@ -540,40 +541,14 @@ figs.forEach((f) => fio.observe(f));
   strip.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && strip.scrollWidth > strip.clientWidth) { const max = strip.scrollWidth - strip.clientWidth; if ((e.deltaY > 0 && strip.scrollLeft < max - 1) || (e.deltaY < 0 && strip.scrollLeft > 0)) { e.preventDefault(); strip.scrollLeft += e.deltaY; } } }, { passive: false }); }
 
 /* ---------- hero picture: the stills, lightly grained, fading one into the next every few seconds ---------- */
-const cv = $('#cv'), cx = cv.getContext('2d', { willReadFrequently: true });
-const B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21].map((v) => (v + .5) / 64);
-const LV = 28, STEP = 255 / (LV - 1), FADE = 1600, HOLD = 5500;
+const cv = $('#cv');
+const LV = 28, FADE = 1600, HOLD = 5500, DUR = HOLD + 2 * FADE;
+const KB = reduce ? 1 : 1.05, GR = reduce ? 0 : .5; // ken burns: 5% drift over the time a still is on screen; grain: noise in the dither threshold
 const SEQ = [13, 3, 29, 1, 10, 4, 16, 22, 26, 5, 28, 9, 15, 23, 18, 27, 11, 21, 6, 30, 24, 2, 14, 17, 25, 7, 20, 12, 8, 19]; // opens on Angelo on the boat; similar shots kept apart
 const FX = { 1: .45, 2: .5, 3: .62, 4: .44, 5: .56, 6: .56, 7: .58, 8: .45, 9: .53, 10: .45, 11: .44, 12: .5, 13: .72, 14: .45, 15: .47, 16: .3, 17: .46, 18: .45, 19: .42, 20: .44, 21: .45, 22: .42, 23: .61, 24: .7, 25: .45, 26: .58, 27: .43, 28: .55, 29: .52, 30: .8 };
-const PICS = SEQ.map(still);
-const pics = PICS.map(() => null);
-let W = 0, H = 0, img, buf, live = true, cur = 0, nxt = 0, A = null, Bn = null, tf = 0, fading = false, raf = 0, last = 0;
-const KB = reduce ? 1 : 1.05, DUR = HOLD + 2 * FADE;
-const GR = reduce ? 0 : .55, NZ = new Float32Array(65536); for (let k = 0; k < 65536; k++) NZ[k] = (Math.random() + Math.random() - 1) * GR; // film grain: a little noise in the dither threshold, reshuffled every frame
-let gx = 0, gy = 0; // ken burns: each still drifts 5% over the time it is on screen
-const off = document.createElement('canvas'), octx = off.getContext('2d', { willReadFrequently: true });
-function srcOf(i, t0) {
-  const im = pics[i]; if (!im || !W) return null;
-  const SW = Math.ceil(W * KB), SH = Math.ceil(H * KB);
-  off.width = SW; off.height = SH;
-  const sc = Math.max(SW / im.naturalWidth, SH / im.naturalHeight), dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
-  const fx = FX[SEQ[i]] ?? .5, ox = Math.min(0, Math.max(SW - dw, SW / 2 - fx * dw)), oy = Math.min(0, Math.max(SH - dh, SH / 2 - .42 * dh));
-  octx.drawImage(im, ox, oy, dw, dh);
-  const d = octx.getImageData(0, 0, SW, SH).data;
-  for (let k = 0; k < d.length; k += 4) {
-    const l = .299 * d[k] + .587 * d[k + 1] + .114 * d[k + 2];
-    for (let c = 0; c < 3; c++) d[k + c] = Math.max(0, Math.min(255, ((l + (d[k + c] - l) * 1.15) - 128) * 1.05 + 128));
-  }
-  const cl = (v) => Math.min(1, Math.max(0, v));
-  return { d, SW, SH, t0, dir: i % 2 ? -1 : 1, ax: cl((ox + fx * dw) / SW), ay: cl((oy + .42 * dh) / SH), cols: new Int32Array(W), rows: new Int32Array(H) };
-}
-function frame(s, now) { // where each screen pixel reads from, at this moment of the slow zoom (anchored on the still's subject)
-  let p = Math.min(1, Math.max(0, (now - s.t0) / DUR)); if (s.dir < 0) p = 1 - p;
-  const e = p * p * (3 - 2 * p) * .35 + p * .65, z = 1 + (KB - 1) * e;
-  const vw = s.SW / z, vh = s.SH / z, x0 = s.ax * (s.SW - vw), y0 = s.ay * (s.SH - vh), kx = vw / W, ky = vh / H;
-  for (let x = 0; x < W; x++) s.cols[x] = Math.min(s.SW - 1, (x0 + (x + .5) * kx) | 0) * 4;
-  for (let y = 0; y < H; y++) s.rows[y] = Math.min(s.SH - 1, (y0 + (y + .5) * ky) | 0) * s.SW * 4;
-}
+const BAY = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
+const PICS = SEQ.map(still), pics = PICS.map(() => null);
+let W = 0, H = 0, CELL = 1, live = true, cur = 0, nxt = 0, A = null, Bn = null, tf = 0, fading = false, raf = 0, seed = 0, lastSeed = 0;
 function load(i) {
   return new Promise((res) => {
     if (pics[i]) return res(pics[i]);
@@ -582,50 +557,92 @@ function load(i) {
     im.src = PICS[i];
   });
 }
-const q = (v, th) => { let n = Math.floor(v / STEP + th); n = n < 0 ? 0 : n > LV - 1 ? LV - 1 : n; return Math.round(n * STEP); };
-function draw(now, m) {
-  if (!img || !A) return;
-  frame(A, now);
-  const two = Bn && m > 0; if (two) frame(Bn, now);
-  gx = Math.random() * 256 | 0; gy = Math.random() * 256 | 0;
-  const a = A.d, ac = A.cols, b = two ? Bn.d : null, bc = two ? Bn.cols : null, k1 = 1 - m;
-  for (let y = 0; y < H; y++) {
-    const row = y * W, b8 = (y & 7) * 8, ar = A.rows[y], br = two ? Bn.rows[y] : 0;
-    const nr = ((y + gy) & 255) << 8;
-    for (let x = 0; x < W; x++) {
-      const th = B[b8 + (x & 7)] + NZ[nr | ((x + gx) & 255)], ja = ar + ac[x];
-      let r = a[ja], g = a[ja + 1], bl = a[ja + 2];
-      if (two) { const jb = br + bc[x]; r = r * k1 + b[jb] * m; g = g * k1 + b[jb + 1] * m; bl = bl * k1 + b[jb + 2] * m; }
-      buf[row + x] = 0xff000000 | (q(bl, th) << 16) | (q(g, th) << 8) | q(r, th);
-    }
-  }
-  cx.putImageData(img, 0, 0);
+// The picture is drawn on the graphics chip: the still is sampled smoothly at the screen's full resolution,
+// then graded, dithered to 28 levels per channel with an 8x8 Bayer matrix (one cell per CSS pixel-ish), plus grain.
+const gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: true });
+let prog, U = {};
+if (gl) {
+  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `precision highp float;
+uniform sampler2D uA,uB,uBay;uniform vec4 uRA,uRB;uniform float uM,uH,uCell,uSeed,uGr;
+vec3 grade(vec3 c){float l=dot(c,vec3(.299,.587,.114));c=vec3(l)+(c-vec3(l))*1.15;return clamp((c-.5)*1.05+.5,0.,1.);}
+float hash(vec2 q){vec3 p3=fract(vec3(q.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,uH-gl_FragCoord.y);
+  vec3 c=grade(texture2D(uA,(p-uRA.xy)/uRA.zw).rgb);
+  if(uM>0.)c=mix(c,grade(texture2D(uB,(p-uRB.xy)/uRB.zw).rgb),uM);
+  vec2 cell=floor(p/uCell);
+  float th=texture2D(uBay,(mod(cell,8.)+.5)/8.).r;
+  vec2 g=cell+vec2(uSeed*37.,uSeed*91.);
+  float nz=(hash(g)+hash(g+17.31)-1.)*uGr;
+  gl_FragColor=vec4(clamp(floor(c*${LV - 1}.+th+nz),0.,${LV - 1}.)/${LV - 1}.,1.);
+}`));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null;
+}
+if (prog) {
+  gl.useProgram(prog);
+  ['uA', 'uB', 'uBay', 'uRA', 'uRB', 'uM', 'uH', 'uCell', 'uSeed', 'uGr'].forEach((n) => U[n] = gl.getUniformLocation(prog, n));
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  const bay = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, bay);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 8, 8, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, new Uint8Array(BAY.map((v) => Math.round((v + .5) / 64 * 255))));
+  [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST));
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+  gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1); gl.uniform1i(U.uBay, 2); gl.uniform1f(U.uGr, GR);
+  cv.style.imageRendering = 'auto';
+}
+function srcOf(i, t0) {
+  const im = pics[i]; if (!im || !prog) return null;
+  const tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+  [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+  return { tex, iw: im.naturalWidth, ih: im.naturalHeight, fx: FX[SEQ[i]] ?? .5, t0, dir: i % 2 ? -1 : 1 };
+}
+const drop = (s) => { if (s && s !== A && s !== Bn) gl.deleteTexture(s.tex); };
+function rect(s, now) { // cover crop on the still's subject, then the slow zoom anchored there; returns [x, y, w, h] in device px
+  const sc = Math.max(W / s.iw, H / s.ih), dw = s.iw * sc, dh = s.ih * sc;
+  const ox = Math.min(0, Math.max(W - dw, W / 2 - s.fx * dw)), oy = Math.min(0, Math.max(H - dh, H / 2 - .42 * dh));
+  let p = Math.min(1, Math.max(0, (now - s.t0) / DUR)); if (s.dir < 0) p = 1 - p;
+  const z = 1 + (KB - 1) * (p * p * (3 - 2 * p) * .35 + p * .65);
+  const ax = Math.min(W, Math.max(0, ox + s.fx * dw)), ay = Math.min(H, Math.max(0, oy + .42 * dh));
+  return [ax - (ax - ox) * z, ay - (ay - oy) * z, dw * z, dh * z];
 }
 const mix = (now) => { const u = Math.min(1, (now - tf) / FADE); return u * u * (3 - 2 * u); };
+function draw(now, m) {
+  if (!prog || !A || !W) return;
+  if (GR && now - lastSeed > 41) { seed = Math.random() * 100; lastSeed = now; } // grain changes at film rate
+  gl.uniform4fv(U.uRA, rect(A, now)); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.tex);
+  if (Bn && m > 0) { gl.uniform4fv(U.uRB, rect(Bn, now)); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, Bn.tex); }
+  gl.uniform1f(U.uM, Bn ? m : 0); gl.uniform1f(U.uH, H); gl.uniform1f(U.uCell, CELL); gl.uniform1f(U.uSeed, seed);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
 function tick(now) {
   raf = 0;
   if (!live || !A) return;
-  if (fading && now - tf >= FADE) { cur = nxt; A = Bn; Bn = null; fading = false; draw(now, 0); last = now; }
-  else if (now - last >= 32) { draw(now, fading ? mix(now) : 0); last = now; }
-  if (fading || KB > 1) raf = requestAnimationFrame(tick);
+  if (fading && now - tf >= FADE) { const old = A; cur = nxt; A = Bn; Bn = null; fading = false; drop(old); }
+  draw(now, fading ? mix(now) : 0);
+  if (fading || KB > 1 || GR > 0) raf = requestAnimationFrame(tick);
 }
 const kick = () => { if (!raf && live) raf = requestAnimationFrame(tick); };
 function size() {
-  const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-  const cell = Math.max(1, Math.ceil(Math.sqrt((r.width * r.height * dpr * dpr) / 900000)));
-  W = Math.max(40, Math.ceil(r.width * dpr / cell)); H = Math.max(40, Math.ceil(r.height * dpr / cell));
+  const r = cv.getBoundingClientRect(), dpr = Math.min(3, devicePixelRatio || 1);
+  W = Math.max(40, Math.round(r.width * dpr)); H = Math.max(40, Math.round(r.height * dpr));
+  CELL = Math.max(1, Math.round(dpr * (r.width > 760 ? 1.5 : 1))); // same grain size as before: ~1.5 CSS px on desktop, 1 on phones
   cv.width = W; cv.height = H;
-  img = cx.createImageData(W, H); buf = new Uint32Array(img.data.buffer);
-  const now = performance.now();
-  A = srcOf(cur, A ? A.t0 : now);
-  if (fading) Bn = srcOf(nxt, Bn ? Bn.t0 : tf);
-  draw(now, fading ? mix(now) : 0); kick();
+  if (prog) gl.viewport(0, 0, W, H);
+  const now = performance.now(); draw(now, fading ? mix(now) : 0); kick();
 }
 async function advance() {
-  if (fading || !live) return;
+  if (fading || !live || !A) return;
   nxt = (cur + 1) % PICS.length;
   if (!(await load(nxt))) { cur = nxt; return; }
-  tf = performance.now(); Bn = srcOf(nxt, tf); fading = true;
+  tf = performance.now(); Bn = srcOf(nxt, tf); fading = !!Bn;
   load((nxt + 1) % PICS.length);
   kick();
 }
@@ -634,7 +651,10 @@ const io = new IntersectionObserver((e) => { live = e[0].isIntersecting && !docu
 document.addEventListener('visibilitychange', () => { live = !document.hidden; kick(); });
 const firstIdx = Math.max(0, Math.min(PICS.length - 1, (parseInt(Q.get('still'), 10) || 1) - 1));
 cur = firstIdx;
-load(cur).then(() => { const now = performance.now(); A = srcOf(cur, now); draw(now, 0); kick(); load((cur + 1) % PICS.length); setInterval(advance, HOLD + FADE); });
+if (prog) load(cur).then(() => { A = srcOf(cur, performance.now()); draw(performance.now(), 0); kick(); load((cur + 1) % PICS.length); setInterval(advance, HOLD + FADE); });
+else { // no graphics chip available: show the first still, plainly
+  load(cur).then((im) => { if (!im) return; cv.replaceWith(Object.assign(im.cloneNode(), { id: 'cv', alt: '', style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:' + ((FX[SEQ[cur]] ?? .5) * 100) + '% 42%' })); });
+}
 }
 </script>
 </body>
